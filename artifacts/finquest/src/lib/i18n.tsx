@@ -213,7 +213,7 @@ const translations: Record<Lang, Record<string, string>> = {
     'quiz.result_label': 'شخصيتك المالية',
     'quiz.result_cta': 'ابدأ التدريب',
     'quiz.result_trait': 'نوع',
-    'quiz.q1': 'لو وصلك 500 ريال، وش أول شيء تسويه؟',
+    'quiz.q1': 'لو وصلك 500 ريال وش أول شيء تسويه؟',
     'quiz.q1.a': 'أدخّره كله',
     'quiz.q1.b': 'أصرف شوي',
     'quiz.q1.c': 'أستثمره',
