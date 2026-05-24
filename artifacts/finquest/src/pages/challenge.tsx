@@ -5,20 +5,23 @@ import { useAppStore } from '@/lib/store';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Coins, TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
+import { useLang } from '@/lib/i18n';
 
-const CHOICES = [
-  { id: 1, text: "Go and spend 180 SAR", balanceDiff: -180, scoreDiff: -20, emoji: "💸", color: "border-red-500", msg: "Your wallet just screamed. Rethink this one 😬", subMsg: "That impulse buy almost got you." },
-  { id: 2, text: "Suggest a cheaper place", balanceDiff: -60, scoreDiff: +15, emoji: "🍕", color: "border-fuchsia-500", msg: "Good balance! Protected your goal without killing the vibe 🎉", subMsg: "Main character behavior." },
-  { id: 3, text: "Skip and save", balanceDiff: 0, scoreDiff: +30, emoji: "🏠", color: "border-violet-500", msg: "Okay financially responsible era 👀", subMsg: "Your future self is proud 😭" },
-  { id: 4, text: "Use your savings buffer", balanceDiff: -180, scoreDiff: +5, emoji: "💰", color: "border-cyan-500", msg: "Smart use of buffers! Financial maturity unlocked 🧠", subMsg: "Wallet survived another day 🔥" },
+const getChoices = (t: (key: string) => string) => [
+  { id: 1, text: t('challenge.c1'), balanceDiff: -180, scoreDiff: -20, emoji: "💸", color: "border-red-500", msg: t('challenge.msg1'), subMsg: t('challenge.sub1') },
+  { id: 2, text: t('challenge.c2'), balanceDiff: -60, scoreDiff: +15, emoji: "🍕", color: "border-fuchsia-500", msg: t('challenge.msg2'), subMsg: t('challenge.sub2') },
+  { id: 3, text: t('challenge.c3'), balanceDiff: 0, scoreDiff: +30, emoji: "🏠", color: "border-violet-500", msg: t('challenge.msg3'), subMsg: t('challenge.sub3') },
+  { id: 4, text: t('challenge.c4'), balanceDiff: -180, scoreDiff: +5, emoji: "💰", color: "border-cyan-500", msg: t('challenge.msg4'), subMsg: t('challenge.sub4') },
 ];
 
 export default function Challenge() {
-  const [selected, setSelected] = useState<typeof CHOICES[0] | null>(null);
+  const { t } = useLang();
+  const choices = getChoices(t);
+  const [selected, setSelected] = useState<typeof choices[0] | null>(null);
   const { virtualBalance, setVirtualBalance, score, setScore, setLastDecisionScore, setXpGained } = useAppStore();
   const [, setLocation] = useLocation();
 
-  const handleSelect = (choice: typeof CHOICES[0]) => {
+  const handleSelect = (choice: typeof choices[0]) => {
     setSelected(choice);
     setVirtualBalance(prev => prev + choice.balanceDiff);
     setScore(prev => prev + choice.scoreDiff);
@@ -30,7 +33,7 @@ export default function Challenge() {
     <div className="flex flex-col min-h-[100dvh] p-6 pt-12 pb-24 relative overflow-hidden bg-zinc-50 dark:bg-zinc-950">
       <div className="flex justify-between items-center mb-8">
         <Badge value={virtualBalance.toLocaleString() + " SAR"} icon={<Coins className="w-4 h-4 text-accent" />} />
-        <Badge value={"Score: " + score} icon={<TrendingUp className="w-4 h-4 text-green-500" />} />
+        <Badge value={t('challenge.score_label') + ": " + score} icon={<TrendingUp className="w-4 h-4 text-green-500" />} />
       </div>
 
       <motion.div 
@@ -38,18 +41,19 @@ export default function Challenge() {
         animate={{ y: 0, opacity: 1 }}
         className="mb-10 text-center"
       >
-        <p className="text-xs font-black text-primary uppercase tracking-[0.2em] mb-4">Today's Challenge</p>
+        <p className="text-xs font-black text-primary uppercase tracking-[0.2em] mb-4">{t('challenge.label')}</p>
         <h1 className="text-3xl font-black leading-tight mb-4">
-          Your friends invited you to a trendy new restaurant, but you've been saving hard for your new phone.
+          {t('challenge.scenario')}
         </h1>
         <p className="text-sm font-bold text-red-500 bg-red-500/10 inline-block px-3 py-1 rounded-full">
-          Your phone goal is at risk 📱
+          {t('challenge.risk')}
         </p>
+        <p className="text-xs text-white/20 font-bold mt-4">{t('challenge.microcopy')}</p>
       </motion.div>
 
       <div className="grid gap-4 flex-1">
         <AnimatePresence>
-          {!selected ? CHOICES.map((choice, i) => (
+          {!selected ? choices.map((choice, i) => (
             <motion.div
               key={choice.id}
               initial={{ y: 50, opacity: 0 }}
@@ -113,13 +117,13 @@ export default function Challenge() {
               className="grid grid-cols-2 gap-4 w-full max-w-sm mb-8"
             >
               <div className="bg-card border p-4 rounded-2xl shadow-sm">
-                <p className="text-xs font-bold text-muted-foreground uppercase mb-1">Balance</p>
+                <p className="text-xs font-bold text-muted-foreground uppercase mb-1">{t('challenge.balance')}</p>
                 <div className={`font-black text-2xl flex items-center justify-center gap-1 ${selected.balanceDiff < 0 ? 'text-red-500' : 'text-green-500'}`}>
                   <AnimatedCounter value={selected.balanceDiff} />
                 </div>
               </div>
               <div className="bg-card border p-4 rounded-2xl shadow-sm">
-                <p className="text-xs font-bold text-muted-foreground uppercase mb-1">Score</p>
+                <p className="text-xs font-bold text-muted-foreground uppercase mb-1">{t('challenge.score_label')}</p>
                 <div className={`font-black text-2xl flex items-center justify-center gap-1 ${selected.scoreDiff < 0 ? 'text-red-500' : 'text-green-500'}`}>
                   <AnimatedCounter value={selected.scoreDiff} prefix="+" />
                 </div>
@@ -149,7 +153,7 @@ export default function Challenge() {
                 onClick={() => setLocation('/unlock')}
                 data-testid="btn-continue-result"
               >
-                Continue <ArrowRight className="ml-2" />
+                {t('challenge.continue')} <ArrowRight className="ms-2" />
               </Button>
             </motion.div>
           </motion.div>

@@ -1,0 +1,142 @@
+```text id="finquest-bilingual-genz"
+Add full bilingual support (English + Arabic) across the entire FinQuest experience.
+
+IMPORTANT:
+The app targets Gen Z users in Saudi Arabia and the Gulf region, so the tone should feel:
+- modern
+- playful
+- emotionally engaging
+- TikTok-style
+- smart and relatable
+- NOT formal corporate Arabic
+
+The app should support BOTH:
+- English
+- Arabic
+
+Users should be able to switch language easily.
+
+-----------------------------------
+1. Add Gen Z Emotional Feedback
+-----------------------------------
+
+Add dynamic AI reactions after user actions in BOTH English and Arabic.
+
+Examples:
+
+ENGLISH:
+- “Your future self is proud 😭”
+- “Wallet survived another day 🔥”
+- “That impulse buy almost got you.”
+- “Okayyy financially responsible era 👀”
+- “Main character behavior.”
+- “Your savings account says thank you.”
+
+ARABIC:
+- "محفظتك نجت اليوم 🔥"
+- "تصرف فاينانشل وايفز 😭"
+- "الحمدلله انك فكرت قبل تشتري 👀"
+- "قرار كفو بصراحة"
+- "مستقبلك يشكرك"
+- "الادخار يصفق لك حاليا 👏"
+- "كنسلنا عملية التخريب المالي بنجاح 😭"
+
+Make the reactions:
+- animated
+- visually exciting
+- emotionally rewarding
+- context-aware
+
+-----------------------------------
+2. Add Bilingual Personality Titles
+-----------------------------------
+
+Examples:
+
+- Queen of Saving | ملكة الادخار
+- Budget Warrior | محاربة الميزانية
+- Chaos Spender | ملكة التخبيص المالي
+- Smart Investor | المستثمر الذكي
+- Late Night Shopper | ضحية تسوق الليل
+- Balanced Boss | ملكة التوازن المالي
+
+-----------------------------------
+3. Bilingual Weekly Recap
+-----------------------------------
+
+Add fun recap insights in both languages.
+
+Examples:
+
+ENGLISH:
+- “You avoided 4 impulse purchases.”
+- “Food was your biggest enemy this week 🍔”
+- “Savings streak: 6 days 🔥”
+
+ARABIC:
+- "نجوت من ٤ عمليات شراء عشوائية 😭"
+- "الأكل كان نقطة ضعفك هذا الأسبوع 🍔"
+- "سلسلة الادخار: ٦ أيام 🔥"
+- "واضح انك كنت بمود صرف يوم الخميس 👀"
+
+-----------------------------------
+4. Arabic UI Optimization
+-----------------------------------
+
+When Arabic is selected:
+- switch to RTL layout
+- improve Arabic typography
+- keep modern fintech aesthetics
+- ensure spacing works properly in Arabic
+- use clean modern Arabic fonts
+
+Avoid:
+- robotic Arabic
+- overly formal language
+- boring financial wording
+
+The Arabic should feel natural for Saudi/Gulf Gen Z users.
+
+-----------------------------------
+5. Add Fun Microcopy Everywhere
+-----------------------------------
+
+Add tiny Gen Z comments throughout the app.
+
+Examples:
+- “Financial glow up loading…”
+- “Locked in 🔒”
+- “Discipline era activated”
+- “لسا ما خربتها 👏”
+- “الوضع تحت السيطرة حاليا”
+- “الفلوس مب قاعدة تهرب منك اليوم 😭”
+
+-----------------------------------
+6. Make the Experience Feel Social-Media Native
+-----------------------------------
+
+The entire tone should feel inspired by:
+- TikTok
+- Spotify Wrapped
+- Duolingo
+- modern Gen Z fintech apps
+
+The app should feel:
+- shareable
+- fun
+- emotional
+- habit-forming
+- modern
+
+NOT like:
+- a bank dashboard
+- a school course
+- a boring budgeting app
+
+-----------------------------------
+7. Final Goal
+-----------------------------------
+
+Users should feel like:
+“This app understands how our generation thinks and spends.”
+```

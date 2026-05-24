@@ -4,20 +4,23 @@ import { Progress } from '@/components/ui/progress';
 import { AlertCircle, Target, Search, X, TrendingUp } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { useState } from 'react';
-
-const data = [
-  { name: 'Food', value: 780, color: '#8b5cf6', icon: '🍔', pct: 33 },
-  { name: 'Shopping', value: 540, color: '#d946ef', icon: '🛍️', pct: 23 },
-  { name: 'Subs', value: 320, color: '#06b6d4', icon: '📱', pct: 14 },
-  { name: 'Transport', value: 280, color: '#f59e0b', icon: '🚗', pct: 12 },
-  { name: 'Other', value: 420, color: '#64748b', icon: '✨', pct: 18 },
-];
+import { useLang } from '@/lib/i18n';
 
 export default function Insights() {
+  const { t } = useLang();
+
+  const data = [
+    { name: t('insights.food'), value: 780, color: '#8b5cf6', icon: '🍔', pct: 33 },
+    { name: t('insights.shopping'), value: 540, color: '#d946ef', icon: '🛍️', pct: 23 },
+    { name: t('insights.subs'), value: 320, color: '#06b6d4', icon: '📱', pct: 14 },
+    { name: t('insights.transport'), value: 280, color: '#f59e0b', icon: '🚗', pct: 12 },
+    { name: t('insights.other'), value: 420, color: '#64748b', icon: '✨', pct: 18 },
+  ];
+
   const [nudges, setNudges] = useState([
-    { id: 1, type: 'warning', icon: AlertCircle, text: "You spent 35% more on food this week 🍔 — you okay?" },
-    { id: 2, type: 'success', icon: Target, text: "You're 57% to your phone goal! Don't let one impulse buy ruin the streak 💪" },
-    { id: 3, type: 'info', icon: Search, text: "3 subscriptions detected. Want to review them? 🔍" }
+    { id: 1, type: 'warning', icon: AlertCircle, text: t('insights.nudge1') },
+    { id: 2, type: 'success', icon: Target, text: t('insights.nudge2') },
+    { id: 3, type: 'info', icon: Search, text: t('insights.nudge3') }
   ]);
 
   const dismissNudge = (id: number) => {
@@ -31,12 +34,12 @@ export default function Insights() {
       className="p-6 pt-10 pb-24 space-y-8"
     >
       <div className="text-center mb-6">
-        <p className="text-xs font-black text-muted-foreground uppercase tracking-[0.2em] mb-2">This Month</p>
+        <p className="text-xs font-black text-muted-foreground uppercase tracking-[0.2em] mb-2">{t('insights.this_month')}</p>
         <h1 className="text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/60 mb-2">
           2,340 <span className="text-2xl text-muted-foreground font-bold">SAR</span>
         </h1>
         <div className="inline-flex items-center gap-1 text-red-500 bg-red-500/10 px-3 py-1 rounded-full text-sm font-bold">
-          <TrendingUp className="w-4 h-4" /> +12% vs last month
+          <TrendingUp className="w-4 h-4" /> {t('insights.vs_last')}
         </div>
       </div>
 
@@ -65,7 +68,7 @@ export default function Insights() {
         </ResponsiveContainer>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="text-center">
-            <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Total</p>
+            <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{t('insights.total')}</p>
             <span className="text-2xl font-black">2.3k</span>
           </div>
         </div>
@@ -109,20 +112,20 @@ export default function Insights() {
         <CardContent className="p-6">
           <div className="flex justify-between items-end mb-4">
             <div>
-              <p className="text-xs font-bold text-violet-200 uppercase tracking-widest mb-1">Active Goal</p>
-              <h3 className="font-black text-xl">Phone Goal</h3>
+              <p className="text-xs font-bold text-violet-200 uppercase tracking-widest mb-1">{t('insights.goal_label')}</p>
+              <h3 className="font-black text-xl">{t('insights.goal_title')}</h3>
             </div>
             <div className="text-right">
               <span className="font-black text-xl">680</span> <span className="text-sm text-violet-200">/ 1,200</span>
             </div>
           </div>
           <Progress value={57} className="h-3 mb-2 bg-black/20 [&>div]:bg-white" />
-          <p className="text-sm text-right font-bold text-violet-100">520 SAR to go 🎯</p>
+          <p className="text-sm text-right font-bold text-violet-100">{t('insights.goal_remaining')}</p>
         </CardContent>
       </Card>
 
       <div className="space-y-4">
-        <h2 className="font-black text-sm text-muted-foreground uppercase tracking-widest mb-4">AI Coach Nudges</h2>
+        <h2 className="font-black text-sm text-muted-foreground uppercase tracking-widest mb-4">{t('insights.nudges_title')}</h2>
         <AnimatePresence>
           {nudges.map((nudge, i) => (
             <motion.div 
@@ -165,7 +168,7 @@ export default function Insights() {
             animate={{ opacity: 1 }}
             className="text-center text-sm font-bold text-muted-foreground py-8"
           >
-            All caught up! You're doing great. 🌟
+            {t('insights.all_done')}
           </motion.p>
         )}
       </div>

@@ -4,8 +4,10 @@ import { useAppStore } from '@/lib/store';
 import { Button } from '@/components/ui/button';
 import { UnlockIcon, LineChart, BellRing, Target, Bot, Calendar, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useLang } from '@/lib/i18n';
 
 export default function Unlock() {
+  const { t } = useLang();
   const { setRealModeUnlocked } = useAppStore();
   const [mounted, setMounted] = useState(false);
 
@@ -15,12 +17,12 @@ export default function Unlock() {
   }, [setRealModeUnlocked]);
 
   const features = [
-    { icon: LineChart, text: "Spending Insights", color: "text-blue-500", bg: "bg-blue-500/10" },
-    { icon: BellRing, text: "Smart Alerts", color: "text-amber-500", bg: "bg-amber-500/10" },
-    { icon: Target, text: "Goal Tracking", color: "text-green-500", bg: "bg-green-500/10" },
-    { icon: Bot, text: "AI Financial Coach", color: "text-violet-500", bg: "bg-violet-500/10" },
-    { icon: Calendar, text: "Weekly Summary", color: "text-fuchsia-500", bg: "bg-fuchsia-500/10" },
-    { icon: ShieldCheck, text: "Bank-Grade Security", color: "text-cyan-500", bg: "bg-cyan-500/10" },
+    { icon: LineChart, text: t('unlock.f1'), color: "text-blue-500", bg: "bg-blue-500/10" },
+    { icon: BellRing, text: t('unlock.f2'), color: "text-amber-500", bg: "bg-amber-500/10" },
+    { icon: Target, text: t('unlock.f3'), color: "text-green-500", bg: "bg-green-500/10" },
+    { icon: Bot, text: t('unlock.f4'), color: "text-violet-500", bg: "bg-violet-500/10" },
+    { icon: Calendar, text: t('unlock.f5'), color: "text-fuchsia-500", bg: "bg-fuchsia-500/10" },
+    { icon: ShieldCheck, text: t('unlock.f6'), color: "text-cyan-500", bg: "bg-cyan-500/10" },
   ];
 
   return (
@@ -98,10 +100,10 @@ export default function Unlock() {
           className="mb-4"
         >
           <div className="inline-block bg-gradient-to-r from-amber-500 to-orange-500 text-black text-xs font-black px-3 py-1 rounded-full uppercase tracking-widest mb-3">
-            Level 3 Achieved
+            {t('unlock.badge')}
           </div>
           <h1 className="text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-amber-200 to-yellow-500 mb-4">
-            Real Mode Unlocked
+            {t('unlock.title')}
           </h1>
         </motion.div>
 
@@ -111,7 +113,7 @@ export default function Unlock() {
           transition={{ delay: 0.5 }}
           className="text-xl font-bold text-white mb-3"
         >
-          You've proven financial awareness. Ready for the real world?
+          {t('unlock.message')}
         </motion.p>
         
         <motion.div
@@ -122,7 +124,7 @@ export default function Unlock() {
         >
           <ShieldCheck className="w-5 h-5 text-white/50 shrink-0 mt-0.5" />
           <p className="text-xs text-white/60 text-left leading-relaxed">
-            FinQuest does NOT control your money. It only analyzes behavior and gives smart nudges.
+            {t('unlock.trust')}
           </p>
         </motion.div>
 
@@ -151,12 +153,12 @@ export default function Unlock() {
         >
           <Link href="/insights">
             <Button size="lg" className="w-full h-16 text-lg font-bold rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-black hover:opacity-90 shadow-xl shadow-amber-500/20 border-0" data-testid="btn-explore-real-mode">
-              Explore Real Mode →
+              {t('unlock.cta')}
             </Button>
           </Link>
           <Link href="/dashboard">
             <Button variant="ghost" className="w-full h-14 text-white/60 hover:text-white hover:bg-white/10 rounded-2xl font-bold" data-testid="btn-continue-training">
-              Continue Training
+              {t('unlock.skip')}
             </Button>
           </Link>
         </motion.div>

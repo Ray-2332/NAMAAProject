@@ -3,16 +3,18 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Building2, TrendingUp, Users, BookOpen, Sparkles, LineChart } from 'lucide-react';
-
-const props = [
-  { icon: TrendingUp, title: "Increases youth engagement", desc: "Gamification keeps Gen Z checking their app daily, not just on payday." },
-  { icon: Users, title: "Builds future customers", desc: "Catch them early, build trust, and transition them to real credit products." },
-  { icon: BookOpen, title: "Supports financial literacy", desc: "Meets CSR goals while delivering tangible product value." },
-  { icon: Sparkles, title: "Modern brand image", desc: "Sheds the 'boring bank' stereotype with a UI that feels like TikTok." },
-  { icon: LineChart, title: "Behavioral data", desc: "Understand spending psychology before extending credit lines." },
-];
+import { useLang } from '@/lib/i18n';
 
 export default function Banks() {
+  const { t } = useLang();
+
+  const props = [
+    { icon: TrendingUp, title: t('banks.p1_title'), desc: t('banks.p1_desc') },
+    { icon: Users, title: t('banks.p2_title'), desc: t('banks.p2_desc') },
+    { icon: BookOpen, title: t('banks.p3_title'), desc: t('banks.p3_desc') },
+    { icon: Sparkles, title: t('banks.p4_title'), desc: t('banks.p4_desc') },
+    { icon: LineChart, title: t('banks.p5_title'), desc: t('banks.p5_desc') },
+  ];
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -24,29 +26,29 @@ export default function Banks() {
 
       <div className="text-center space-y-6 relative z-10">
         <Badge className="px-4 py-1.5 bg-gradient-to-r from-violet-600 to-cyan-600 border-0 text-white font-black tracking-[0.2em] uppercase">
-          B2B2C Model
+          {t('banks.badge')}
         </Badge>
         <h1 className="text-5xl font-black tracking-tight leading-[1.1]">
-          Why Banks Love <br />
+          {t('banks.title')} <br />
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-cyan-400">FinQuest</span>
         </h1>
         <p className="text-white/70 max-w-sm mx-auto text-lg leading-relaxed">
-          The financial literacy layer for the next generation of banking customers.
+          {t('banks.sub')}
         </p>
       </div>
 
       <div className="grid grid-cols-3 gap-3 relative z-10">
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center backdrop-blur-md">
           <p className="text-2xl font-black text-violet-400 mb-1">18-28</p>
-          <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider">Target Age</p>
+          <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider">{t('banks.age')}</p>
         </div>
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center backdrop-blur-md">
           <p className="text-2xl font-black text-cyan-400 mb-1">3x</p>
-          <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider">Engagement</p>
+          <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider">{t('banks.engage')}</p>
         </div>
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center backdrop-blur-md">
           <p className="text-2xl font-black text-fuchsia-400 mb-1">67%</p>
-          <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider">Improved</p>
+          <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider">{t('banks.improved')}</p>
         </div>
       </div>
 
@@ -76,10 +78,10 @@ export default function Banks() {
       </div>
 
       <div className="py-8 relative z-10">
-        <h3 className="text-center font-black uppercase text-xs tracking-[0.2em] text-white/50 mb-8">White-Label Ready</h3>
+        <h3 className="text-center font-black uppercase text-xs tracking-[0.2em] text-white/50 mb-8">{t('banks.wl')}</h3>
         <div className="relative mx-auto w-64 h-24 border border-white/20 rounded-3xl flex items-center justify-center overflow-hidden bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-xl shadow-2xl">
           <Building2 className="w-8 h-8 text-white mr-3" />
-          <span className="font-black text-xl text-white tracking-wide">Your Bank</span>
+          <span className="font-black text-xl text-white tracking-wide">{t('banks.wl_placeholder')}</span>
           
           <motion.div 
             className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"
@@ -91,10 +93,10 @@ export default function Banks() {
 
       <div className="relative z-10">
         <Button size="lg" className="w-full h-16 text-lg font-bold rounded-2xl bg-white text-black hover:bg-white/90 shadow-[0_0_40px_rgba(255,255,255,0.2)]">
-          Request a Demo
+          {t('banks.cta')}
         </Button>
         <p className="text-center text-xs font-bold text-white/40 mt-4 tracking-wide">
-          NO COMMITMENT REQUIRED
+          {t('banks.disclaimer')}
         </p>
       </div>
     </motion.div>

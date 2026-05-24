@@ -2,8 +2,11 @@ import { motion } from 'framer-motion';
 import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, ShieldCheck, Zap, LockOpen } from 'lucide-react';
+import { useLang } from '@/lib/i18n';
 
 export default function Home() {
+  const { t } = useLang();
+
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -36,8 +39,8 @@ export default function Home() {
           transition={{ delay: 0.1 }}
           className="mb-6 space-y-2"
         >
-          <p className="text-sm font-medium text-white/60 tracking-wider uppercase">Young people make financial decisions daily.</p>
-          <h2 className="text-3xl font-bold text-white">Nobody taught them how.</h2>
+          <p className="text-sm font-medium text-white/60 tracking-wider uppercase">{t('home.hook1')}</p>
+          <h2 className="text-3xl font-bold text-white">{t('home.hook2')}</h2>
         </motion.div>
 
         <motion.h1 
@@ -46,7 +49,7 @@ export default function Home() {
           transition={{ delay: 0.3, type: "spring" }}
           className="text-6xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400"
         >
-          FinQuest changes that.
+          {t('home.headline')}
         </motion.h1>
         
         <motion.p 
@@ -55,7 +58,7 @@ export default function Home() {
           transition={{ delay: 0.5 }}
           className="text-lg text-white/70 mb-10 max-w-sm"
         >
-          A behavioral financial learning experience. Not a game. Not a bank. Something new.
+          {t('home.sub')}
         </motion.p>
 
         <motion.div 
@@ -71,9 +74,10 @@ export default function Home() {
           />
           <Link href="/dashboard" className="block relative">
             <Button size="lg" className="w-full text-lg h-16 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-bold hover:scale-[1.02] transition-transform border-0" data-testid="button-start-journey">
-              Start the Journey <ArrowRight className="ml-2 w-5 h-5" />
+              {t('home.cta')} <ArrowRight className="ms-2 w-5 h-5" />
             </Button>
           </Link>
+          <p className="text-xs text-white/30 font-bold mt-3">{t('home.microcopy')}</p>
         </motion.div>
 
         <motion.div 
@@ -83,13 +87,13 @@ export default function Home() {
           className="flex gap-3 overflow-x-auto w-full pb-4 scrollbar-hide px-4 mask-edges"
         >
           <div className="flex-none bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 backdrop-blur-sm">
-            <ShieldCheck className="w-4 h-4 text-violet-400" /> <span className="text-sm font-medium">Safe Virtual Training</span>
+            <ShieldCheck className="w-4 h-4 text-violet-400" /> <span className="text-sm font-medium">{t('home.pill1')}</span>
           </div>
           <div className="flex-none bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 backdrop-blur-sm">
-            <Zap className="w-4 h-4 text-fuchsia-400" /> <span className="text-sm font-medium">Behavioral Insights</span>
+            <Zap className="w-4 h-4 text-fuchsia-400" /> <span className="text-sm font-medium">{t('home.pill2')}</span>
           </div>
           <div className="flex-none bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 backdrop-blur-sm">
-            <LockOpen className="w-4 h-4 text-cyan-400" /> <span className="text-sm font-medium">Real Mode Unlock</span>
+            <LockOpen className="w-4 h-4 text-cyan-400" /> <span className="text-sm font-medium">{t('home.pill3')}</span>
           </div>
         </motion.div>
 
@@ -100,22 +104,22 @@ export default function Home() {
           className="mt-12 grid grid-cols-3 gap-4 w-full bg-white/5 backdrop-blur-md rounded-2xl p-4 border border-white/10"
         >
           <div className="text-center">
-            <p className="text-xl font-black text-white">12.4k+</p>
+            <p className="text-xl font-black text-white">{t('home.stat1')}</p>
             <p className="text-[10px] text-white/60 uppercase font-bold tracking-wider mt-1">Students</p>
           </div>
           <div className="text-center border-x border-white/10">
-            <p className="text-xl font-black text-white">94%</p>
+            <p className="text-xl font-black text-white">{t('home.stat2')}</p>
             <p className="text-[10px] text-white/60 uppercase font-bold tracking-wider mt-1">Improved</p>
           </div>
           <div className="text-center">
-            <p className="text-xl font-black text-white">4.9★</p>
+            <p className="text-xl font-black text-white">{t('home.stat3')}</p>
             <p className="text-[10px] text-white/60 uppercase font-bold tracking-wider mt-1">Rating</p>
           </div>
         </motion.div>
         
         <div className="mt-8">
           <Link href="/banks" className="text-sm text-white/50 hover:text-white transition-colors underline underline-offset-4">
-            See why banks love us →
+            {t('home.banks_link')}
           </Link>
         </div>
       </div>

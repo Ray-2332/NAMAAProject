@@ -1,20 +1,32 @@
 import { ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Home, LayoutDashboard, Target, LineChart, BarChart2 } from 'lucide-react';
+import { useLang } from '@/lib/i18n';
 
 export function Layout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
+  const { isRTL, lang, setLang, t } = useLang();
 
   const navItems = [
-    { href: '/', icon: Home, label: 'Home' },
-    { href: '/dashboard', icon: LayoutDashboard, label: 'Training' },
-    { href: '/challenge', icon: Target, label: 'Quest' },
-    { href: '/recap', icon: BarChart2, label: 'Recap' },
-    { href: '/insights', icon: LineChart, label: 'Insights' },
+    { href: '/', icon: Home, label: t('nav.home') },
+    { href: '/dashboard', icon: LayoutDashboard, label: t('nav.training') },
+    { href: '/challenge', icon: Target, label: t('nav.quest') },
+    { href: '/recap', icon: BarChart2, label: t('nav.recap') },
+    { href: '/insights', icon: LineChart, label: t('nav.insights') },
   ];
 
   return (
-    <div className="min-h-[100dvh] flex flex-col w-full max-w-md mx-auto relative overflow-hidden bg-background">
+    <div dir={isRTL ? 'rtl' : 'ltr'} className={`min-h-[100dvh] flex flex-col w-full max-w-md mx-auto relative overflow-hidden bg-background ${isRTL ? 'lang-ar' : ''}`}>
+      <button 
+        data-testid="lang-toggle"
+        onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
+        className="fixed top-4 start-4 z-[60] bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-3 py-1.5 text-xs font-bold text-white flex items-center gap-1.5"
+      >
+        <span className={lang === 'en' ? 'text-white' : 'text-white/50'}>EN</span>
+        <span className="text-white/30">|</span>
+        <span className={lang === 'ar' ? 'text-white' : 'text-white/50'}>عربي</span>
+      </button>
+
       <main className="flex-1 pb-24 overflow-y-auto">
         {children}
       </main>

@@ -4,8 +4,10 @@ import { Link } from 'wouter';
 import { useAppStore } from '@/lib/store';
 import { Button } from '@/components/ui/button';
 import { ChevronRight, ArrowRight, Share2, Flame, Award, Zap } from 'lucide-react';
+import { useLang } from '@/lib/i18n';
 
 export default function Recap() {
+  const { t } = useLang();
   const [section, setSection] = useState(0);
   const { score, level } = useAppStore();
   const totalSections = 5;
@@ -18,15 +20,15 @@ export default function Recap() {
     // Section 1: Overview
     <motion.div key="s1" className="h-full flex flex-col justify-center px-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <div className="text-center mb-10">
-        <p className="text-xs font-black text-violet-300 uppercase tracking-[0.3em] mb-4">Week 12 Recap</p>
-        <h2 className="text-4xl font-black text-white leading-tight">Your Week in Numbers</h2>
+        <p className="text-xs font-black text-violet-300 uppercase tracking-[0.3em] mb-4">{t('recap.label')}</p>
+        <h2 className="text-4xl font-black text-white leading-tight">{t('recap.s1_title')}</h2>
       </div>
       <div className="grid gap-4">
         {[
-          { icon: "💪", text: "4 impulse buys avoided" },
-          { icon: "🔥", text: "6-day savings streak" },
-          { icon: "📅", text: "Monday — most responsible day" },
-          { icon: "😭", text: "Thursday — mood spender alert" }
+          { icon: "💪", text: t('recap.s1_stat1') },
+          { icon: "🔥", text: t('recap.s1_stat2') },
+          { icon: "📅", text: t('recap.s1_stat3') },
+          { icon: "😭", text: t('recap.s1_stat4') }
         ].map((item, i) => (
           <motion.div 
             key={i}
@@ -44,7 +46,7 @@ export default function Recap() {
 
     // Section 2: Category
     <motion.div key="s2" className="h-full flex flex-col justify-center px-6 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <p className="text-sm font-black text-fuchsia-300 uppercase tracking-widest mb-6">Your Biggest Category</p>
+      <p className="text-sm font-black text-fuchsia-300 uppercase tracking-widest mb-6">{t('recap.s2_label')}</p>
       <motion.div 
         initial={{ scale: 0.5, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -59,7 +61,7 @@ export default function Recap() {
         transition={{ delay: 0.4 }}
         className="text-5xl font-black text-white mb-4"
       >
-        Food
+        {t('recap.s2_title')}
       </motion.h2>
       <motion.p 
         initial={{ y: 20, opacity: 0 }}
@@ -67,7 +69,7 @@ export default function Recap() {
         transition={{ delay: 0.5 }}
         className="text-2xl font-bold text-fuchsia-200 mb-2"
       >
-        780 SAR
+        {t('recap.s2_amount').split('·')[0]}
       </motion.p>
       <motion.p 
         initial={{ y: 20, opacity: 0 }}
@@ -75,7 +77,7 @@ export default function Recap() {
         transition={{ delay: 0.6 }}
         className="text-lg font-medium text-white/70 mb-10"
       >
-        33% of your spending
+        {t('recap.s2_amount').split('·')[1]}
       </motion.p>
       <motion.div 
         initial={{ y: 20, opacity: 0 }}
@@ -83,7 +85,7 @@ export default function Recap() {
         transition={{ delay: 0.8 }}
         className="bg-red-500/20 border border-red-500/30 text-red-200 px-4 py-2 rounded-xl inline-block mx-auto font-bold"
       >
-        That's 35% more than last week 📈
+        {t('recap.s2_change')}
       </motion.div>
     </motion.div>,
 
@@ -106,9 +108,9 @@ export default function Recap() {
         />
       ))}
       <div className="relative z-10">
-        <p className="text-sm font-black text-cyan-300 uppercase tracking-widest mb-6">Win of the Week</p>
+        <p className="text-sm font-black text-cyan-300 uppercase tracking-widest mb-6">{t('recap.s3_label')}</p>
         <h2 className="text-4xl font-black text-white leading-tight mb-8">
-          You saved <span className="text-cyan-400">320 SAR</span> this week!
+          {t('recap.s3_title')}
         </h2>
         
         <div className="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-3xl mb-8">
@@ -130,14 +132,14 @@ export default function Recap() {
           transition={{ delay: 1 }}
           className="italic text-2xl font-bold text-white/80 font-serif"
         >
-          "Okayyy financially responsible era 👀"
+          {t('recap.s3_quote')}
         </motion.div>
       </div>
     </motion.div>,
 
     // Section 4: Score
     <motion.div key="s4" className="h-full flex flex-col justify-center px-6 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <p className="text-sm font-black text-amber-300 uppercase tracking-widest mb-10">Your FinQuest Score</p>
+      <p className="text-sm font-black text-amber-300 uppercase tracking-widest mb-10">{t('recap.s4_label')}</p>
       
       <div className="relative w-64 h-64 mx-auto mb-10">
         <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
@@ -160,7 +162,7 @@ export default function Recap() {
       <div className="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-3xl space-y-4">
         <div className="flex justify-between items-center border-b border-white/10 pb-4">
           <span className="font-bold text-white/70">Ranking</span>
-          <span className="font-black text-white flex items-center gap-1"><Flame className="w-4 h-4 text-amber-400"/> Top 15%</span>
+          <span className="font-black text-white flex items-center gap-1"><Flame className="w-4 h-4 text-amber-400"/> {t('recap.s4_rank')}</span>
         </div>
         <div className="flex justify-between items-center border-b border-white/10 pb-4">
           <span className="font-bold text-white/70">Level</span>
@@ -176,14 +178,14 @@ export default function Recap() {
     // Section 5: Share
     <motion.div key="s5" className="h-full flex flex-col justify-center px-6 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <h2 className="text-5xl font-black text-white leading-tight mb-10">
-        Your week was <br/><span className="text-6xl">🔥</span>
+        {t('recap.s5_title')} <br/><span className="text-6xl">🔥</span>
       </h2>
       
       <div className="bg-gradient-to-br from-violet-600 to-fuchsia-600 p-6 rounded-3xl shadow-2xl mb-10 relative overflow-hidden text-left border border-white/20">
         <div className="absolute top-0 right-0 p-4 opacity-50"><Flame className="w-24 h-24 text-white"/></div>
         <p className="text-white/80 font-bold uppercase tracking-widest text-xs mb-4">FinQuest Weekly</p>
         <p className="text-3xl font-black text-white mb-2">{score} Score</p>
-        <p className="text-lg font-bold text-white/90 mb-6">Top 15% Saver</p>
+        <p className="text-lg font-bold text-white/90 mb-6">{t('recap.s5_sub')}</p>
         <div className="flex gap-2">
           <span className="bg-white/20 px-3 py-1 rounded-lg text-xs font-bold text-white">💰 320 Saved</span>
           <span className="bg-white/20 px-3 py-1 rounded-lg text-xs font-bold text-white">🎯 Goal 57%</span>
@@ -192,11 +194,11 @@ export default function Recap() {
 
       <div className="space-y-4 w-full">
         <Button size="lg" className="w-full h-16 rounded-2xl text-lg font-bold bg-white text-black hover:bg-white/90 shadow-xl" onClick={() => {}}>
-          <Share2 className="mr-2 w-5 h-5" /> Share Recap
+          <Share2 className="mr-2 w-5 h-5" /> {t('recap.share')}
         </Button>
         <Link href="/dashboard">
           <Button variant="ghost" className="w-full h-14 rounded-2xl font-bold text-white/60 hover:text-white hover:bg-white/10">
-            Back to Dashboard <ArrowRight className="ml-2 w-4 h-4" />
+            {t('recap.dashboard')} <ArrowRight className="ms-2 w-4 h-4" />
           </Button>
         </Link>
       </div>

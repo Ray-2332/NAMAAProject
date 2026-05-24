@@ -7,8 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Flame, Trophy, Target, Star, LockKeyhole, Play } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { useLang } from '@/lib/i18n';
 
 export default function Dashboard() {
+  const { t } = useLang();
   const { virtualBalance, level, xp, score, streak, personality, xpGained, setXpGained } = useAppStore();
   const [showReward, setShowReward] = useState(false);
 
@@ -21,6 +23,7 @@ export default function Dashboard() {
       }, 3000);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [xpGained, setXpGained]);
 
   const getAvatarEmoji = () => {
@@ -46,21 +49,22 @@ export default function Dashboard() {
             exit={{ opacity: 0, y: -50 }}
             className="fixed top-4 left-4 right-4 z-50 bg-gradient-to-r from-amber-400 to-amber-600 text-amber-950 p-4 rounded-2xl shadow-xl shadow-amber-500/20 flex items-center justify-center font-bold text-sm"
           >
-            +{xpGained} XP — Smart Decision Bonus! 🎯
+            +{xpGained} XP — {t('dashboard.xp_banner')}
           </motion.div>
         )}
       </AnimatePresence>
 
       <div className="relative w-full rounded-3xl overflow-hidden bg-gradient-to-br from-violet-900/60 to-fuchsia-900/60 border border-white/10 p-6 flex flex-col items-center">
         <div className="absolute top-4 right-4 bg-orange-500/20 text-orange-500 px-3 py-1 rounded-full font-bold flex items-center gap-1 text-xs border border-orange-500/30">
-          <Flame className="w-3 h-3" /> {streak} days
+          <Flame className="w-3 h-3" /> {streak} {t('dashboard.days')}
         </div>
         
         <div className="w-20 h-20 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-4xl shadow-[0_0_30px_rgba(139,92,246,0.3)] border border-white/20 mb-3">
           {getAvatarEmoji()}
         </div>
         
-        <h2 className="font-bold text-lg text-white mb-1">{personality || "The Beginner"}</h2>
+        <h2 className="font-bold text-lg text-white mb-1">{personality || t('dashboard.beginner')}</h2>
+        <p className="text-xs text-center text-white/20 font-bold mt-2 mb-2">{t('dashboard.microcopy')}</p>
         <div className="flex items-center gap-2 text-white/80 text-xs font-bold uppercase tracking-wider mb-4">
           <Star className="w-3 h-3 fill-current" /> Level {level}
         </div>
@@ -79,19 +83,19 @@ export default function Dashboard() {
       <div className="grid grid-cols-3 gap-3">
         <Card className="bg-card shadow-sm border">
           <CardContent className="p-3 text-center">
-            <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">Balance</p>
+            <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">{t('dashboard.balance')}</p>
             <p className="font-black text-sm">{virtualBalance.toLocaleString()}</p>
           </CardContent>
         </Card>
         <Card className="bg-card shadow-sm border">
           <CardContent className="p-3 text-center">
-            <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">Score</p>
+            <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">{t('dashboard.score')}</p>
             <p className="font-black text-sm text-secondary">{score}</p>
           </CardContent>
         </Card>
         <Card className="bg-card shadow-sm border">
           <CardContent className="p-3 text-center">
-            <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">Streak</p>
+            <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">{t('dashboard.streak')}</p>
             <p className="font-black text-sm text-orange-500">{streak} 🔥</p>
           </CardContent>
         </Card>
@@ -99,7 +103,7 @@ export default function Dashboard() {
 
       <div>
         <div className="flex justify-between items-center mb-3">
-          <h2 className="font-bold flex items-center gap-2"><Trophy className="w-4 h-4 text-accent" /> Badges</h2>
+          <h2 className="font-bold flex items-center gap-2"><Trophy className="w-4 h-4 text-accent" /> {t('dashboard.badges')}</h2>
         </div>
         <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide px-1">
           <div className="bg-card border rounded-2xl p-3 shrink-0 flex flex-col items-center justify-center min-w-[80px] shadow-sm relative overflow-hidden">
@@ -132,8 +136,8 @@ export default function Dashboard() {
               <Target className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
             <div className="flex-1">
-              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">Current Goal</p>
-              <h3 className="font-bold text-lg leading-tight">Save for a new phone</h3>
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">{t('dashboard.goal_label')}</p>
+              <h3 className="font-bold text-lg leading-tight">{t('dashboard.goal_title')}</h3>
               <p className="text-sm font-bold mt-1">680 <span className="text-muted-foreground font-medium">/ 1,200 SAR</span></p>
             </div>
           </div>
@@ -151,7 +155,7 @@ export default function Dashboard() {
               style={{ width: "20%" }}
             />
           </div>
-          <p className="text-xs text-right mt-2 font-bold text-blue-600 dark:text-blue-400">57% there 📱</p>
+          <p className="text-xs text-right mt-2 font-bold text-blue-600 dark:text-blue-400">{t('dashboard.goal_pct')}</p>
         </CardContent>
       </Card>
 
@@ -163,8 +167,8 @@ export default function Dashboard() {
             transition={{ repeat: Infinity, duration: 2 }}
           />
           <span className="relative z-10 flex items-center font-bold">
-            Start Today's Challenge
-            <Play className="ml-2 w-5 h-5 fill-current group-hover:translate-x-1 transition-transform" />
+            {t('dashboard.cta')}
+            <Play className="ms-2 w-5 h-5 fill-current group-hover:translate-x-1 transition-transform" />
           </span>
         </Button>
       </Link>

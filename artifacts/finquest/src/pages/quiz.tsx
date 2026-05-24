@@ -4,108 +4,109 @@ import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { useAppStore } from '@/lib/store';
 import { Sparkles, Star, Zap, Target, Trophy } from 'lucide-react';
+import { useLang } from '@/lib/i18n';
 
-const QUESTIONS = [
+const getQuestions = (t: (key: string) => string) => [
   {
     id: 1,
-    text: "If you receive 500 SAR, what do you do first?",
+    text: t('quiz.q1'),
     icon: "💰",
     options: [
-      { label: "Save it all", emoji: "🏦" },
-      { label: "Spend some", emoji: "🛍️" },
-      { label: "Invest it", emoji: "📈" },
-      { label: "Give to family", emoji: "❤️" },
+      { label: t('quiz.q1.a'), emoji: "🏦" },
+      { label: t('quiz.q1.b'), emoji: "🛍️" },
+      { label: t('quiz.q1.c'), emoji: "📈" },
+      { label: t('quiz.q1.d'), emoji: "❤️" },
     ],
   },
   {
     id: 2,
-    text: "You see a limited-time sale on something you want. What happens?",
+    text: t('quiz.q2'),
     icon: "🏷️",
     options: [
-      { label: "Buy immediately", emoji: "⚡" },
-      { label: "Wait and think", emoji: "🤔" },
-      { label: "Skip it", emoji: "🚶" },
-      { label: "Compare prices", emoji: "🔍" },
+      { label: t('quiz.q2.a'), emoji: "⚡" },
+      { label: t('quiz.q2.b'), emoji: "🤔" },
+      { label: t('quiz.q2.c'), emoji: "🚶" },
+      { label: t('quiz.q2.d'), emoji: "🔍" },
     ],
   },
   {
     id: 3,
-    text: "Friends invite you to an expensive dinner before end of month. What do you choose?",
+    text: t('quiz.q3'),
     icon: "🍽️",
     options: [
-      { label: "Go anyway", emoji: "🎉" },
-      { label: "Suggest cheaper place", emoji: "🍕" },
-      { label: "Skip and stay in", emoji: "🏠" },
-      { label: "Pay and feel guilty", emoji: "😬" },
+      { label: t('quiz.q3.a'), emoji: "🎉" },
+      { label: t('quiz.q3.b'), emoji: "🍕" },
+      { label: t('quiz.q3.c'), emoji: "🏠" },
+      { label: t('quiz.q3.d'), emoji: "😬" },
     ],
   },
   {
     id: 4,
-    text: "Do you usually track your spending?",
+    text: t('quiz.q4'),
     icon: "📊",
     options: [
-      { label: "Always", emoji: "✅" },
-      { label: "Sometimes", emoji: "🔄" },
-      { label: "Rarely", emoji: "😅" },
-      { label: "Never", emoji: "🙈" },
+      { label: t('quiz.q4.a'), emoji: "✅" },
+      { label: t('quiz.q4.b'), emoji: "🔄" },
+      { label: t('quiz.q4.c'), emoji: "😅" },
+      { label: t('quiz.q4.d'), emoji: "🙈" },
     ],
   },
   {
     id: 5,
-    text: "What financial goal matters most to you?",
+    text: t('quiz.q5'),
     icon: "🎯",
     options: [
-      { label: "Emergency fund", emoji: "🛡️" },
-      { label: "Travel", emoji: "✈️" },
-      { label: "New phone/gadget", emoji: "📱" },
-      { label: "Investment", emoji: "💎" },
+      { label: t('quiz.q5.a'), emoji: "🛡️" },
+      { label: t('quiz.q5.b'), emoji: "✈️" },
+      { label: t('quiz.q5.c'), emoji: "📱" },
+      { label: t('quiz.q5.d'), emoji: "💎" },
     ],
   },
 ];
 
-const PERSONALITIES = [
+const getPersonalities = (t: (key: string) => string) => [
   {
     key: '👑 Queen of Saving',
-    label: 'Queen of Saving',
+    label: t('persona.queen.label'),
     emoji: '👑',
     color: 'from-yellow-500 to-amber-400',
     glow: 'shadow-yellow-500/40',
     border: 'border-yellow-500/50',
-    desc: 'Disciplined, goal-oriented, and absolutely unshakeable. Your future self will thank you every single day.',
-    trait: 'Saver',
+    desc: t('persona.queen.desc'),
+    trait: t('persona.queen.trait'),
     icon: Trophy,
   },
   {
     key: '❤️ Emotional Spender',
-    label: 'Emotional Spender',
+    label: t('persona.emotional.label'),
     emoji: '❤️',
     color: 'from-rose-500 to-pink-400',
     glow: 'shadow-rose-500/40',
     border: 'border-rose-500/50',
-    desc: 'Impulsive, socially driven, and full of heart. You live for connections — just maybe not the credit card ones.',
-    trait: 'Social',
+    desc: t('persona.emotional.desc'),
+    trait: t('persona.emotional.trait'),
     icon: Zap,
   },
   {
     key: '⚖️ Balanced Boss',
-    label: 'Balanced Boss',
+    label: t('persona.balanced.label'),
     emoji: '⚖️',
     color: 'from-violet-500 to-purple-400',
     glow: 'shadow-violet-500/40',
     border: 'border-violet-500/50',
-    desc: 'Thoughtful, strategic, and cool under pressure. You know when to hold and when to go all in.',
-    trait: 'Strategic',
+    desc: t('persona.balanced.desc'),
+    trait: t('persona.balanced.trait'),
     icon: Star,
   },
   {
     key: '🚀 YOLO Buyer',
-    label: 'YOLO Buyer',
+    label: t('persona.yolo.label'),
     emoji: '🚀',
     color: 'from-cyan-500 to-sky-400',
     glow: 'shadow-cyan-500/40',
     border: 'border-cyan-500/50',
-    desc: "Spontaneous, fearless, and you live for now. Every day is payday — let's channel that energy smartly.",
-    trait: 'Bold',
+    desc: t('persona.yolo.desc'),
+    trait: t('persona.yolo.trait'),
     icon: Target,
   },
 ];
@@ -143,6 +144,7 @@ function FloatingOrbs() {
 }
 
 export default function Quiz() {
+  const { t } = useLang();
   const [step, setStep] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
@@ -150,16 +152,19 @@ export default function Quiz() {
   const { setPersonality, personality } = useAppStore();
   const [, setLocation] = useLocation();
 
+  const questions = getQuestions(t);
+  const personalities = getPersonalities(t);
+
   const handleSelect = (i: number) => {
     setSelected(i);
     setTimeout(() => {
       const newAnswers = [...answers, i];
       setAnswers(newAnswers);
       setSelected(null);
-      if (step < QUESTIONS.length - 1) {
+      if (step < questions.length - 1) {
         setStep(s => s + 1);
       } else {
-        const picks = PERSONALITIES;
+        const picks = personalities;
         const result = picks[Math.floor(Math.random() * picks.length)];
         setPersonality(result.key as Parameters<typeof setPersonality>[0]);
         setShowResult(true);
@@ -167,9 +172,9 @@ export default function Quiz() {
     }, 320);
   };
 
-  const progressPct = ((step + 1) / QUESTIONS.length) * 100;
+  const progressPct = ((step + 1) / questions.length) * 100;
 
-  const currentPersonality = PERSONALITIES.find(p => p.key === personality) ?? PERSONALITIES[0];
+  const currentPersonality = personalities.find(p => p.key === personality) ?? personalities[0];
 
   if (showResult) {
     const PersonIcon = currentPersonality.icon;
@@ -188,7 +193,7 @@ export default function Quiz() {
             transition={{ delay: 0.1 }}
             className="mb-6"
           >
-            <p className="text-base font-semibold text-white/50 tracking-widest uppercase mb-2">Your Financial Persona</p>
+            <p className="text-base font-semibold text-white/50 tracking-widest uppercase mb-2">{t('quiz.result_label')}</p>
             <div className="flex items-center justify-center gap-2 text-white/40">
               <div className="h-px flex-1 bg-white/10" />
               <Sparkles className="w-4 h-4" />
@@ -223,7 +228,7 @@ export default function Quiz() {
                 {currentPersonality.label}
               </h1>
               <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 bg-gradient-to-r ${currentPersonality.color} text-white/90`}>
-                {currentPersonality.trait} Type
+                {currentPersonality.trait} {t('quiz.result_trait')}
               </div>
               <p className="text-white/70 text-sm leading-relaxed">
                 {currentPersonality.desc}
@@ -243,7 +248,7 @@ export default function Quiz() {
               data-testid="button-start-training"
             >
               <Sparkles className="w-5 h-5 mr-2" />
-              Start Training
+              {t('quiz.result_cta')}
             </Button>
           </motion.div>
         </motion.div>
@@ -251,7 +256,7 @@ export default function Quiz() {
     );
   }
 
-  const currentQ = QUESTIONS[step];
+  const currentQ = questions[step];
 
   return (
     <div className="relative min-h-[100dvh] flex flex-col p-5 pt-10 pb-28 overflow-hidden">
@@ -261,7 +266,7 @@ export default function Quiz() {
       <div className="relative z-10 mb-8">
         <div className="flex justify-between items-center mb-3">
           <span className="text-sm font-bold text-white/50 tracking-wide">
-            QUESTION {step + 1} <span className="text-white/25">/ {QUESTIONS.length}</span>
+            {t('quiz.label')} {step + 1} <span className="text-white/25">{t('quiz.of')} {questions.length}</span>
           </span>
           <span className="text-sm font-black text-white/70">
             {Math.round(progressPct)}%
@@ -275,7 +280,7 @@ export default function Quiz() {
           />
         </div>
         <div className="flex gap-1.5 mt-3">
-          {QUESTIONS.map((_, i) => (
+          {questions.map((_, i) => (
             <motion.div
               key={i}
               className="flex-1 h-1 rounded-full"
@@ -313,7 +318,7 @@ export default function Quiz() {
               {currentQ.text}
             </h2>
             <p className="text-sm font-semibold text-violet-300/70 tracking-wide">
-              Your choices shape your financial personality.
+              {t('quiz.subtitle')}
             </p>
           </div>
 
