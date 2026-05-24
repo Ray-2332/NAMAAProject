@@ -34,11 +34,34 @@ export default function Home() {
           transition={{ type: 'spring', stiffness: 280, damping: 22 }}
           className="mb-8"
         >
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center shadow-[0_0_40px_rgba(139,92,246,0.5)]">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-              <path d="M20 6L23.5 16.5H34.5L26 23L29.5 33.5L20 27L10.5 33.5L14 23L5.5 16.5H16.5L20 6Z" fill="white" opacity="0.9"/>
-              <circle cx="30" cy="10" r="3" fill="white" opacity="0.7"/>
-            </svg>
+          <div className="relative w-20 h-20">
+            {/* Glow ring */}
+            <motion.div
+              animate={{ scale: [1, 1.18, 1], opacity: [0.4, 0.7, 0.4] }}
+              transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute inset-0 rounded-3xl bg-gradient-to-br from-violet-500 to-fuchsia-600 blur-xl"
+            />
+            {/* Icon box */}
+            <div className="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-violet-500 via-violet-600 to-fuchsia-600 flex items-center justify-center shadow-[0_8px_32px_rgba(139,92,246,0.55)] overflow-hidden">
+              {/* Sheen */}
+              <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent rounded-t-3xl pointer-events-none" />
+              {/* Custom FQ mark */}
+              <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+                {/* Coin ring */}
+                <circle cx="23" cy="27" r="12" stroke="white" strokeWidth="2.2" strokeOpacity="0.35" fill="none"/>
+                {/* Upward arrow shaft */}
+                <line x1="23" y1="31" x2="23" y2="10" stroke="white" strokeWidth="3" strokeLinecap="round"/>
+                {/* Arrow head */}
+                <path d="M16 17L23 10L30 17" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                {/* Coin center dot */}
+                <circle cx="23" cy="27" r="3.5" fill="white" fillOpacity="0.25"/>
+                {/* Sparkle — top right */}
+                <path d="M36 6 L37 9.2 L40.2 10.2 L37 11.2 L36 14.4 L35 11.2 L31.8 10.2 L35 9.2 Z" fill="white" fillOpacity="0.85"/>
+                {/* Tiny dot accents */}
+                <circle cx="9" cy="13" r="1.4" fill="white" fillOpacity="0.4"/>
+                <circle cx="40" cy="20" r="1" fill="white" fillOpacity="0.35"/>
+              </svg>
+            </div>
           </div>
         </motion.div>
 
