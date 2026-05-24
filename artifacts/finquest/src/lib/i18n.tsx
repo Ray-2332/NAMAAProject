@@ -271,7 +271,7 @@ const translations: Record<Lang, Record<string, string>> = {
     'challenge.label': 'تحدي اليوم',
     'challenge.scenario': 'صاحباتك دعوك لمطعم رهيب، بس أنتِ توفّرين لجوال جديد.',
     'challenge.risk': 'هدف الجوال في خطر 📱',
-    'challenge.c1': 'روحت وصرفت 180 ريال',
+    'challenge.c1': 'رحت وصرفت 180 ريال',
     'challenge.c2': 'قترحت مكان أرخص',
     'challenge.c3': 'قلت لا وادخّرت',
     'challenge.c4': 'صرفت من مدخراتك',
