@@ -1,16 +1,16 @@
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { AlertCircle, Target, Search, X } from 'lucide-react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { AlertCircle, Target, Search, X, TrendingUp } from 'lucide-react';
+import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { useState } from 'react';
 
 const data = [
-  { name: 'Food', value: 780, color: 'hsl(var(--chart-1))', icon: '🍔' },
-  { name: 'Shopping', value: 540, color: 'hsl(var(--chart-2))', icon: '🛍️' },
-  { name: 'Subs', value: 320, color: 'hsl(var(--chart-3))', icon: '📱' },
-  { name: 'Transport', value: 280, color: 'hsl(var(--chart-4))', icon: '🚗' },
-  { name: 'Other', value: 420, color: 'hsl(var(--chart-5))', icon: '✨' },
+  { name: 'Food', value: 780, color: '#8b5cf6', icon: '🍔', pct: 33 },
+  { name: 'Shopping', value: 540, color: '#d946ef', icon: '🛍️', pct: 23 },
+  { name: 'Subs', value: 320, color: '#06b6d4', icon: '📱', pct: 14 },
+  { name: 'Transport', value: 280, color: '#f59e0b', icon: '🚗', pct: 12 },
+  { name: 'Other', value: 420, color: '#64748b', icon: '✨', pct: 18 },
 ];
 
 export default function Insights() {
@@ -28,107 +28,145 @@ export default function Insights() {
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="p-6 pt-10 space-y-6"
+      className="p-6 pt-10 pb-24 space-y-8"
     >
-      <div className="text-center mb-8">
-        <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">This Month</p>
-        <h1 className="text-5xl font-black">2,340 <span className="text-2xl text-muted-foreground">SAR</span></h1>
+      <div className="text-center mb-6">
+        <p className="text-xs font-black text-muted-foreground uppercase tracking-[0.2em] mb-2">This Month</p>
+        <h1 className="text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/60 mb-2">
+          2,340 <span className="text-2xl text-muted-foreground font-bold">SAR</span>
+        </h1>
+        <div className="inline-flex items-center gap-1 text-red-500 bg-red-500/10 px-3 py-1 rounded-full text-sm font-bold">
+          <TrendingUp className="w-4 h-4" /> +12% vs last month
+        </div>
       </div>
 
-      <div className="h-[200px] w-full relative">
+      <div className="h-[250px] w-full relative mb-8">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={data}
               cx="50%"
               cy="50%"
-              innerRadius={60}
-              outerRadius={80}
-              paddingAngle={5}
+              innerRadius={70}
+              outerRadius={100}
+              paddingAngle={8}
               dataKey="value"
               stroke="none"
+              cornerRadius={8}
+              isAnimationActive={true}
+              animationBegin={0}
+              animationDuration={1500}
             >
               {data.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.color} />
               ))}
             </Pie>
-            <Tooltip 
-              formatter={(value) => `${value} SAR`}
-              contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}
-            />
           </PieChart>
         </ResponsiveContainer>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="text-center">
-            <span className="text-2xl font-bold">5</span>
-            <p className="text-[10px] text-muted-foreground uppercase font-bold">Categories</p>
+            <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Total</p>
+            <span className="text-2xl font-black">2.3k</span>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 mb-8">
-        {data.map(item => (
-          <div key={item.name} className="flex items-center gap-2 bg-card border p-2.5 rounded-xl shadow-sm">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm" style={{ backgroundColor: `${item.color}20` }}>
-              {item.icon}
+      <div className="space-y-3 mb-8">
+        {data.map((item, i) => (
+          <motion.div 
+            key={item.name}
+            initial={{ x: -20, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ delay: i * 0.1 }}
+            className="flex flex-col bg-card border rounded-2xl p-4 shadow-sm relative overflow-hidden"
+          >
+            <div className="absolute left-0 top-0 bottom-0 w-1" style={{ backgroundColor: item.color }} />
+            <div className="flex justify-between items-center mb-2 pl-2">
+              <div className="flex items-center gap-2">
+                <span className="text-lg">{item.icon}</span>
+                <span className="font-bold">{item.name}</span>
+              </div>
+              <div className="text-right">
+                <span className="font-bold">{item.value} SAR</span>
+                <span className="text-xs text-muted-foreground ml-2">{item.pct}%</span>
+              </div>
             </div>
-            <div>
-              <p className="text-xs font-bold">{item.name}</p>
-              <p className="text-[10px] text-muted-foreground">{item.value} SAR</p>
+            <div className="pl-2 w-full h-1.5 bg-muted rounded-full overflow-hidden">
+              <motion.div 
+                className="h-full rounded-full"
+                style={{ backgroundColor: item.color }}
+                initial={{ width: 0 }}
+                animate={{ width: `${item.pct}%` }}
+                transition={{ duration: 1, delay: 0.5 + i * 0.1 }}
+              />
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 
-      <Card className="border-2 border-primary/20 shadow-sm overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10" />
-        <CardContent className="p-5">
-          <div className="flex justify-between items-end mb-3">
+      <Card className="border-0 bg-violet-600 shadow-xl shadow-violet-600/20 text-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-bl-full -z-10 blur-xl" />
+        <CardContent className="p-6">
+          <div className="flex justify-between items-end mb-4">
             <div>
-              <p className="text-xs font-bold text-primary uppercase">Active Goal</p>
-              <h3 className="font-bold text-lg">Phone Goal</h3>
+              <p className="text-xs font-bold text-violet-200 uppercase tracking-widest mb-1">Active Goal</p>
+              <h3 className="font-black text-xl">Phone Goal</h3>
             </div>
             <div className="text-right">
-              <span className="font-bold">680</span> <span className="text-xs text-muted-foreground">/ 1,200</span>
+              <span className="font-black text-xl">680</span> <span className="text-sm text-violet-200">/ 1,200</span>
             </div>
           </div>
-          <Progress value={57} className="h-3 mb-2" />
-          <p className="text-xs text-right text-muted-foreground font-medium">57% completed</p>
+          <Progress value={57} className="h-3 mb-2 bg-black/20 [&>div]:bg-white" />
+          <p className="text-sm text-right font-bold text-violet-100">520 SAR to go 🎯</p>
         </CardContent>
       </Card>
 
-      <div className="space-y-3">
-        <h2 className="font-bold text-sm text-muted-foreground uppercase tracking-wider mb-4">AI Coach Nudges</h2>
-        {nudges.map(nudge => (
-          <motion.div 
-            key={nudge.id}
-            layout
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-          >
-            <Card className="border shadow-sm">
-              <CardContent className="p-4 flex gap-3 items-start relative">
-                <div className={`mt-0.5 p-2 rounded-full ${
-                  nudge.type === 'warning' ? 'bg-orange-500/10 text-orange-500' : 
-                  nudge.type === 'success' ? 'bg-green-500/10 text-green-500' : 
-                  'bg-blue-500/10 text-blue-500'
-                }`}>
-                  <nudge.icon className="w-4 h-4" />
-                </div>
-                <p className="text-sm font-medium pr-6 leading-snug">{nudge.text}</p>
-                <button 
-                  onClick={() => dismissNudge(nudge.id)}
-                  className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </CardContent>
-            </Card>
-          </motion.div>
-        ))}
+      <div className="space-y-4">
+        <h2 className="font-black text-sm text-muted-foreground uppercase tracking-widest mb-4">AI Coach Nudges</h2>
+        <AnimatePresence>
+          {nudges.map((nudge, i) => (
+            <motion.div 
+              key={nudge.id}
+              layout
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, scale: 0.9, x: -50 }}
+              transition={{ delay: i * 0.1, type: "spring" }}
+            >
+              <Card className="border-0 bg-card shadow-md relative overflow-hidden">
+                <div className={`absolute left-0 top-0 bottom-0 w-1 ${
+                  nudge.type === 'warning' ? 'bg-orange-500' : 
+                  nudge.type === 'success' ? 'bg-green-500' : 
+                  'bg-blue-500'
+                }`} />
+                <CardContent className="p-4 flex gap-4 items-center">
+                  <div className={`p-3 rounded-2xl ${
+                    nudge.type === 'warning' ? 'bg-orange-500/10 text-orange-500' : 
+                    nudge.type === 'success' ? 'bg-green-500/10 text-green-500' : 
+                    'bg-blue-500/10 text-blue-500'
+                  }`}>
+                    <nudge.icon className="w-5 h-5" />
+                  </div>
+                  <p className="text-sm font-bold flex-1 leading-snug">{nudge.text}</p>
+                  <button 
+                    onClick={() => dismissNudge(nudge.id)}
+                    className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-full transition-colors"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </AnimatePresence>
         {nudges.length === 0 && (
-          <p className="text-center text-sm text-muted-foreground py-8">All caught up! You're doing great. 🌟</p>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center text-sm font-bold text-muted-foreground py-8"
+          >
+            All caught up! You're doing great. 🌟
+          </motion.p>
         )}
       </div>
     </motion.div>

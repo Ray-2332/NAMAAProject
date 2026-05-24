@@ -17,6 +17,10 @@ interface AppState {
   setStreak: (s: number) => void;
   realModeUnlocked: boolean;
   setRealModeUnlocked: (u: boolean) => void;
+  lastDecisionScore: number;
+  setLastDecisionScore: (n: number) => void;
+  xpGained: number;
+  setXpGained: (n: number) => void;
 }
 
 const AppContext = createContext<AppState | undefined>(undefined);
@@ -29,6 +33,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [score, setScore] = useState(740);
   const [streak, setStreak] = useState(7);
   const [realModeUnlocked, setRealModeUnlocked] = useState(false);
+  const [lastDecisionScore, setLastDecisionScore] = useState(0);
+  const [xpGained, setXpGained] = useState(0);
 
   return (
     <AppContext.Provider value={{
@@ -38,7 +44,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       xp, setXp,
       score, setScore,
       streak, setStreak,
-      realModeUnlocked, setRealModeUnlocked
+      realModeUnlocked, setRealModeUnlocked,
+      lastDecisionScore, setLastDecisionScore,
+      xpGained, setXpGained
     }}>
       {children}
     </AppContext.Provider>

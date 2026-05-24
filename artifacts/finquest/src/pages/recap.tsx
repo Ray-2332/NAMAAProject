@@ -1,0 +1,259 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'wouter';
+import { useAppStore } from '@/lib/store';
+import { Button } from '@/components/ui/button';
+import { ChevronRight, ArrowRight, Share2, Flame, Award, Zap } from 'lucide-react';
+
+export default function Recap() {
+  const [section, setSection] = useState(0);
+  const { score, level } = useAppStore();
+  const totalSections = 5;
+
+  const nextSection = () => {
+    if (section < totalSections - 1) setSection(s => s + 1);
+  };
+
+  const sections = [
+    // Section 1: Overview
+    <motion.div key="s1" className="h-full flex flex-col justify-center px-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <div className="text-center mb-10">
+        <p className="text-xs font-black text-violet-300 uppercase tracking-[0.3em] mb-4">Week 12 Recap</p>
+        <h2 className="text-4xl font-black text-white leading-tight">Your Week in Numbers</h2>
+      </div>
+      <div className="grid gap-4">
+        {[
+          { icon: "💪", text: "4 impulse buys avoided" },
+          { icon: "🔥", text: "6-day savings streak" },
+          { icon: "📅", text: "Monday — most responsible day" },
+          { icon: "😭", text: "Thursday — mood spender alert" }
+        ].map((item, i) => (
+          <motion.div 
+            key={i}
+            initial={{ x: -50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ delay: i * 0.15 + 0.3 }}
+            className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl flex items-center gap-4"
+          >
+            <span className="text-3xl">{item.icon}</span>
+            <span className="font-bold text-white text-lg">{item.text}</span>
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>,
+
+    // Section 2: Category
+    <motion.div key="s2" className="h-full flex flex-col justify-center px-6 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <p className="text-sm font-black text-fuchsia-300 uppercase tracking-widest mb-6">Your Biggest Category</p>
+      <motion.div 
+        initial={{ scale: 0.5, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: "spring", bounce: 0.5, delay: 0.2 }}
+        className="text-8xl mb-6 drop-shadow-2xl"
+      >
+        🍔
+      </motion.div>
+      <motion.h2 
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.4 }}
+        className="text-5xl font-black text-white mb-4"
+      >
+        Food
+      </motion.h2>
+      <motion.p 
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.5 }}
+        className="text-2xl font-bold text-fuchsia-200 mb-2"
+      >
+        780 SAR
+      </motion.p>
+      <motion.p 
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.6 }}
+        className="text-lg font-medium text-white/70 mb-10"
+      >
+        33% of your spending
+      </motion.p>
+      <motion.div 
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.8 }}
+        className="bg-red-500/20 border border-red-500/30 text-red-200 px-4 py-2 rounded-xl inline-block mx-auto font-bold"
+      >
+        That's 35% more than last week 📈
+      </motion.div>
+    </motion.div>,
+
+    // Section 3: Win
+    <motion.div key="s3" className="h-full flex flex-col justify-center px-6 text-center relative" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      {/* Fake Confetti */}
+      {Array.from({ length: 12 }).map((_, i) => (
+        <motion.div
+          key={`conf-${i}`}
+          className="absolute w-3 h-3 rounded-sm bg-cyan-400 z-0"
+          initial={{ x: '50%', y: '50%', scale: 0 }}
+          animate={{ 
+            x: `${Math.random() * 100}%`, 
+            y: `${Math.random() * 100}%`,
+            scale: 1,
+            rotate: Math.random() * 360,
+            opacity: [1, 0]
+          }}
+          transition={{ duration: 2, ease: "easeOut" }}
+        />
+      ))}
+      <div className="relative z-10">
+        <p className="text-sm font-black text-cyan-300 uppercase tracking-widest mb-6">Win of the Week</p>
+        <h2 className="text-4xl font-black text-white leading-tight mb-8">
+          You saved <span className="text-cyan-400">320 SAR</span> this week!
+        </h2>
+        
+        <div className="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-3xl mb-8">
+          <p className="text-lg font-bold text-white mb-2">Phone Goal 📱</p>
+          <div className="w-full h-4 bg-black/40 rounded-full overflow-hidden mb-2 relative">
+            <motion.div 
+              className="absolute top-0 bottom-0 left-0 bg-cyan-400"
+              initial={{ width: 0 }}
+              animate={{ width: "57%" }}
+              transition={{ delay: 0.5, duration: 1 }}
+            />
+          </div>
+          <p className="text-sm font-bold text-cyan-200">Now 57% there!</p>
+        </div>
+
+        <motion.div 
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 1 }}
+          className="italic text-2xl font-bold text-white/80 font-serif"
+        >
+          "Okayyy financially responsible era 👀"
+        </motion.div>
+      </div>
+    </motion.div>,
+
+    // Section 4: Score
+    <motion.div key="s4" className="h-full flex flex-col justify-center px-6 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <p className="text-sm font-black text-amber-300 uppercase tracking-widest mb-10">Your FinQuest Score</p>
+      
+      <div className="relative w-64 h-64 mx-auto mb-10">
+        <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="8" />
+          <motion.circle 
+            cx="50" cy="50" r="45" fill="none" stroke="#fbbf24" strokeWidth="8"
+            strokeDasharray="283"
+            initial={{ strokeDashoffset: 283 }}
+            animate={{ strokeDashoffset: 283 - (283 * (score/1000)) }}
+            transition={{ duration: 1.5, ease: "easeOut", delay: 0.3 }}
+            strokeLinecap="round"
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-5xl font-black text-white">{score}</span>
+          <span className="text-sm font-bold text-amber-200 uppercase tracking-wider mt-1">Score</span>
+        </div>
+      </div>
+
+      <div className="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-3xl space-y-4">
+        <div className="flex justify-between items-center border-b border-white/10 pb-4">
+          <span className="font-bold text-white/70">Ranking</span>
+          <span className="font-black text-white flex items-center gap-1"><Flame className="w-4 h-4 text-amber-400"/> Top 15%</span>
+        </div>
+        <div className="flex justify-between items-center border-b border-white/10 pb-4">
+          <span className="font-bold text-white/70">Level</span>
+          <span className="font-black text-white flex items-center gap-1"><Zap className="w-4 h-4 text-amber-400"/> Lv {level}</span>
+        </div>
+        <div className="flex justify-between items-center">
+          <span className="font-bold text-white/70">Badges Earned</span>
+          <span className="font-black text-white flex items-center gap-1"><Award className="w-4 h-4 text-amber-400"/> 3</span>
+        </div>
+      </div>
+    </motion.div>,
+
+    // Section 5: Share
+    <motion.div key="s5" className="h-full flex flex-col justify-center px-6 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <h2 className="text-5xl font-black text-white leading-tight mb-10">
+        Your week was <br/><span className="text-6xl">🔥</span>
+      </h2>
+      
+      <div className="bg-gradient-to-br from-violet-600 to-fuchsia-600 p-6 rounded-3xl shadow-2xl mb-10 relative overflow-hidden text-left border border-white/20">
+        <div className="absolute top-0 right-0 p-4 opacity-50"><Flame className="w-24 h-24 text-white"/></div>
+        <p className="text-white/80 font-bold uppercase tracking-widest text-xs mb-4">FinQuest Weekly</p>
+        <p className="text-3xl font-black text-white mb-2">{score} Score</p>
+        <p className="text-lg font-bold text-white/90 mb-6">Top 15% Saver</p>
+        <div className="flex gap-2">
+          <span className="bg-white/20 px-3 py-1 rounded-lg text-xs font-bold text-white">💰 320 Saved</span>
+          <span className="bg-white/20 px-3 py-1 rounded-lg text-xs font-bold text-white">🎯 Goal 57%</span>
+        </div>
+      </div>
+
+      <div className="space-y-4 w-full">
+        <Button size="lg" className="w-full h-16 rounded-2xl text-lg font-bold bg-white text-black hover:bg-white/90 shadow-xl" onClick={() => {}}>
+          <Share2 className="mr-2 w-5 h-5" /> Share Recap
+        </Button>
+        <Link href="/dashboard">
+          <Button variant="ghost" className="w-full h-14 rounded-2xl font-bold text-white/60 hover:text-white hover:bg-white/10">
+            Back to Dashboard <ArrowRight className="ml-2 w-4 h-4" />
+          </Button>
+        </Link>
+      </div>
+    </motion.div>
+  ];
+
+  return (
+    <div className="fixed inset-0 z-50 bg-zinc-950 flex flex-col touch-none">
+      {/* Dynamic Background */}
+      <motion.div 
+        className="absolute inset-0 opacity-40 transition-colors duration-1000"
+        style={{
+          background: `radial-gradient(circle at 50% 50%, ${
+            section === 0 ? '#4c1d95' : 
+            section === 1 ? '#86198f' : 
+            section === 2 ? '#0891b2' : 
+            section === 3 ? '#b45309' : 
+            '#6d28d9'
+          } 0%, transparent 100%)`
+        }}
+      />
+
+      {/* Progress Bars */}
+      <div className="absolute top-4 left-4 right-4 flex gap-2 z-10">
+        {sections.map((_, i) => (
+          <div key={i} className="h-1.5 flex-1 bg-white/20 rounded-full overflow-hidden">
+            {i <= section && (
+              <motion.div 
+                className="h-full bg-white rounded-full"
+                initial={{ width: i < section ? "100%" : "0%" }}
+                animate={{ width: "100%" }}
+                transition={{ duration: i === section ? 5 : 0, ease: "linear" }}
+                onAnimationComplete={() => {
+                  if (i === section && section < totalSections - 1) nextSection();
+                }}
+              />
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Content */}
+      <div className="flex-1 relative z-10" onClick={nextSection}>
+        <AnimatePresence mode="wait">
+          {sections[section]}
+        </AnimatePresence>
+      </div>
+
+      {/* Navigation Indicators */}
+      <div className="absolute bottom-8 left-0 right-0 flex justify-center gap-2 z-10 pointer-events-none">
+        {sections.map((_, i) => (
+          <div 
+            key={i} 
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${i === section ? 'bg-white scale-125' : 'bg-white/30'}`} 
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -14,6 +14,7 @@ import Challenge from "./pages/challenge";
 import Unlock from "./pages/unlock";
 import Insights from "./pages/insights";
 import Banks from "./pages/banks";
+import Recap from "./pages/recap";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ function Router() {
         <Route path="/unlock" component={Unlock} />
         <Route path="/insights" component={Insights} />
         <Route path="/banks" component={Banks} />
+        <Route path="/recap" component={Recap} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
