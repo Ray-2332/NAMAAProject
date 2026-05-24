@@ -1,0 +1,131 @@
+انسخي هذا وحطيه في **Replit Agent**:
+
+```text
+Build a polished interactive web prototype for a fintech hackathon idea.
+
+Project name: FinQuest
+
+Core idea:
+FinQuest is a gamified financial literacy extension for banks. It helps teenagers and young adults improve their financial behavior through a journey that starts with virtual money and realistic financial scenarios, then unlocks an optional real-bank-account tracking mode after the user reaches a certain level.
+
+The prototype should feel modern, playful, and Gen Z-friendly, with a TikTok/Duolingo-style vibe, not a boring banking dashboard.
+
+Build a responsive web app with the following screens:
+
+1. Landing / Hero Page
+- Big catchy headline:
+  “Don’t just learn money. Live it.”
+- Subheadline:
+  “A gamified financial coach that turns spending habits into smarter decisions.”
+- CTA button: “Start the Journey”
+- Short explanation:
+  “FinQuest starts with safe virtual-money challenges, then unlocks real spending insights when the user is ready.”
+
+2. Financial Personality Quiz
+Create a short interactive quiz with 5 questions.
+Example questions:
+- If you receive 500 SAR, what do you do first?
+- You see a limited-time sale on something you want. What happens?
+- Your friends invite you to an expensive dinner before the end of the month. What do you choose?
+- Do you usually track your spending?
+- What financial goal matters most to you?
+
+After submitting, show a result such as:
+- Queen of Saving
+- Emotional Spender
+- Balanced Boss
+- YOLO Buyer
+
+3. Training Mode Dashboard
+This is the virtual-money phase.
+Show:
+- Virtual balance: 1,500 SAR
+- Level progress
+- Financial score
+- Streak
+- Badges
+- Current goal: “Save for a new phone”
+- Button: “Start Today’s Challenge”
+
+4. Scenario Challenge Screen
+Create one strong financial scenario:
+“Your friends invited you to a trendy restaurant, but you’re saving for a phone. What do you do?”
+
+Options:
+- Go and spend 180 SAR
+- Suggest a cheaper place
+- Skip and save
+- Use savings
+
+After choosing an option, show impact:
+- Balance changed
+- Financial score changed
+- Fun AI feedback message
+Examples:
+“Okay Queen of Saving, that was a smart move.”
+“Your wallet just screamed. Maybe rethink this one.”
+“Good balance! You protected your goal without killing the vibe.”
+
+5. Unlock Real Mode
+After completing a few challenges or reaching Level 3, show a locked/unlocked card:
+“Real Mode Unlocked”
+Explain:
+“Now you can optionally connect your bank account to track real spending behavior. FinQuest will not control your money. It only analyzes patterns and gives smart nudges.”
+
+Include mock features:
+- Spending insights
+- Smart alerts
+- Goal tracking
+- AI financial coach
+- Weekly behavior summary
+
+6. Real Spending Insights Dashboard
+This should be a mock dashboard, not real bank integration.
+Show:
+- Monthly spending
+- Top categories: Food, Shopping, Subscriptions, Transport
+- Goal progress
+- AI nudges
+Examples:
+“You spent 35% more on food this week.”
+“You’re close to your phone goal. Don’t let one impulse buy ruin the streak.”
+“3 subscriptions detected. Want to review them?”
+
+7. Business Model / Why Banks Care Page
+Show a simple section:
+Business Model: B2B2C
+Banks can offer FinQuest to young customers as a financial literacy and engagement tool.
+
+Value for banks:
+- Increases youth engagement
+- Builds financially aware future customers
+- Supports financial literacy initiatives
+- Creates a modern brand image
+- Helps users understand their behavior before using real financial products
+
+Design style:
+- Clean fintech look
+- Fun playful cards
+- Bright but professional colors
+- Rounded corners
+- Smooth animations
+- Mobile-first design
+- Use emojis lightly but professionally
+- Use fake data only
+
+Technical requirements:
+- Use React if possible
+- Make it fully interactive
+- No backend required
+- No real payment or banking integration
+- Use mock data
+- Add simple animations and transitions
+- Make navigation clear
+- The prototype should be ready to demo in 5 minutes
+
+Important:
+The main story should be clear:
+FinQuest starts as a safe financial simulation using virtual money, then gradually unlocks optional real spending insights after the user proves basic financial awareness.
+
+Please build the full prototype with polished UI and working interactions.
+```
