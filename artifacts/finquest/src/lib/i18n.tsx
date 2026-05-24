@@ -218,7 +218,7 @@ const translations: Record<Lang, Record<string, string>> = {
     'quiz.q1.b': 'أصرف شوي',
     'quiz.q1.c': 'أستثمره',
     'quiz.q1.d': 'أعطيه للعايلة',
-    'quiz.q2': 'تشوف تخفيضات على شي تبيه. وش تسوي؟',
+    'quiz.q2': 'شفت تخفيضات على شي تبيه وش تسوي؟',
     'quiz.q2.a': 'أشتريه فوراً',
     'quiz.q2.b': 'أنتظر وأفكّر',
     'quiz.q2.c': 'أتجاهله',
