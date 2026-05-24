@@ -12,8 +12,8 @@ interface LangContextType {
 const translations: Record<Lang, Record<string, string>> = {
   en: {
     // Home
-    'home.line1': "Don't just learn money.",
-    'home.line2': 'Live it.',
+    'home.line1': "Money isn't the problem.",
+    'home.line2': 'Habits are.',
     'home.sub': 'A gamified financial coach that turns spending habits into smarter decisions.',
     'home.cta': 'Start the Journey',
     'home.feat1_title': 'Safe Training First',
@@ -193,8 +193,8 @@ const translations: Record<Lang, Record<string, string>> = {
   ar: {
     // Home
     'home.hook1': 'جيل كامل يتخذ قرارات مالية يومياً.',
-    'home.line1': 'ما تتعلم الفلوس فقط.',
-    'home.line2': 'عيشها.',
+    'home.line1': 'المشكلة مو بالفلوس...',
+    'home.line2': 'المشكلة بعاداتنا معها.',
     'home.sub': 'مدرّب مالي تفاعلي يحوّل عادات الصرف لقرارات أذكى.',
     'home.cta': 'ابدأ الرحلة',
     'home.feat1_title': 'تدريب آمن أولاً',
