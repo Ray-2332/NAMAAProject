@@ -1,17 +1,24 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { useAppStore } from '@/lib/store';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Flame, Trophy, Target, Star, LockKeyhole, Play } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { Flame, Trophy, Target, Star, LockKeyhole, Play, Brain, Sparkles, Zap, PiggyBank, Users } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
+import { profileLabel, getProfileInsights } from '@/lib/coach';
 
 export default function Dashboard() {
-  const { t } = useLang();
-  const { virtualBalance, level, xp, score, streak, personality, xpGained, setXpGained } = useAppStore();
+  const { t, lang } = useLang();
+  const { virtualBalance, level, xp, score, streak, personality, xpGained, setXpGained, profile, decisionHistory } = useAppStore();
+  const insights = useMemo(() => getProfileInsights(profile, decisionHistory, lang), [profile, decisionHistory, lang]);
+  const [insightIdx, setInsightIdx] = useState(0);
+  useEffect(() => {
+    if (insights.length <= 1) return undefined;
+    const id = setInterval(() => setInsightIdx(i => (i + 1) % insights.length), 4500);
+    return () => clearInterval(id);
+  }, [insights.length]);
   const [showReward, setShowReward] = useState(false);
 
   useEffect(() => {
@@ -159,6 +166,99 @@ export default function Dashboard() {
         </CardContent>
       </Card>
 
+      {/* Behavioral Profile — AI Coach */}
+      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-900 to-violet-950/40 border border-white/[0.08] p-5">
+        <div className="absolute -top-12 -end-12 w-40 h-40 bg-violet-600/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="flex items-center justify-between mb-1 relative">
+          <div className="flex items-center gap-2">
+            <div className="bg-violet-500/15 p-1.5 rounded-lg">
+              <Brain className="w-4 h-4 text-violet-400" />
+            </div>
+            <h2 className="font-black text-white text-sm">{t('profile.title')}</h2>
+          </div>
+          <motion.div
+            animate={{ opacity: [0.4, 1, 0.4] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="w-2 h-2 rounded-full bg-violet-400"
+          />
+        </div>
+        <p className="text-[11px] text-white/40 mb-5 relative">{t('profile.sub')}</p>
+
+        <div className="space-y-3 mb-5 relative">
+          <MetricBar
+            icon={<Zap className="w-3.5 h-3.5" />}
+            label={t('profile.impulse')}
+            value={profile.impulseRisk}
+            tier={profileLabel('impulseRisk', profile.impulseRisk, lang)}
+            color="from-red-500 to-orange-400"
+            inverse
+          />
+          <MetricBar
+            icon={<Users className="w-3.5 h-3.5" />}
+            label={t('profile.social')}
+            value={profile.socialPressure}
+            tier={profileLabel('socialPressure', profile.socialPressure, lang)}
+            color="from-fuchsia-500 to-pink-400"
+            inverse
+          />
+          <MetricBar
+            icon={<Target className="w-3.5 h-3.5" />}
+            label={t('profile.goal')}
+            value={profile.goalCommitment}
+            tier={profileLabel('goalCommitment', profile.goalCommitment, lang)}
+            color="from-violet-500 to-fuchsia-500"
+          />
+          <MetricBar
+            icon={<PiggyBank className="w-3.5 h-3.5" />}
+            label={t('profile.saving')}
+            value={profile.savingDiscipline}
+            tier={profileLabel('savingDiscipline', profile.savingDiscipline, lang)}
+            color="from-cyan-400 to-emerald-400"
+          />
+        </div>
+
+        <div className="flex items-center justify-between bg-white/[0.04] border border-white/[0.06] rounded-2xl px-4 py-3 mb-4 relative">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <span className="text-[11px] font-bold text-white/60 uppercase tracking-wider">{t('profile.trigger')}</span>
+          </div>
+          <span className="text-sm font-black text-amber-400">
+            {profileLabel('emotionalTrigger', profile.emotionalTrigger, lang)}
+          </span>
+        </div>
+
+        {/* Coach Pulse — rotating insight */}
+        <div className="relative bg-gradient-to-br from-violet-600/15 to-fuchsia-600/10 border border-violet-500/20 rounded-2xl p-4 overflow-hidden">
+          <div className="flex items-center gap-1.5 mb-2">
+            <Brain className="w-3 h-3 text-violet-400" />
+            <span className="text-[10px] font-black text-violet-300 uppercase tracking-[0.15em]">{t('profile.coach_pulse')}</span>
+          </div>
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={insightIdx}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.4 }}
+              className="text-sm font-bold text-white leading-snug"
+            >
+              {insights[insightIdx] ?? t('profile.analyzing')}
+            </motion.p>
+          </AnimatePresence>
+          {insights.length > 1 && (
+            <div className="flex gap-1 mt-3">
+              {insights.map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-0.5 flex-1 rounded-full transition-colors ${i === insightIdx ? 'bg-violet-400' : 'bg-white/10'}`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
       <Link href="/challenge">
         <Button size="lg" className="w-full h-16 text-lg rounded-2xl shadow-[0_0_40px_rgba(139,92,246,0.3)] bg-gradient-to-r from-primary to-secondary hover:scale-[1.02] transition-transform group text-white border-0 relative overflow-hidden" data-testid="btn-start-challenge">
           <motion.div 
@@ -173,5 +273,41 @@ export default function Dashboard() {
         </Button>
       </Link>
     </motion.div>
+  );
+}
+
+function MetricBar({
+  icon, label, value, tier, color, inverse = false,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: number;
+  tier: string;
+  color: string;
+  inverse?: boolean;
+}) {
+  const tierColor =
+    inverse
+      ? (value >= 65 ? 'text-red-400' : value >= 35 ? 'text-amber-400' : 'text-emerald-400')
+      : (value >= 65 ? 'text-emerald-400' : value >= 35 ? 'text-amber-400' : 'text-white/50');
+
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-1.5">
+        <div className="flex items-center gap-2 text-white/70">
+          <span className="text-white/50">{icon}</span>
+          <span className="text-xs font-bold">{label}</span>
+        </div>
+        <span className={`text-[10px] font-black uppercase tracking-wider ${tierColor}`}>{tier}</span>
+      </div>
+      <div className="relative h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: `${value}%` }}
+          transition={{ duration: 1.2, ease: 'easeOut' }}
+          className={`h-full rounded-full bg-gradient-to-r ${color}`}
+        />
+      </div>
+    </div>
   );
 }

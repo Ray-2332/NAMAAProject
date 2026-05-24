@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, ReactNode } from 'react';
+import { Decision, BehaviorProfile, computeProfile } from './coach';
 
 type Personality = '👑 Queen of Saving' | '❤️ Emotional Spender' | '⚖️ Balanced Boss' | '🚀 YOLO Buyer' | null;
 
@@ -21,9 +22,26 @@ interface AppState {
   setLastDecisionScore: (n: number) => void;
   xpGained: number;
   setXpGained: (n: number) => void;
+  decisionHistory: Decision[];
+  addDecision: (d: Decision) => void;
+  resetHistory: () => void;
+  profile: BehaviorProfile;
 }
 
 const AppContext = createContext<AppState | undefined>(undefined);
+
+const HISTORY_KEY = 'fq-history';
+
+function loadHistory(): Decision[] {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [personality, setPersonality] = useState<Personality>(null);
@@ -35,6 +53,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [realModeUnlocked, setRealModeUnlocked] = useState(false);
   const [lastDecisionScore, setLastDecisionScore] = useState(0);
   const [xpGained, setXpGained] = useState(0);
+  const [decisionHistory, setDecisionHistory] = useState<Decision[]>(() => loadHistory());
+
+  useEffect(() => {
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(decisionHistory)); } catch { /* ignore */ }
+  }, [decisionHistory]);
+
+  const addDecision = useCallback((d: Decision) => {
+    setDecisionHistory(prev => [...prev, d].slice(-50));
+  }, []);
+
+  const resetHistory = useCallback(() => setDecisionHistory([]), []);
+
+  const profile = useMemo(() => computeProfile(decisionHistory), [decisionHistory]);
 
   return (
     <AppContext.Provider value={{
@@ -46,7 +77,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       streak, setStreak,
       realModeUnlocked, setRealModeUnlocked,
       lastDecisionScore, setLastDecisionScore,
-      xpGained, setXpGained
+      xpGained, setXpGained,
+      decisionHistory, addDecision, resetHistory,
+      profile,
     }}>
       {children}
     </AppContext.Provider>

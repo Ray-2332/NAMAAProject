@@ -85,6 +85,15 @@ const translations: Record<Lang, Record<string, string>> = {
     'dashboard.xp_banner': 'Smart Decision Bonus! 🎯',
     'dashboard.beginner': 'The Beginner',
     'dashboard.microcopy': 'Locked in 🔒',
+    'profile.title': 'Behavioral Profile',
+    'profile.sub': 'How your money brain actually works',
+    'profile.impulse': 'Impulse Spending Risk',
+    'profile.social': 'Social Pressure Influence',
+    'profile.goal': 'Goal Commitment',
+    'profile.saving': 'Saving Discipline',
+    'profile.trigger': 'Top Spending Trigger',
+    'profile.coach_pulse': 'Coach Pulse',
+    'profile.analyzing': 'Analyzing your patterns…',
 
     // Challenge
     'challenge.label': "TODAY'S CHALLENGE",
@@ -266,6 +275,15 @@ const translations: Record<Lang, Record<string, string>> = {
     'dashboard.xp_banner': 'قرار ذكي — نقاط إضافية! 🎯',
     'dashboard.beginner': 'المبتدئ',
     'dashboard.microcopy': 'الوضع تحت السيطرة 🔒',
+    'profile.title': 'تحليلك السلوكي',
+    'profile.sub': 'كيف يشتغل عقلك مع الفلوس فعلاً',
+    'profile.impulse': 'خطر الصرف الاندفاعي',
+    'profile.social': 'تأثير الضغط الاجتماعي',
+    'profile.goal': 'الالتزام بالأهداف',
+    'profile.saving': 'انضباط الادخار',
+    'profile.trigger': 'أكبر محفّز للصرف',
+    'profile.coach_pulse': 'نبض المدرّب',
+    'profile.analyzing': 'أحلّل أنماطك...',
 
     // Challenge
     'challenge.label': 'تحدي اليوم',

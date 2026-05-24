@@ -1,0 +1,113 @@
+IMPORTANT:
+The current challenge/quest system feels too static and superficial.
+
+Right now:
+- users choose between 4 options
+- points increase/decrease
+- but the experience does not feel intelligent or personalized
+
+We want FinQuest to feel like an AI-powered behavioral financial coach.
+
+Please redesign the QUEST / CHALLENGE SYSTEM to work like this:
+
+-----------------------------------
+1. Behavioral Tracking System
+-----------------------------------
+
+The AI should analyze:
+- repeated spending decisions
+- emotional spending patterns
+- social pressure spending
+- impulsive behavior
+- savings consistency
+- time-based spending habits
+- goal commitment
+
+The app should remember user behavior over time.
+
+-----------------------------------
+2. Dynamic AI Insights
+-----------------------------------
+
+Instead of generic responses, generate personalized feedback.
+
+Examples:
+
+“We noticed you spend more when influenced by friends 👀”
+
+“You tend to make emotional purchases late at night.”
+
+“You protect your savings goals well under pressure 🔥”
+
+“Food delivery is becoming your financial villain 😭”
+
+The feedback should evolve based on user behavior patterns.
+
+-----------------------------------
+3. Adaptive Scenarios
+-----------------------------------
+
+Future challenges should change based on previous user choices.
+
+Example:
+If the user overspends on food:
+- show more food temptation scenarios
+- show delivery discount situations
+- suggest budgeting challenges
+
+If the user saves consistently:
+- unlock investment-related scenarios
+- unlock bigger goals
+- unlock advanced financial levels
+
+The app should feel smart and personalized.
+
+-----------------------------------
+4. AI Coach Personality
+-----------------------------------
+
+The AI should feel like:
+- a smart financial best friend
+- supportive
+- funny
+- emotionally aware
+- Gen Z friendly
+
+NOT:
+- robotic
+- formal
+- generic
+
+-----------------------------------
+5. Add Behavioral Profile Dashboard
+-----------------------------------
+
+Create an AI behavioral analysis section.
+
+Examples:
+- Impulse Spending Risk: Medium
+- Social Pressure Influence: High
+- Goal Commitment: Strong
+- Saving Discipline: Improving
+- Emotional Spending Trigger: Stress
+
+Visualize this beautifully.
+
+-----------------------------------
+6. Make the Experience Feel Alive
+-----------------------------------
+
+Users should feel:
+“The app actually understands how I spend money.”
+
+The AI system should become the core magic of FinQuest.
+
+-----------------------------------
+7. IMPORTANT
+-----------------------------------
+
+Do NOT rebuild the entire app.
+
+Keep the existing UI and structure.
+
+Only upgrade the intelligence, personalization, emotional feedback, and challenge system.
