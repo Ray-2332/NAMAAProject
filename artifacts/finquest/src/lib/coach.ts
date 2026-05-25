@@ -575,3 +575,103 @@ export function profileLabel(metric: keyof BehaviorProfile, value: number | stri
     };
   return labels[tier]![lang];
 }
+
+// ───────────────────────────────────────────────────────────
+// Financial Mood — vibe state derived from recent behavior
+// ───────────────────────────────────────────────────────────
+
+export interface FinancialMood {
+  label: string;
+  emoji: string;
+  tone: 'positive' | 'warning' | 'neutral' | 'danger';
+}
+
+export function getFinancialMood(profile: BehaviorProfile, history: Decision[], lang: Lang): FinancialMood {
+  if (history.length === 0) {
+    return { label: lang === 'ar' ? 'في وضع التحضير' : 'Warming Up', emoji: '🌱', tone: 'neutral' };
+  }
+  const recent = history.slice(-3);
+  const recentBad = recent.filter(d => d.scoreDiff < 0).length;
+  const recentGood = recent.filter(d => d.scoreDiff > 0).length;
+
+  if (recentBad >= 2 && profile.emotionalTrigger === 'emotional') {
+    return { label: lang === 'ar' ? 'صرف عاطفي' : 'Emotionally Spending', emoji: '💔', tone: 'danger' };
+  }
+  if (recentBad >= 2 && profile.socialPressure >= 60) {
+    return { label: lang === 'ar' ? 'الضغط الاجتماعي مفعّل' : 'Social Pressure Active', emoji: '👀', tone: 'warning' };
+  }
+  if (recentBad >= 2) {
+    return { label: lang === 'ar' ? 'وضع YOLO' : 'YOLO Mode', emoji: '😭', tone: 'warning' };
+  }
+  if (recentGood >= 2 && profile.savingDiscipline >= 60) {
+    return { label: lang === 'ar' ? 'طاقة مدخّر ذكي' : 'Smart Saver Energy', emoji: '🔥', tone: 'positive' };
+  }
+  if (recentGood >= 2) {
+    return { label: lang === 'ar' ? 'عصر الانضباط' : 'Discipline Era', emoji: '✨', tone: 'positive' };
+  }
+  if (profile.goalCommitment >= 60) {
+    return { label: lang === 'ar' ? 'الوضع تحت السيطرة' : 'Locked In', emoji: '🔒', tone: 'positive' };
+  }
+  return { label: lang === 'ar' ? 'وضع متوازن' : 'Balanced Vibe', emoji: '⚖️', tone: 'neutral' };
+}
+
+// ───────────────────────────────────────────────────────────
+// Pattern Detection — named behavioral patterns
+// ───────────────────────────────────────────────────────────
+
+export interface DetectedPattern {
+  id: string;
+  label: string;
+  desc: string;
+  severity: 'good' | 'watch' | 'risk';
+  emoji: string;
+}
+
+export function getDetectedPatterns(history: Decision[], profile: BehaviorProfile, lang: Lang): DetectedPattern[] {
+  if (history.length < 3) return [];
+  const out: DetectedPattern[] = [];
+  const negTags = history.filter(d => d.scoreDiff < 0).flatMap(d => d.tags);
+  const count = (tag: string) => negTags.filter(t => t === tag).length;
+
+  if (count('emotional') >= 2) {
+    out.push({
+      id: 'emotional-spending',
+      label: lang === 'ar' ? 'صرف عاطفي' : 'Emotional Spending',
+      desc: lang === 'ar' ? 'تصرفين أكثر لما يتعب مزاجك' : 'You spend more when your mood drops',
+      severity: 'risk', emoji: '💔',
+    });
+  }
+  if (count('social') >= 2 || profile.socialPressure >= 65) {
+    out.push({
+      id: 'social-pressure',
+      label: lang === 'ar' ? 'تأثير اجتماعي' : 'Social Pressure Influence',
+      desc: lang === 'ar' ? 'الجو الاجتماعي يحرّك قراراتك' : 'Friends shape your money calls',
+      severity: 'watch', emoji: '👀',
+    });
+  }
+  if (count('shopping') >= 2 || count('impulse') >= 2) {
+    out.push({
+      id: 'fomo-spending',
+      label: lang === 'ar' ? 'صرف خوف الفوت' : 'FOMO Spending',
+      desc: lang === 'ar' ? 'العروض والترندات تستفزك' : 'Sales and trends pull you in',
+      severity: 'risk', emoji: '⚡',
+    });
+  }
+  if (count('subscription') >= 1) {
+    out.push({
+      id: 'sub-leakage',
+      label: lang === 'ar' ? 'تسرّب اشتراكات' : 'Subscription Leakage',
+      desc: lang === 'ar' ? 'اشتراكات تأكل من رصيدك بصمت' : 'Subscriptions quietly drain you',
+      severity: 'watch', emoji: '🧾',
+    });
+  }
+  if (profile.goalCommitment >= 65) {
+    out.push({
+      id: 'goal-oriented',
+      label: lang === 'ar' ? 'سلوك هادف' : 'Goal-Oriented Behavior',
+      desc: lang === 'ar' ? 'تحمين أهدافك حتى تحت الضغط' : 'You protect goals under pressure',
+      severity: 'good', emoji: '🎯',
+    });
+  }
+  return out.slice(0, 3);
+}

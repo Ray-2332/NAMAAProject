@@ -7,12 +7,14 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Flame, Trophy, Target, Star, LockKeyhole, Play, Brain, Sparkles, Zap, PiggyBank, Users } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
-import { profileLabel, getProfileInsights } from '@/lib/coach';
+import { profileLabel, getProfileInsights, getFinancialMood, getDetectedPatterns } from '@/lib/coach';
 
 export default function Dashboard() {
   const { t, lang } = useLang();
   const { virtualBalance, level, xp, score, streak, personality, xpGained, setXpGained, profile, decisionHistory } = useAppStore();
   const insights = useMemo(() => getProfileInsights(profile, decisionHistory, lang), [profile, decisionHistory, lang]);
+  const mood = useMemo(() => getFinancialMood(profile, decisionHistory, lang), [profile, decisionHistory, lang]);
+  const patterns = useMemo(() => getDetectedPatterns(decisionHistory, profile, lang), [decisionHistory, profile, lang]);
   const [insightIdx, setInsightIdx] = useState(0);
   useEffect(() => {
     if (insights.length <= 1) return undefined;
@@ -166,6 +168,50 @@ export default function Dashboard() {
         </CardContent>
       </Card>
 
+      {/* Financial Mood — live vibe state */}
+      <motion.div
+        key={mood.label}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        className={`relative rounded-2xl overflow-hidden border p-4 flex items-center gap-3 ${
+          mood.tone === 'positive' ? 'bg-emerald-500/[0.08] border-emerald-500/25' :
+          mood.tone === 'danger'   ? 'bg-red-500/[0.08] border-red-500/25' :
+          mood.tone === 'warning'  ? 'bg-amber-500/[0.08] border-amber-500/25' :
+                                     'bg-violet-500/[0.06] border-violet-500/20'
+        }`}
+      >
+        <motion.div
+          animate={{ scale: [1, 1.12, 1] }}
+          transition={{ duration: 2.4, repeat: Infinity }}
+          className="text-3xl"
+        >
+          {mood.emoji}
+        </motion.div>
+        <div className="flex-1">
+          <p className="text-[10px] font-black uppercase tracking-[0.15em] text-white/40 mb-0.5">
+            {lang === 'ar' ? 'مزاجك المالي' : 'Financial Mood'}
+          </p>
+          <p className={`text-base font-black ${
+            mood.tone === 'positive' ? 'text-emerald-300' :
+            mood.tone === 'danger'   ? 'text-red-300' :
+            mood.tone === 'warning'  ? 'text-amber-300' :
+                                       'text-white'
+          }`}>
+            {mood.label}
+          </p>
+        </div>
+        <motion.div
+          animate={{ opacity: [0.3, 1, 0.3] }}
+          transition={{ duration: 1.8, repeat: Infinity }}
+          className={`w-1.5 h-1.5 rounded-full ${
+            mood.tone === 'positive' ? 'bg-emerald-400' :
+            mood.tone === 'danger'   ? 'bg-red-400' :
+            mood.tone === 'warning'  ? 'bg-amber-400' :
+                                       'bg-violet-400'
+          }`}
+        />
+      </motion.div>
+
       {/* Behavioral Profile — AI Coach */}
       <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-900 to-violet-950/40 border border-white/[0.08] p-5">
         <div className="absolute -top-12 -end-12 w-40 h-40 bg-violet-600/20 rounded-full blur-3xl pointer-events-none" />
@@ -258,6 +304,54 @@ export default function Dashboard() {
           )}
         </div>
       </div>
+
+      {/* Pattern Detected — named behavioral patterns */}
+      {patterns.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-900 to-zinc-900/60 border border-white/[0.08] p-5"
+        >
+          <div className="flex items-center gap-2 mb-4">
+            <div className="bg-fuchsia-500/15 p-1.5 rounded-lg">
+              <Sparkles className="w-4 h-4 text-fuchsia-400" />
+            </div>
+            <h2 className="font-black text-white text-sm">
+              {lang === 'ar' ? 'أنماط رصدها الكوتش' : 'Patterns Detected'}
+            </h2>
+            <motion.div
+              animate={{ opacity: [0.4, 1, 0.4] }}
+              transition={{ duration: 1.8, repeat: Infinity }}
+              className="ms-auto w-2 h-2 rounded-full bg-fuchsia-400"
+            />
+          </div>
+          <div className="space-y-2">
+            {patterns.map((p, i) => (
+              <motion.div
+                key={p.id}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.08 }}
+                className={`flex items-start gap-3 p-3 rounded-2xl border ${
+                  p.severity === 'good'  ? 'bg-emerald-500/[0.06] border-emerald-500/20' :
+                  p.severity === 'risk'  ? 'bg-red-500/[0.06] border-red-500/20' :
+                                           'bg-amber-500/[0.06] border-amber-500/20'
+                }`}
+              >
+                <div className="text-2xl leading-none">{p.emoji}</div>
+                <div className="flex-1 min-w-0">
+                  <p className={`text-sm font-black ${
+                    p.severity === 'good' ? 'text-emerald-300' :
+                    p.severity === 'risk' ? 'text-red-300' :
+                                            'text-amber-300'
+                  }`}>{p.label}</p>
+                  <p className="text-[11px] text-white/50 leading-snug mt-0.5">{p.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      )}
 
       <Link href="/challenge">
         <Button size="lg" className="w-full h-16 text-lg rounded-2xl shadow-[0_0_40px_rgba(139,92,246,0.3)] bg-gradient-to-r from-primary to-secondary hover:scale-[1.02] transition-transform group text-white border-0 relative overflow-hidden" data-testid="btn-start-challenge">

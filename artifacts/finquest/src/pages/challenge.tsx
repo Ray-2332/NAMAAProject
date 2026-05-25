@@ -132,9 +132,43 @@ export default function Challenge() {
         {selected && reaction && (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center"
+            animate={
+              selected.scoreDiff < 0
+                ? { opacity: 1, scale: 1, x: [0, -12, 12, -8, 8, -4, 4, 0] }
+                : { opacity: 1, scale: 1 }
+            }
+            transition={selected.scoreDiff < 0 ? { x: { duration: 0.55, delay: 0.1 } } : undefined}
+            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center overflow-hidden"
           >
+            {/* Cinematic glow — color reflects decision outcome */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7 }}
+              className={`absolute inset-0 pointer-events-none ${
+                selected.scoreDiff > 0
+                  ? 'bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.28),transparent_65%)]'
+                  : selected.scoreDiff < 0
+                  ? 'bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.24),transparent_65%)]'
+                  : 'bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.20),transparent_65%)]'
+              }`}
+            />
+            {/* Confetti particles only on good decisions */}
+            {selected.scoreDiff > 0 && (
+              <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                {Array.from({ length: 14 }).map((_, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ y: '110%', x: `${(i * 7) % 95}%`, opacity: 1, rotate: 0 }}
+                    animate={{ y: '-20%', opacity: [1, 1, 0], rotate: 180 }}
+                    transition={{ duration: 1.8, delay: 0.2 + (i % 6) * 0.07, ease: 'easeOut' }}
+                    className="absolute w-1.5 h-1.5 rounded-full"
+                    style={{ backgroundColor: ['#10b981', '#a78bfa', '#f0abfc', '#fbbf24'][i % 4] }}
+                  />
+                ))}
+              </div>
+            )}
+            <div className="relative z-10 flex flex-col items-center w-full">
             <motion.div
               initial={{ scale: 0, rotate: -180 }}
               animate={{ scale: 1, rotate: 0 }}
@@ -224,6 +258,7 @@ export default function Challenge() {
                 {lang === 'ar' ? 'تحدي ثاني →' : 'Another quest →'}
               </button>
             </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
