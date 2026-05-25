@@ -72,10 +72,10 @@ export default function Home() {
           transition={{ delay: 0.15, type: 'spring', stiffness: 220, damping: 20 }}
           className="mb-5"
         >
-          <h1 className="text-4xl font-black leading-tight tracking-tight text-white">
+          <h1 className="font-display-ar text-4xl font-black leading-tight tracking-tight text-white">
             {t('home.line1')}
           </h1>
-          <h1 className="text-4xl font-black leading-tight tracking-tight text-violet-400">
+          <h1 className="font-display-ar text-4xl font-black leading-tight tracking-tight text-violet-400">
             {t('home.line2')}
           </h1>
         </motion.div>
