@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'wouter';
-import { useAppStore } from '@/lib/store';
+import { useAppStore } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Coins, TrendingUp, ArrowRight, Brain } from 'lucide-react';

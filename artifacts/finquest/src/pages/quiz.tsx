@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { useAppStore } from '@/lib/store';
+import { useAppStore } from '@/lib/app-context';
 import { Sparkles, Star, Zap, Target, Trophy } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 

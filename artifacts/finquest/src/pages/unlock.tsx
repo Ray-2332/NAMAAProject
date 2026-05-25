@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
-import { useAppStore } from '@/lib/store';
+import { useAppStore } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 import { UnlockIcon, LineChart, BellRing, Target, Bot, Calendar, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
