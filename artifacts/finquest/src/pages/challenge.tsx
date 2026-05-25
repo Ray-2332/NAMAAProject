@@ -83,7 +83,7 @@ export default function Challenge() {
             {categoryLabel(scenario.category)}
           </span>
         </div>
-        <h1 className="text-2xl font-black leading-tight mb-4">
+        <h1 className="text-2xl font-black leading-tight mb-4 text-white">
           {scenario.scenario[lang]}
         </h1>
         <p className="text-sm font-bold text-red-500 bg-red-500/10 inline-block px-3 py-1 rounded-full">
