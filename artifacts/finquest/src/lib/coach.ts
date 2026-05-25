@@ -79,17 +79,17 @@ export const SCENARIOS: Scenario[] = [
     triggers: ['food', 'late_night', 'impulse'],
     scenario: {
       en: "It's 1AM. You're scrolling and HungerStation pops up with a 30% off deal.",
-      ar: 'الساعة 1 الليل. تصفح وفجأة هنقرستيشن يطلعلك خصم 30%.',
+      ar: 'الساعة 1 بالليل. قاعد تتصفّح ولقيت هنقرستيشن طالع خصم 30%.',
     },
     risk: { en: 'Late-night spending zone ⏰', ar: 'منطقة صرف الليل ⏰' },
     choices: [
-      { id: 1, text: { en: 'Order immediately 🍔', ar: 'أطلب فوراً 🍔' },
+      { id: 1, text: { en: 'Order immediately 🍔', ar: 'أطلب على طول 🍔' },
         balanceDiff: -85, scoreDiff: -25, tags: ['impulse', 'food', 'late_night'], emoji: '🍔', color: 'border-red-500' },
-      { id: 2, text: { en: 'Make something at home', ar: 'أسوي شي بالبيت' },
+      { id: 2, text: { en: 'Make something at home', ar: 'أسوّي لي شي بالبيت' },
         balanceDiff: -15, scoreDiff: +25, tags: ['restraint', 'saving'], emoji: '🥪', color: 'border-violet-500' },
-      { id: 3, text: { en: 'Save the deal for tomorrow', ar: 'أحفظ العرض لبكرة' },
+      { id: 3, text: { en: 'Save the deal for tomorrow', ar: 'أحفظ العرض لباكر' },
         balanceDiff: 0, scoreDiff: +20, tags: ['restraint', 'smart_compromise'], emoji: '⏰', color: 'border-cyan-500' },
-      { id: 4, text: { en: 'Close the app entirely', ar: 'أقفل التطبيق نهائياً' },
+      { id: 4, text: { en: 'Close the app entirely', ar: 'أسكّر التطبيق ع طول' },
         balanceDiff: 0, scoreDiff: +30, tags: ['restraint', 'goal_protect'], emoji: '📵', color: 'border-fuchsia-500' },
     ],
   },
@@ -99,7 +99,7 @@ export const SCENARIOS: Scenario[] = [
     triggers: ['social', 'goal_risk'],
     scenario: {
       en: 'Your friends want to try a fancy new restaurant. Average bill: 180 SAR.',
-      ar: 'أصحابك يبون يجربون مطعم جديد فخم. المتوسط: 180 ريال.',
+      ar: 'ربعك يبون يجرّبون مطعم جديد فاخر. المتوسط: 180 ريال.',
     },
     risk: { en: 'Your phone goal is at risk 📱', ar: 'هدف الجوال في خطر 📱' },
     choices: [
@@ -107,9 +107,9 @@ export const SCENARIOS: Scenario[] = [
         balanceDiff: -180, scoreDiff: -20, tags: ['social', 'impulse', 'goal_risk'], emoji: '💸', color: 'border-red-500' },
       { id: 2, text: { en: 'Suggest a cheaper place', ar: 'أقترح مكان أرخص' },
         balanceDiff: -60, scoreDiff: +15, tags: ['social', 'smart_compromise'], emoji: '🍕', color: 'border-fuchsia-500' },
-      { id: 3, text: { en: 'Skip and save', ar: 'أعتذر وأدخّر' },
+      { id: 3, text: { en: 'Skip and save', ar: 'أعتذر وأحوّش' },
         balanceDiff: 0, scoreDiff: +30, tags: ['restraint', 'goal_protect', 'saving'], emoji: '🏠', color: 'border-violet-500' },
-      { id: 4, text: { en: 'Go but eat before, only get drink', ar: 'أروح بس آكل قبل وأطلب مشروب فقط' },
+      { id: 4, text: { en: 'Go but eat before, only get drink', ar: 'أروح بس آكل قبل وأطلب مشروب بس' },
         balanceDiff: -25, scoreDiff: +20, tags: ['social', 'smart_compromise'], emoji: '🧠', color: 'border-cyan-500' },
     ],
   },
@@ -119,15 +119,15 @@ export const SCENARIOS: Scenario[] = [
     triggers: ['shopping', 'impulse'],
     scenario: {
       en: 'A flash sale on AirPods drops to 599 SAR. Ends in 2 hours.',
-      ar: 'تخفيض سريع على الإيربودز نزل 599 ريال. ينتهي خلال ساعتين.',
+      ar: 'تخفيض سريع على الإيربودز نزل لـ599 ريال. باقي ساعتين ويخلص.',
     },
-    risk: { en: 'FOMO alert 🚨', ar: 'إنذار الخوف من الفوات 🚨' },
+    risk: { en: 'FOMO alert 🚨', ar: 'إنذار فومو 🚨' },
     choices: [
-      { id: 1, text: { en: 'Buy now before it ends', ar: 'أشتري قبل ما ينتهي' },
+      { id: 1, text: { en: 'Buy now before it ends', ar: 'أشتري قبل ما يخلص' },
         balanceDiff: -599, scoreDiff: -30, tags: ['impulse', 'shopping', 'goal_risk'], emoji: '⚡', color: 'border-red-500' },
-      { id: 2, text: { en: 'Add to wishlist, sleep on it', ar: 'أحفظها للمفضلة وأفكّر' },
+      { id: 2, text: { en: 'Add to wishlist, sleep on it', ar: 'أحطها بالمفضلة وأفكّر بها' },
         balanceDiff: 0, scoreDiff: +25, tags: ['restraint', 'smart_compromise'], emoji: '💭', color: 'border-violet-500' },
-      { id: 3, text: { en: 'Check if I really need them', ar: 'أسأل نفسي هل أحتاجها فعلاً' },
+      { id: 3, text: { en: 'Check if I really need them', ar: 'أسأل نفسي: أنا فعلاً محتاجها؟' },
         balanceDiff: 0, scoreDiff: +30, tags: ['restraint', 'goal_protect'], emoji: '🧐', color: 'border-fuchsia-500' },
       { id: 4, text: { en: 'Compare with cheaper options', ar: 'أقارن مع خيارات أرخص' },
         balanceDiff: -180, scoreDiff: +10, tags: ['shopping', 'smart_compromise'], emoji: '🔍', color: 'border-cyan-500' },
@@ -139,17 +139,17 @@ export const SCENARIOS: Scenario[] = [
     triggers: ['family', 'social'],
     scenario: {
       en: 'Your cousin asks to borrow 200 SAR until next month.',
-      ar: 'ابن عمك يطلب يستلف 200 ريال للشهر الجاي.',
+      ar: 'ابن عمك طالب يسلّفك 200 ريال لين الشهر الجاي.',
     },
-    risk: { en: 'Family pressure 💜', ar: 'ضغط العائلة 💜' },
+    risk: { en: 'Family pressure 💜', ar: 'ضغط الأهل 💜' },
     choices: [
-      { id: 1, text: { en: 'Give it without conditions', ar: 'أعطيه بدون شروط' },
+      { id: 1, text: { en: 'Give it without conditions', ar: 'أعطيه بدون أي شرط' },
         balanceDiff: -200, scoreDiff: -10, tags: ['social', 'family', 'goal_risk'], emoji: '💸', color: 'border-red-500' },
-      { id: 2, text: { en: 'Lend half, the rest later', ar: 'أعطيه النص والباقي بعدين' },
+      { id: 2, text: { en: 'Lend half, the rest later', ar: 'أسلّفه النص والباقي بعدين' },
         balanceDiff: -100, scoreDiff: +10, tags: ['family', 'smart_compromise'], emoji: '🤝', color: 'border-fuchsia-500' },
-      { id: 3, text: { en: 'Politely say I can\'t this month', ar: 'أعتذر بأدب الشهر هذا' },
+      { id: 3, text: { en: 'Politely say I can\'t this month', ar: 'أعتذر بأدب، الشهر هذا ما أقدر' },
         balanceDiff: 0, scoreDiff: +20, tags: ['restraint', 'goal_protect'], emoji: '🙏', color: 'border-violet-500' },
-      { id: 4, text: { en: 'Help him plan instead', ar: 'أساعده يخطط بدل الفلوس' },
+      { id: 4, text: { en: 'Help him plan instead', ar: 'أساعده يرتّب فلوسه بدل ما أعطيه' },
         balanceDiff: 0, scoreDiff: +25, tags: ['restraint', 'smart_compromise', 'family'], emoji: '🧠', color: 'border-cyan-500' },
     ],
   },
@@ -159,17 +159,17 @@ export const SCENARIOS: Scenario[] = [
     triggers: ['saving'],
     scenario: {
       en: 'You received an unexpected 800 SAR bonus. What\'s the move?',
-      ar: 'وصلك مكافأة غير متوقعة 800 ريال. وش الحركة؟',
+      ar: 'طاحت لك مكافأة ما توقعتها 800 ريال. وش السالفة؟',
     },
     risk: { en: 'Decision moment ✨', ar: 'لحظة قرار ✨' },
     choices: [
-      { id: 1, text: { en: 'Splurge on something fun', ar: 'أصرفها على شي ممتع' },
+      { id: 1, text: { en: 'Splurge on something fun', ar: 'أصرفها على شي يونّسني' },
         balanceDiff: +200, scoreDiff: -15, tags: ['impulse', 'shopping'], emoji: '🛍️', color: 'border-red-500' },
-      { id: 2, text: { en: 'Save it all to my goal', ar: 'أحطها كاملة بهدفي' },
+      { id: 2, text: { en: 'Save it all to my goal', ar: 'أحطها كلها على هدفي' },
         balanceDiff: +800, scoreDiff: +35, tags: ['saving', 'goal_protect'], emoji: '🎯', color: 'border-violet-500' },
-      { id: 3, text: { en: '50/50 — half save, half enjoy', ar: 'نص أدخّر ونص أستمتع' },
+      { id: 3, text: { en: '50/50 — half save, half enjoy', ar: 'نص أحوّش ونص أستمتع' },
         balanceDiff: +400, scoreDiff: +25, tags: ['smart_compromise', 'saving'], emoji: '⚖️', color: 'border-fuchsia-500' },
-      { id: 4, text: { en: 'Try a small investment', ar: 'أجرّب استثمار بسيط' },
+      { id: 4, text: { en: 'Try a small investment', ar: 'أجرّب استثمار صغير' },
         balanceDiff: +800, scoreDiff: +30, tags: ['investment', 'saving'], emoji: '📈', color: 'border-cyan-500' },
     ],
   },
@@ -179,17 +179,17 @@ export const SCENARIOS: Scenario[] = [
     triggers: ['shopping'],
     scenario: {
       en: 'Netflix is renewing tomorrow — 56 SAR. You barely watched it this month.',
-      ar: 'نتفلكس بتجدّد بكرة — 56 ريال. بالكاد فتحته الشهر هذا.',
+      ar: 'نتفلكس بيجدّد بكرة — 56 ريال. بالعافية فتحته هالشهر.',
     },
     risk: { en: 'Silent subscription drain 🩸', ar: 'تسريب صامت من الاشتراكات 🩸' },
     choices: [
-      { id: 1, text: { en: 'Let it renew, might watch later', ar: 'خليه يجدّد، يمكن أشاهد' },
+      { id: 1, text: { en: 'Let it renew, might watch later', ar: 'خلّه يجدّد، يمكن أتفرّج عليه بعدين' },
         balanceDiff: -56, scoreDiff: -10, tags: ['impulse', 'shopping'], emoji: '😴', color: 'border-red-500' },
-      { id: 2, text: { en: 'Cancel and resubscribe later', ar: 'ألغي والحين اشترك بعدين' },
+      { id: 2, text: { en: 'Cancel and resubscribe later', ar: 'ألغي الحين وأشترك بعدين لما أحتاجه' },
         balanceDiff: 0, scoreDiff: +25, tags: ['restraint', 'saving'], emoji: '✂️', color: 'border-violet-500' },
-      { id: 3, text: { en: 'Switch to a cheaper plan', ar: 'أنزّل لخطة أرخص' },
+      { id: 3, text: { en: 'Switch to a cheaper plan', ar: 'أنزّل على باقة أرخص' },
         balanceDiff: -25, scoreDiff: +15, tags: ['smart_compromise', 'saving'], emoji: '📉', color: 'border-fuchsia-500' },
-      { id: 4, text: { en: 'Share with family, split cost', ar: 'أشاركه مع العائلة وأقسم التكلفة' },
+      { id: 4, text: { en: 'Share with family, split cost', ar: 'أشاركه مع الأهل ونقسّم التكلفة' },
         balanceDiff: -20, scoreDiff: +20, tags: ['smart_compromise', 'family'], emoji: '👨‍👩‍👧', color: 'border-cyan-500' },
     ],
   },
@@ -199,17 +199,17 @@ export const SCENARIOS: Scenario[] = [
     triggers: ['social', 'impulse', 'investment'],
     scenario: {
       en: 'Group chat is hyping a new coin. "Easy 5x." Everyone\'s in.',
-      ar: 'القروب يحمّس على عملة جديدة. "5 أضعاف مضمونة". كلهم داخلين.',
+      ar: 'القروب قاعد يحمّس على عملة جديدة. "5 أضعاف مضمونة". كل الربع داخلين.',
     },
-    risk: { en: 'High-risk peer pressure ⚠️', ar: 'ضغط جماعي عالي المخاطر ⚠️' },
+    risk: { en: 'High-risk peer pressure ⚠️', ar: 'ضغط الربع مخاطره عالية ⚠️' },
     choices: [
-      { id: 1, text: { en: 'YOLO 500 SAR in', ar: 'أنزّل 500 ريال بدون تفكير' },
+      { id: 1, text: { en: 'YOLO 500 SAR in', ar: 'أنزّل 500 ريال بدون ما أفكّر' },
         balanceDiff: -500, scoreDiff: -35, tags: ['impulse', 'social', 'goal_risk'], emoji: '🎲', color: 'border-red-500' },
-      { id: 2, text: { en: 'Research first, decide tomorrow', ar: 'أبحث الأول، أقرر بكرة' },
+      { id: 2, text: { en: 'Research first, decide tomorrow', ar: 'أقرأ عنها الأول وأقرر بكرة' },
         balanceDiff: 0, scoreDiff: +25, tags: ['restraint', 'smart_compromise'], emoji: '🔬', color: 'border-violet-500' },
-      { id: 3, text: { en: 'Stick to my real plan', ar: 'ألتزم بخطتي الحقيقية' },
+      { id: 3, text: { en: 'Stick to my real plan', ar: 'ألتزم بخطتي وخلاص' },
         balanceDiff: 0, scoreDiff: +35, tags: ['restraint', 'goal_protect'], emoji: '🛡️', color: 'border-fuchsia-500' },
-      { id: 4, text: { en: 'Try a tiny 50 SAR test', ar: 'أجرّب بـ50 ريال فقط' },
+      { id: 4, text: { en: 'Try a tiny 50 SAR test', ar: 'أجرّب بـ50 ريال بس' },
         balanceDiff: -50, scoreDiff: +5, tags: ['investment', 'smart_compromise'], emoji: '🧪', color: 'border-cyan-500' },
     ],
     unlockedBy: { metric: 'savingDiscipline', min: 55 },
@@ -220,17 +220,17 @@ export const SCENARIOS: Scenario[] = [
     triggers: ['emotional', 'shopping'],
     scenario: {
       en: 'Rough day. Shein cart is calling. "Retail therapy" energy.',
-      ar: 'يوم تعبان. كرت شي إن يناديك. مود "علاج بالتسوق".',
+      ar: 'يومك تعبان ومودك طايح. كرت شي إن قاعد يصارخك. مود "علاج بالتسوّق".',
     },
-    risk: { en: 'Emotional spending trigger 💔', ar: 'محفّز صرف عاطفي 💔' },
+    risk: { en: 'Emotional spending trigger 💔', ar: 'محفّز صرف على المود 💔' },
     choices: [
-      { id: 1, text: { en: 'Checkout, treat myself', ar: 'أكمّل الطلب، أدلّع نفسي' },
+      { id: 1, text: { en: 'Checkout, treat myself', ar: 'أكمّل الطلب وأدلّع نفسي' },
         balanceDiff: -240, scoreDiff: -25, tags: ['emotional', 'impulse', 'shopping'], emoji: '😢', color: 'border-red-500' },
-      { id: 2, text: { en: 'Save the cart, walk first', ar: 'أحفظ الكرت وأطلع أمشي أول' },
+      { id: 2, text: { en: 'Save the cart, walk first', ar: 'أحفظ الكرت وأطلع أتمشّى الأول' },
         balanceDiff: 0, scoreDiff: +25, tags: ['restraint', 'smart_compromise'], emoji: '🚶', color: 'border-violet-500' },
-      { id: 3, text: { en: 'Call a friend instead', ar: 'أتصل بصديق بدالها' },
+      { id: 3, text: { en: 'Call a friend instead', ar: 'أتصل على ربيع لي بدالها' },
         balanceDiff: 0, scoreDiff: +30, tags: ['restraint', 'goal_protect'], emoji: '☎️', color: 'border-fuchsia-500' },
-      { id: 4, text: { en: 'Buy 1 small thing, not 5', ar: 'أشتري شي صغير واحد، مو خمسة' },
+      { id: 4, text: { en: 'Buy 1 small thing, not 5', ar: 'أشتري شي واحد صغير، مو خمسة' },
         balanceDiff: -45, scoreDiff: +15, tags: ['smart_compromise', 'shopping'], emoji: '🎁', color: 'border-cyan-500' },
     ],
   },
@@ -398,10 +398,10 @@ export function getCoachReaction(
       tone: 'warn',
       emoji: '👀',
       headline: lang === 'ar'
-        ? `وقعت بنفس الفخ ${sameScenarioImpulses + 1} مرات الحين`
+        ? `طحت بنفس الفخ ${sameScenarioImpulses + 1} مرات الحين`
         : `You've fallen for this ${sameScenarioImpulses + 1} times now`,
       sub: lang === 'ar'
-        ? 'نمط واضح. خل نشتغل عليه سوا 💪'
+        ? 'نمط واضح وضوح الشمس. يلا نشتغل عليه سوا 💪'
         : 'Clear pattern. Let\'s work on this one together 💪',
     };
   }
@@ -411,9 +411,9 @@ export function getCoachReaction(
       tone: 'win',
       emoji: '🔥',
       headline: lang === 'ar'
-        ? `${restraintStreak + 1} قرارات منضبطة على التوالي!`
+        ? `${restraintStreak + 1} قرارات منضبطة ورا بعض!`
         : `${restraintStreak + 1} disciplined calls in a row!`,
-      sub: lang === 'ar' ? 'هذا اللي يبني الثروة بصمت.' : 'This is how wealth gets built quietly.',
+      sub: lang === 'ar' ? 'كذا تبني الثروة بهدوء وبدون ضجة.' : 'This is how wealth gets built quietly.',
     };
   }
 
@@ -422,9 +422,9 @@ export function getCoachReaction(
       tone: 'warn',
       emoji: '🫠',
       headline: lang === 'ar'
-        ? 'لاحظت إنك تصرف أكثر مع الأصحاب 👀'
+        ? 'ملاحظ إنك تصرف أكثر مع الربع 👀'
         : 'We noticed you spend more when influenced by friends 👀',
-      sub: lang === 'ar' ? 'مو غلط تستمتع، بس خلّيك واعي.' : 'Not wrong to enjoy — just stay aware.',
+      sub: lang === 'ar' ? 'مو غلط تستمتع، بس خلّك واعي.' : 'Not wrong to enjoy — just stay aware.',
     };
   }
 
@@ -432,8 +432,8 @@ export function getCoachReaction(
     return {
       tone: 'warn',
       emoji: '💔',
-      headline: lang === 'ar' ? 'مشتريات بمزاج صعب — نوقف نتنفس.' : 'Mood-driven buys. Let\'s pause and breathe.',
-      sub: lang === 'ar' ? 'الفلوس ما تصلّح المزاج، بس النوم يصلّحه.' : 'Money won\'t fix the mood. Sleep usually does.',
+      headline: lang === 'ar' ? 'شريات على المود التعبان — وقّف وخذ نفس.' : 'Mood-driven buys. Let\'s pause and breathe.',
+      sub: lang === 'ar' ? 'الفلوس ما تصلّح المود، النومة هي اللي تصلّحه.' : 'Money won\'t fix the mood. Sleep usually does.',
     };
   }
 
@@ -441,8 +441,8 @@ export function getCoachReaction(
     return {
       tone: 'warn',
       emoji: '🌙',
-      headline: lang === 'ar' ? 'قرارات الليل غالباً تعض الصبح.' : 'Late-night decisions usually bite by morning.',
-      sub: lang === 'ar' ? 'جرّب قاعدة: لا شراء بعد منتصف الليل.' : 'Try a rule: no purchases past midnight.',
+      headline: lang === 'ar' ? 'قرارات الليل غالباً تعضّك الصبح.' : 'Late-night decisions usually bite by morning.',
+      sub: lang === 'ar' ? 'جرّب قاعدة: ما في شراء بعد نص الليل.' : 'Try a rule: no purchases past midnight.',
     };
   }
 
@@ -450,8 +450,8 @@ export function getCoachReaction(
     return {
       tone: 'win',
       emoji: '🛡️',
-      headline: lang === 'ar' ? 'حميت هدفك تحت الضغط 🔥' : 'You protected your goal under pressure 🔥',
-      sub: lang === 'ar' ? 'هذا اسمه نضج مالي.' : 'This is what financial maturity looks like.',
+      headline: lang === 'ar' ? 'حميت هدفك حتى مع الضغط 🔥' : 'You protected your goal under pressure 🔥',
+      sub: lang === 'ar' ? 'هذا اللي يسمّونه نضج مالي.' : 'This is what financial maturity looks like.',
     };
   }
 
@@ -460,7 +460,7 @@ export function getCoachReaction(
       tone: 'win',
       emoji: '🧠',
       headline: lang === 'ar' ? 'حل وسط ذكي — كسبت من الطرفين.' : 'Smart middle ground — you won both sides.',
-      sub: lang === 'ar' ? 'مو لازم تختار بين المتعة والوعي.' : 'You don\'t have to pick between fun and awareness.',
+      sub: lang === 'ar' ? 'مو لازم تختار بين الونّاسة والوعي.' : 'You don\'t have to pick between fun and awareness.',
     };
   }
 
@@ -468,8 +468,8 @@ export function getCoachReaction(
     return {
       tone: 'win',
       emoji: '📈',
-      headline: lang === 'ar' ? 'حركة بنّاءة. نفسك المستقبلي يشكرك.' : 'Builder move. Future-you is grateful.',
-      sub: lang === 'ar' ? 'الانضباط الصامت أقوى استثمار.' : 'Quiet discipline is the loudest investment.',
+      headline: lang === 'ar' ? 'حركة بنّاءة. نفسك بعد سنين بيشكرك.' : 'Builder move. Future-you is grateful.',
+      sub: lang === 'ar' ? 'الانضباط بالهدوء أقوى استثمار.' : 'Quiet discipline is the loudest investment.',
     };
   }
 
@@ -477,8 +477,8 @@ export function getCoachReaction(
     return {
       tone: 'warn',
       emoji: '😬',
-      headline: lang === 'ar' ? 'محفظتك صرخت بصمت.' : 'Your wallet just sighed.',
-      sub: lang === 'ar' ? 'ما صار شي. نتعلم ونكمل.' : 'No big deal. We learn and move.',
+      headline: lang === 'ar' ? 'المحفظة صرخت بصمت.' : 'Your wallet just sighed.',
+      sub: lang === 'ar' ? 'ما صار شي. نتعلّم ونكمّل.' : 'No big deal. We learn and move.',
     };
   }
 
@@ -486,8 +486,8 @@ export function getCoachReaction(
   return {
     tone: 'mixed',
     emoji: '🧠',
-    headline: lang === 'ar' ? 'قرار مقبول. خلنا نشوف وش بعده.' : 'Reasonable call. Let\'s see what\'s next.',
-    sub: lang === 'ar' ? 'كل اختيار يكشف نمط.' : 'Every choice reveals a pattern.',
+    headline: lang === 'ar' ? 'قرار مقبول. يلا نشوف اللي بعده.' : 'Reasonable call. Let\'s see what\'s next.',
+    sub: lang === 'ar' ? 'كل خيار يكشف لي نمط.' : 'Every choice reveals a pattern.',
   };
 }
 
@@ -500,44 +500,44 @@ export function getProfileInsights(profile: BehaviorProfile, history: Decision[]
 
   if (history.length === 0) {
     return [lang === 'ar'
-      ? 'ابدأ التحدي عشان أبدأ أحلّل نمطك المالي 🧠'
+      ? 'يلا ابدأ التحدي وأنا أبدأ أقرأ نمطك المالي 🧠'
       : 'Start a quest so I can begin reading your money patterns 🧠'];
   }
 
   if (profile.socialPressure > 60) {
     out.push(lang === 'ar'
-      ? 'لاحظت إنك تصرف أكثر تحت تأثير الأصحاب 👀'
+      ? 'ملاحظ إنك تصرف أكثر تحت تأثير الربع 👀'
       : 'We noticed you spend more when influenced by friends 👀');
   }
   if (profile.impulseRisk > 60) {
     out.push(lang === 'ar'
-      ? 'مشترياتك العاطفية تجي غالباً متأخر بالليل.'
+      ? 'شريّاتك الفجائية تجيك غالباً وأنت متأخّر بالليل.'
       : 'Your impulse buys tend to land late at night.');
   }
   if (profile.goalCommitment >= 65) {
     out.push(lang === 'ar'
-      ? 'تحمي أهدافك تحت الضغط 🔥'
+      ? 'تحمي أهدافك حتى مع الضغط 🔥'
       : 'You protect your savings goals well under pressure 🔥');
   }
   if (profile.emotionalTrigger === 'food') {
     out.push(lang === 'ar'
-      ? 'توصيل الأكل صار العدو الأول لمحفظتك 😭'
+      ? 'توصيل الأكل صار رقم 1 على لستة أعداء محفظتك 😭'
       : 'Food delivery is becoming your financial villain 😭');
   }
   if (profile.emotionalTrigger === 'shopping') {
     out.push(lang === 'ar'
-      ? 'التسوق العشوائي يستهلك أكثر مما تتوقع.'
+      ? 'التسوّق الفجائي ياكل من فلوسك أكثر مما تتخيّل.'
       : 'Random shopping is eating more than you think.');
   }
   if (profile.savingDiscipline >= 65) {
     out.push(lang === 'ar'
-      ? 'انضباطك بالادخار يتحسّن بثبات 💪'
+      ? 'انضباطك بالتوفير قاعد يتحسّن خطوة خطوة 💪'
       : 'Your saving discipline is improving steadily 💪');
   }
 
   if (out.length === 0) {
     out.push(lang === 'ar'
-      ? 'نمطك متوازن للحين. كمّل عشان نشوف أبعد.'
+      ? 'نمطك متوازن لحد الحين. كمّل وبنشوف أبعد.'
       : 'Your pattern is balanced so far. Keep going so we can see further.');
   }
 
@@ -564,8 +564,8 @@ export function profileLabel(metric: keyof BehaviorProfile, value: number | stri
   const positive = metric === 'goalCommitment' || metric === 'savingDiscipline';
   const labels: Record<string, Bi> = positive
     ? {
-      low:  { en: 'Building',   ar: 'تتبنى' },
-      med:  { en: 'Improving',  ar: 'تتحسن' },
+      low:  { en: 'Building',   ar: 'لسا تبني' },
+      med:  { en: 'Improving',  ar: 'يتحسّن' },
       high: { en: 'Strong',     ar: 'قوي' },
     }
     : {
@@ -588,31 +588,31 @@ export interface FinancialMood {
 
 export function getFinancialMood(profile: BehaviorProfile, history: Decision[], lang: Lang): FinancialMood {
   if (history.length === 0) {
-    return { label: lang === 'ar' ? 'في وضع التحضير' : 'Warming Up', emoji: '🌱', tone: 'neutral' };
+    return { label: lang === 'ar' ? 'قاعد أحمّي' : 'Warming Up', emoji: '🌱', tone: 'neutral' };
   }
   const recent = history.slice(-3);
   const recentBad = recent.filter(d => d.scoreDiff < 0).length;
   const recentGood = recent.filter(d => d.scoreDiff > 0).length;
 
   if (recentBad >= 2 && profile.emotionalTrigger === 'emotional') {
-    return { label: lang === 'ar' ? 'صرف عاطفي' : 'Emotionally Spending', emoji: '💔', tone: 'danger' };
+    return { label: lang === 'ar' ? 'تصرف على المود' : 'Emotionally Spending', emoji: '💔', tone: 'danger' };
   }
   if (recentBad >= 2 && profile.socialPressure >= 60) {
-    return { label: lang === 'ar' ? 'الضغط الاجتماعي مفعّل' : 'Social Pressure Active', emoji: '👀', tone: 'warning' };
+    return { label: lang === 'ar' ? 'ضغط الربع شغّال' : 'Social Pressure Active', emoji: '👀', tone: 'warning' };
   }
   if (recentBad >= 2) {
-    return { label: lang === 'ar' ? 'وضع YOLO' : 'YOLO Mode', emoji: '😭', tone: 'warning' };
+    return { label: lang === 'ar' ? 'مود YOLO' : 'YOLO Mode', emoji: '😭', tone: 'warning' };
   }
   if (recentGood >= 2 && profile.savingDiscipline >= 60) {
-    return { label: lang === 'ar' ? 'طاقة مدخّر ذكي' : 'Smart Saver Energy', emoji: '🔥', tone: 'positive' };
+    return { label: lang === 'ar' ? 'طاقة محوّش ذكي' : 'Smart Saver Energy', emoji: '🔥', tone: 'positive' };
   }
   if (recentGood >= 2) {
-    return { label: lang === 'ar' ? 'عصر الانضباط' : 'Discipline Era', emoji: '✨', tone: 'positive' };
+    return { label: lang === 'ar' ? 'مود الانضباط' : 'Discipline Era', emoji: '✨', tone: 'positive' };
   }
   if (profile.goalCommitment >= 60) {
-    return { label: lang === 'ar' ? 'الوضع تحت السيطرة' : 'Locked In', emoji: '🔒', tone: 'positive' };
+    return { label: lang === 'ar' ? 'كل شي تحت السيطرة' : 'Locked In', emoji: '🔒', tone: 'positive' };
   }
-  return { label: lang === 'ar' ? 'وضع متوازن' : 'Balanced Vibe', emoji: '⚖️', tone: 'neutral' };
+  return { label: lang === 'ar' ? 'فايب متوازن' : 'Balanced Vibe', emoji: '⚖️', tone: 'neutral' };
 }
 
 // ───────────────────────────────────────────────────────────
@@ -636,24 +636,24 @@ export function getDetectedPatterns(history: Decision[], profile: BehaviorProfil
   if (count('emotional') >= 2) {
     out.push({
       id: 'emotional-spending',
-      label: lang === 'ar' ? 'صرف عاطفي' : 'Emotional Spending',
-      desc: lang === 'ar' ? 'تصرفين أكثر لما يتعب مزاجك' : 'You spend more when your mood drops',
+      label: lang === 'ar' ? 'صرف على المود' : 'Emotional Spending',
+      desc: lang === 'ar' ? 'تصرف أكثر لما يطيح مودك' : 'You spend more when your mood drops',
       severity: 'risk', emoji: '💔',
     });
   }
   if (count('social') >= 2 || profile.socialPressure >= 65) {
     out.push({
       id: 'social-pressure',
-      label: lang === 'ar' ? 'تأثير اجتماعي' : 'Social Pressure Influence',
-      desc: lang === 'ar' ? 'الجو الاجتماعي يحرّك قراراتك' : 'Friends shape your money calls',
+      label: lang === 'ar' ? 'تأثير الربع' : 'Social Pressure Influence',
+      desc: lang === 'ar' ? 'الجو حول الربع يحرّك قراراتك' : 'Friends shape your money calls',
       severity: 'watch', emoji: '👀',
     });
   }
   if (count('shopping') >= 2 || count('impulse') >= 2) {
     out.push({
       id: 'fomo-spending',
-      label: lang === 'ar' ? 'صرف خوف الفوت' : 'FOMO Spending',
-      desc: lang === 'ar' ? 'العروض والترندات تستفزك' : 'Sales and trends pull you in',
+      label: lang === 'ar' ? 'صرف فومو' : 'FOMO Spending',
+      desc: lang === 'ar' ? 'العروض والترند يجذبونك على طول' : 'Sales and trends pull you in',
       severity: 'risk', emoji: '⚡',
     });
   }
@@ -661,15 +661,15 @@ export function getDetectedPatterns(history: Decision[], profile: BehaviorProfil
     out.push({
       id: 'sub-leakage',
       label: lang === 'ar' ? 'تسرّب اشتراكات' : 'Subscription Leakage',
-      desc: lang === 'ar' ? 'اشتراكات تأكل من رصيدك بصمت' : 'Subscriptions quietly drain you',
+      desc: lang === 'ar' ? 'اشتراكات تاكل من رصيدك بدون ما تحس' : 'Subscriptions quietly drain you',
       severity: 'watch', emoji: '🧾',
     });
   }
   if (profile.goalCommitment >= 65) {
     out.push({
       id: 'goal-oriented',
-      label: lang === 'ar' ? 'سلوك هادف' : 'Goal-Oriented Behavior',
-      desc: lang === 'ar' ? 'تحمين أهدافك حتى تحت الضغط' : 'You protect goals under pressure',
+      label: lang === 'ar' ? 'سلوك هدفه واضح' : 'Goal-Oriented Behavior',
+      desc: lang === 'ar' ? 'تحمي أهدافك حتى مع الضغط' : 'You protect goals under pressure',
       severity: 'good', emoji: '🎯',
     });
   }
