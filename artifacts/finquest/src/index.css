@@ -170,9 +170,9 @@
   letter-spacing: 0;
 }
 
-/* Arabic display headline — geometric, bold, matches Plus Jakarta Sans aesthetic */
+/* Arabic display headline — Tajawal, slightly refined */
 .lang-ar .font-display-ar {
-  font-family: "Rubik", "Tajawal", sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-family: "Tajawal", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
