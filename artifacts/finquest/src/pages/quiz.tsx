@@ -111,37 +111,7 @@ const getPersonalities = (t: (key: string) => string) => [
   },
 ];
 
-const OPTION_COLORS = [
-  { bg: 'bg-violet-500/10 hover:bg-violet-500/20', border: 'border-violet-500/30 hover:border-violet-500/70', text: 'text-violet-200' },
-  { bg: 'bg-fuchsia-500/10 hover:bg-fuchsia-500/20', border: 'border-fuchsia-500/30 hover:border-fuchsia-500/70', text: 'text-fuchsia-200' },
-  { bg: 'bg-cyan-500/10 hover:bg-cyan-500/20', border: 'border-cyan-500/30 hover:border-cyan-500/70', text: 'text-cyan-200' },
-  { bg: 'bg-amber-500/10 hover:bg-amber-500/20', border: 'border-amber-500/30 hover:border-amber-500/70', text: 'text-amber-200' },
-];
-
-function FloatingOrbs() {
-  return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      <motion.div
-        className="absolute w-64 h-64 rounded-full opacity-10 blur-3xl bg-violet-500"
-        style={{ top: '-5%', right: '-10%' }}
-        animate={{ y: [0, 30, 0], x: [0, -20, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute w-48 h-48 rounded-full opacity-10 blur-3xl bg-fuchsia-500"
-        style={{ bottom: '15%', left: '-5%' }}
-        animate={{ y: [0, -25, 0], x: [0, 15, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-      />
-      <motion.div
-        className="absolute w-32 h-32 rounded-full opacity-8 blur-2xl bg-cyan-500"
-        style={{ top: '40%', right: '5%' }}
-        animate={{ y: [0, 20, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-      />
-    </div>
-  );
-}
+const OPTION_STYLE = 'glass-card hover:bg-white/[0.06] border-white/[0.06] text-white';
 
 export default function Quiz() {
   const { t } = useLang();
@@ -180,7 +150,6 @@ export default function Quiz() {
     const PersonIcon = currentPersonality.icon;
     return (
       <div className="relative min-h-[100dvh] flex flex-col items-center justify-center p-6 pb-28 overflow-hidden">
-        <FloatingOrbs />
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -205,17 +174,15 @@ export default function Quiz() {
             initial={{ y: 30, opacity: 0, scale: 0.9 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             transition={{ delay: 0.25, type: 'spring', stiffness: 180, damping: 18 }}
-            className={`relative rounded-3xl border-2 ${currentPersonality.border} bg-white/5 backdrop-blur-sm p-8 mb-8 shadow-2xl ${currentPersonality.glow}`}
+            className="relative rounded-3xl glass-card-strong p-7 mb-8 moment-glow"
           >
-            <div className={`absolute inset-0 rounded-3xl bg-gradient-to-br ${currentPersonality.color} opacity-5`} />
-
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.4, type: 'spring', stiffness: 300 }}
-              className={`w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br ${currentPersonality.color} flex items-center justify-center shadow-xl ${currentPersonality.glow}`}
+              className={`w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br ${currentPersonality.color} flex items-center justify-center`}
             >
-              <PersonIcon className="w-10 h-10 text-white" />
+              <PersonIcon className="w-8 h-8 text-white" strokeWidth={2.25} />
             </motion.div>
 
             <motion.div
@@ -223,14 +190,14 @@ export default function Quiz() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
             >
-              <div className="text-5xl mb-3">{currentPersonality.emoji}</div>
-              <h1 className={`text-3xl font-black mb-1 bg-gradient-to-r ${currentPersonality.color} bg-clip-text text-transparent`}>
+              <div className="text-4xl mb-3">{currentPersonality.emoji}</div>
+              <h1 className="text-2xl font-bold mb-2 text-white tracking-tight">
                 {currentPersonality.label}
               </h1>
-              <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 bg-gradient-to-r ${currentPersonality.color} text-white/90`}>
-                {currentPersonality.trait} {t('quiz.result_trait')}
+              <div className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold mb-4 bg-violet-500/15 border border-violet-500/25 text-violet-300 uppercase tracking-wider">
+                {currentPersonality.trait} · {t('quiz.result_trait')}
               </div>
-              <p className="text-white/70 text-sm leading-relaxed">
+              <p className="text-white/65 text-[14px] leading-relaxed font-medium">
                 {currentPersonality.desc}
               </p>
             </motion.div>
@@ -243,11 +210,11 @@ export default function Quiz() {
           >
             <Button
               size="lg"
-              className="w-full h-14 rounded-2xl text-lg font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-0 shadow-xl shadow-violet-500/30"
+              className="w-full h-14 rounded-2xl text-base font-bold bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow active:scale-[0.98] transition-all"
               onClick={() => setLocation('/dashboard')}
               data-testid="button-start-training"
             >
-              <Sparkles className="w-5 h-5 mr-2" />
+              <Sparkles className="w-4 h-4 me-2" />
               {t('quiz.result_cta')}
             </Button>
           </motion.div>
@@ -260,36 +227,22 @@ export default function Quiz() {
 
   return (
     <div className="relative min-h-[100dvh] flex flex-col p-5 pt-10 pb-28 overflow-hidden">
-      <FloatingOrbs />
-
       {/* Progress header */}
       <div className="relative z-10 mb-8">
         <div className="flex justify-between items-center mb-3">
-          <span className="text-sm font-bold text-white/50 tracking-wide">
-            {t('quiz.label')} {step + 1} <span className="text-white/25">{t('quiz.of')} {questions.length}</span>
+          <span className="text-[11px] font-semibold text-white/40 uppercase tracking-[0.2em]">
+            {t('quiz.label')} {step + 1} <span className="text-white/20">{t('quiz.of')} {questions.length}</span>
           </span>
-          <span className="text-sm font-black text-white/70">
+          <span className="text-xs font-bold text-violet-300 tabular-nums">
             {Math.round(progressPct)}%
           </span>
         </div>
-        <div className="relative h-2 bg-white/10 rounded-full overflow-hidden">
+        <div className="relative h-1 bg-white/[0.06] rounded-full overflow-hidden">
           <motion.div
-            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500"
+            className="absolute inset-y-0 start-0 rounded-full bg-gradient-to-r from-violet-500 to-violet-400"
             animate={{ width: `${progressPct}%` }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
           />
-        </div>
-        <div className="flex gap-1.5 mt-3">
-          {questions.map((_, i) => (
-            <motion.div
-              key={i}
-              className="flex-1 h-1 rounded-full"
-              animate={{
-                backgroundColor: i < step ? 'rgb(139 92 246)' : i === step ? 'rgb(217 70 239)' : 'rgba(255,255,255,0.1)'
-              }}
-              transition={{ duration: 0.3 }}
-            />
-          ))}
         </div>
       </div>
 
@@ -312,57 +265,46 @@ export default function Quiz() {
             >
               {currentQ.icon}
             </motion.div>
-            <h2 className="text-[1.55rem] font-black text-white leading-tight tracking-tight mb-2"
-              style={{ textShadow: '0 0 30px rgba(139,92,246,0.4)' }}
-            >
+            <h2 className="text-2xl font-bold text-white leading-tight tracking-tight mb-2">
               {currentQ.text}
             </h2>
-            <p className="text-sm font-semibold text-violet-300/70 tracking-wide">
+            <p className="text-sm font-medium text-white/45 tracking-wide">
               {t('quiz.subtitle')}
             </p>
           </div>
 
           {/* Options */}
-          <div className="flex flex-col gap-3 mt-auto">
+          <div className="flex flex-col gap-2.5 mt-auto">
             {currentQ.options.map((opt, i) => {
-              const colors = OPTION_COLORS[i];
               const isSelected = selected === i;
               return (
                 <motion.button
                   key={i}
-                  initial={{ y: 20, opacity: 0 }}
+                  initial={{ y: 16, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.08 + i * 0.06, type: 'spring', stiffness: 260, damping: 22 }}
-                  whileHover={{ scale: 1.02, x: 4 }}
-                  whileTap={{ scale: 0.97 }}
+                  transition={{ delay: 0.06 + i * 0.05, type: 'spring', stiffness: 260, damping: 22 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => handleSelect(i)}
                   data-testid={`quiz-option-${i}`}
                   className={`
-                    relative w-full flex items-center gap-4 px-5 py-4 rounded-2xl
-                    border-2 transition-all duration-200 cursor-pointer text-left
-                    ${colors.bg} ${colors.border}
-                    ${isSelected ? 'scale-97 brightness-110' : ''}
+                    relative w-full flex items-center gap-3.5 px-4 py-4 rounded-2xl
+                    transition-all duration-200 cursor-pointer text-start
+                    ${OPTION_STYLE}
+                    ${isSelected ? 'ring-2 ring-violet-400/60 bg-violet-500/[0.08]' : ''}
                   `}
                 >
-                  {isSelected && (
-                    <motion.div
-                      className="absolute inset-0 rounded-2xl bg-white/10"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                    />
-                  )}
-                  <span className="text-2xl flex-shrink-0 relative z-10">{opt.emoji}</span>
-                  <span className={`text-base font-bold relative z-10 ${colors.text}`}>
+                  <span className="text-2xl flex-shrink-0 w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center">{opt.emoji}</span>
+                  <span className="text-[15px] font-semibold flex-1 leading-snug">
                     {opt.label}
                   </span>
                   {isSelected && (
                     <motion.div
-                      className="ml-auto relative z-10"
-                      initial={{ scale: 0, rotate: -30 }}
-                      animate={{ scale: 1, rotate: 0 }}
+                      className="ms-auto"
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
                     >
-                      <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
-                        <div className="w-2 h-2 rounded-full bg-white" />
+                      <div className="w-5 h-5 rounded-full bg-violet-500 flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-white" />
                       </div>
                     </motion.div>
                   )}

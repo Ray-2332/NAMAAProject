@@ -68,92 +68,95 @@
   --card: 0 0% 100%;
   --card-foreground: 240 10% 10%;
   --card-border: 240 10% 90%;
-  
+
   --popover: 0 0% 100%;
   --popover-foreground: 240 10% 10%;
   --popover-border: 240 10% 90%;
-  
-  --primary: 267 100% 60%;
+
+  --primary: 262 70% 56%;
   --primary-foreground: 0 0% 100%;
-  
-  --secondary: 350 100% 65%;
+
+  --secondary: 160 60% 45%;
   --secondary-foreground: 0 0% 100%;
-  
+
   --muted: 240 10% 94%;
-  --muted-foreground: 240 10% 40%;
-  
-  --accent: 45 100% 50%;
-  --accent-foreground: 240 10% 10%;
-  
-  --destructive: 0 84% 60%;
+  --muted-foreground: 240 6% 46%;
+
+  --accent: 262 50% 96%;
+  --accent-foreground: 262 70% 40%;
+
+  --destructive: 0 72% 56%;
   --destructive-foreground: 0 0% 100%;
-  
+
   --input: 240 10% 90%;
-  --ring: 267 100% 60%;
-  
+  --ring: 262 70% 56%;
+
   --sidebar: 240 10% 98%;
   --sidebar-foreground: 240 10% 10%;
   --sidebar-border: 240 10% 90%;
-  --sidebar-primary: 267 100% 60%;
+  --sidebar-primary: 262 70% 56%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 240 10% 94%;
   --sidebar-accent-foreground: 240 10% 10%;
-  --sidebar-ring: 267 100% 60%;
+  --sidebar-ring: 262 70% 56%;
 
-  --chart-1: 267 100% 60%;
-  --chart-2: 350 100% 65%;
-  --chart-3: 45 100% 50%;
-  --chart-4: 180 100% 40%;
-  --chart-5: 280 80% 50%;
+  --chart-1: 262 70% 60%;
+  --chart-2: 160 60% 48%;
+  --chart-3: 35 90% 58%;
+  --chart-4: 200 80% 55%;
+  --chart-5: 320 60% 60%;
 
-  --radius: 1rem;
+  --radius: 1.1rem;
 }
 
 .dark {
-  --background: 240 40% 5%;
+  /* Premium near-black with cool neutral tint — Revolut/Monzo feel */
+  --background: 240 18% 6%;
   --foreground: 0 0% 100%;
-  --border: 240 30% 15%;
-  
-  --card: 240 30% 8%;
-  --card-foreground: 0 0% 100%;
-  --card-border: 240 30% 15%;
-  
-  --popover: 240 40% 5%;
-  --popover-foreground: 0 0% 100%;
-  --popover-border: 240 30% 15%;
-  
-  --primary: 267 100% 65%;
-  --primary-foreground: 0 0% 100%;
-  
-  --secondary: 350 100% 65%;
-  --secondary-foreground: 0 0% 100%;
-  
-  --muted: 240 30% 15%;
-  --muted-foreground: 240 10% 70%;
-  
-  --accent: 45 100% 50%;
-  --accent-foreground: 240 40% 5%;
-  
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 100%;
-  
-  --input: 240 30% 15%;
-  --ring: 267 100% 65%;
-  
-  --sidebar: 240 40% 5%;
-  --sidebar-foreground: 0 0% 100%;
-  --sidebar-border: 240 30% 15%;
-  --sidebar-primary: 267 100% 65%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 240 30% 15%;
-  --sidebar-accent-foreground: 0 0% 100%;
-  --sidebar-ring: 267 100% 65%;
+  --border: 240 10% 16%;
 
-  --chart-1: 267 100% 65%;
-  --chart-2: 350 100% 65%;
-  --chart-3: 45 100% 50%;
-  --chart-4: 180 100% 40%;
-  --chart-5: 280 80% 60%;
+  --card: 240 14% 9%;
+  --card-foreground: 0 0% 100%;
+  --card-border: 240 10% 16%;
+
+  --popover: 240 18% 7%;
+  --popover-foreground: 0 0% 100%;
+  --popover-border: 240 10% 16%;
+
+  /* Elegant purple — less saturated than neon */
+  --primary: 262 70% 62%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Success green */
+  --secondary: 158 64% 52%;
+  --secondary-foreground: 240 18% 6%;
+
+  --muted: 240 10% 14%;
+  --muted-foreground: 240 5% 65%;
+
+  --accent: 262 30% 18%;
+  --accent-foreground: 262 70% 80%;
+
+  --destructive: 0 70% 58%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 240 10% 14%;
+  --ring: 262 70% 62%;
+
+  --sidebar: 240 18% 6%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-border: 240 10% 16%;
+  --sidebar-primary: 262 70% 62%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 10% 14%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-ring: 262 70% 62%;
+
+  --chart-1: 262 70% 62%;
+  --chart-2: 158 64% 52%;
+  --chart-3: 35 90% 58%;
+  --chart-4: 200 75% 58%;
+  --chart-5: 320 50% 60%;
 }
 
 @layer base {
@@ -170,9 +173,55 @@
   letter-spacing: 0;
 }
 
-/* Arabic display headline — Tajawal, slightly refined */
 .lang-ar .font-display-ar {
   font-family: "Tajawal", sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
+
+/* ──────────────────────────────────────────────────────────
+   Premium fintech utility classes
+   ────────────────────────────────────────────────────────── */
+
+/* App background — soft layered gradient, premium fintech feel */
+.bg-app {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(60% 50% at 15% 0%, hsla(262, 70%, 55%, 0.10) 0%, transparent 60%),
+    radial-gradient(50% 40% at 90% 100%, hsla(200, 60%, 50%, 0.06) 0%, transparent 65%);
+}
+
+/* Subtle glass surface — primary card style */
+.glass-card {
+  background-color: hsla(240, 14%, 11%, 0.7);
+  border: 1px solid hsla(0, 0%, 100%, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Elevated glass surface — for hero/important cards */
+.glass-card-strong {
+  background-color: hsla(240, 14%, 12%, 0.85);
+  border: 1px solid hsla(0, 0%, 100%, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 1px 0 0 hsla(0, 0%, 100%, 0.04) inset,
+    0 20px 60px -20px hsla(0, 0%, 0%, 0.5);
+}
+
+/* Reserved glow — only for primary CTA buttons */
+.cta-glow {
+  box-shadow:
+    0 1px 0 0 hsla(0, 0%, 100%, 0.18) inset,
+    0 8px 24px -8px hsla(262, 70%, 55%, 0.55);
+}
+
+/* Reserved glow — for unlock / XP / emotional moments */
+.moment-glow {
+  box-shadow: 0 0 60px -10px hsla(262, 70%, 60%, 0.4);
+}
+
+/* Hide scrollbar utility (already used) */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }

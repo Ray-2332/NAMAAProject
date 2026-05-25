@@ -17,14 +17,8 @@ export default function Home() {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="flex flex-col min-h-[100dvh] bg-zinc-950 text-white relative overflow-hidden"
+      className="flex flex-col min-h-[100dvh] text-white relative"
     >
-      {/* Ambient glow */}
-      <div className="absolute inset-0 pointer-events-none -z-10">
-        <div className="absolute top-[-15%] left-[-15%] w-[55%] h-[55%] bg-violet-700/25 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[45%] h-[45%] bg-fuchsia-700/20 rounded-full blur-[100px]" />
-      </div>
-
       <div className="flex-1 flex flex-col items-center justify-start px-6 pt-16 pb-8 text-center">
 
         {/* Logo icon */}
@@ -35,14 +29,8 @@ export default function Home() {
           className="mb-8"
         >
           <div className="relative w-20 h-20">
-            {/* Glow ring */}
-            <motion.div
-              animate={{ scale: [1, 1.18, 1], opacity: [0.4, 0.7, 0.4] }}
-              transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute inset-0 rounded-3xl bg-gradient-to-br from-violet-500 to-fuchsia-600 blur-xl"
-            />
-            {/* Icon box */}
-            <div className="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-violet-500 via-violet-600 to-fuchsia-600 flex items-center justify-center shadow-[0_8px_32px_rgba(139,92,246,0.55)] overflow-hidden">
+            {/* Icon box — premium, single subtle glow */}
+            <div className="relative w-20 h-20 rounded-[22px] bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center shadow-[0_10px_40px_-10px_rgba(139,92,246,0.5)] overflow-hidden">
               {/* Sheen */}
               <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent rounded-t-3xl pointer-events-none" />
               {/* Custom FQ mark */}
@@ -101,7 +89,7 @@ export default function Home() {
             <Button
               size="lg"
               data-testid="button-start-journey"
-              className="w-full h-14 text-lg font-bold rounded-full bg-violet-600 hover:bg-violet-500 text-white border-0 shadow-[0_4px_24px_rgba(139,92,246,0.45)] transition-all active:scale-95"
+              className="w-full h-14 text-base font-bold rounded-2xl bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow transition-all active:scale-[0.98]"
             >
               {t('home.cta')} <ArrowRight className="ms-2 w-5 h-5" />
             </Button>

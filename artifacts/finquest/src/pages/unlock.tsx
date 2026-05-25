@@ -17,147 +17,119 @@ export default function Unlock() {
   }, [setRealModeUnlocked]);
 
   const features = [
-    { icon: LineChart, text: t('unlock.f1'), color: "text-blue-500", bg: "bg-blue-500/10" },
-    { icon: BellRing, text: t('unlock.f2'), color: "text-amber-500", bg: "bg-amber-500/10" },
-    { icon: Target, text: t('unlock.f3'), color: "text-green-500", bg: "bg-green-500/10" },
-    { icon: Bot, text: t('unlock.f4'), color: "text-violet-500", bg: "bg-violet-500/10" },
-    { icon: Calendar, text: t('unlock.f5'), color: "text-fuchsia-500", bg: "bg-fuchsia-500/10" },
-    { icon: ShieldCheck, text: t('unlock.f6'), color: "text-cyan-500", bg: "bg-cyan-500/10" },
+    { icon: LineChart, text: t('unlock.f1'), color: "text-sky-300", bg: "bg-sky-500/10" },
+    { icon: BellRing, text: t('unlock.f2'), color: "text-amber-300", bg: "bg-amber-500/10" },
+    { icon: Target, text: t('unlock.f3'), color: "text-emerald-300", bg: "bg-emerald-500/10" },
+    { icon: Bot, text: t('unlock.f4'), color: "text-violet-300", bg: "bg-violet-500/10" },
+    { icon: Calendar, text: t('unlock.f5'), color: "text-fuchsia-300", bg: "bg-fuchsia-500/10" },
+    { icon: ShieldCheck, text: t('unlock.f6'), color: "text-cyan-300", bg: "bg-cyan-500/10" },
   ];
 
   return (
-    <div className="min-h-[100dvh] bg-zinc-950 text-white flex flex-col items-center justify-center p-6 text-center relative overflow-hidden pb-24">
-      {/* Background Particles */}
-      {mounted && Array.from({ length: 15 }).map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-2 h-2 rounded-full bg-white/20"
-          initial={{ 
-            x: Math.random() * window.innerWidth, 
-            y: Math.random() * window.innerHeight,
-            opacity: Math.random() * 0.5 + 0.1
-          }}
-          animate={{ 
-            y: [null, Math.random() * window.innerHeight],
-            opacity: [null, Math.random() * 0.8 + 0.2, Math.random() * 0.5 + 0.1]
-          }}
-          transition={{ 
-            duration: Math.random() * 10 + 10,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-        />
-      ))}
-
-      {/* Confetti Explosion on mount */}
-      {mounted && Array.from({ length: 20 }).map((_, i) => {
-        const colors = ['bg-violet-500', 'bg-fuchsia-500', 'bg-amber-500', 'bg-cyan-500'];
-        const color = colors[Math.floor(Math.random() * colors.length)];
+    <div className="min-h-[100dvh] text-white flex flex-col items-center justify-center p-6 text-center relative overflow-hidden pb-24">
+      {/* Confetti — celebratory reward moment, keep glow allowed here */}
+      {mounted && Array.from({ length: 18 }).map((_, i) => {
+        const colors = ['bg-violet-400', 'bg-emerald-400', 'bg-amber-300', 'bg-sky-300'];
+        const color = colors[i % colors.length];
         return (
           <motion.div
             key={`confetti-${i}`}
-            className={`absolute w-3 h-3 rounded-full ${color} z-50`}
+            className={`absolute w-2 h-2 rounded-full ${color} z-30`}
             initial={{ x: '50vw', y: '50vh', scale: 0 }}
-            animate={{ 
-              x: `calc(50vw + ${Math.random() * 400 - 200}px)`, 
-              y: `calc(50vh + ${Math.random() * 400 - 200}px)`,
-              scale: Math.random() * 1 + 0.5,
-              opacity: [1, 1, 0]
+            animate={{
+              x: `calc(50vw + ${(Math.random() - 0.5) * 360}px)`,
+              y: `calc(50vh + ${(Math.random() - 0.5) * 480}px)`,
+              scale: Math.random() * 0.8 + 0.4,
+              opacity: [1, 1, 0],
             }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
+            transition={{ duration: 1.8, ease: 'easeOut' }}
           />
         );
       })}
-
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg aspect-square bg-amber-500/20 rounded-full blur-[100px] pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className="relative z-10 w-full max-w-md flex flex-col items-center pt-10"
+        className="relative z-10 w-full max-w-md flex flex-col items-center pt-6"
       >
-        <div className="relative mb-8">
+        {/* Hero icon — moment-glow (allowed: unlock moment) */}
+        <div className="relative mb-7">
           <motion.div
-            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="absolute inset-0 bg-amber-500 rounded-full blur-2xl"
-          />
-          <motion.div 
             initial={{ rotateY: 90, scale: 0 }}
             animate={{ rotateY: 0, scale: 1 }}
-            transition={{ type: "spring", bounce: 0.5, delay: 0.2 }}
-            className="relative w-24 h-24 bg-gradient-to-tr from-amber-600 to-yellow-300 rounded-3xl flex items-center justify-center shadow-[0_0_50px_rgba(255,215,0,0.4)]"
+            transition={{ type: 'spring', bounce: 0.5, delay: 0.2 }}
+            className="relative w-20 h-20 bg-gradient-to-br from-violet-500 to-violet-700 rounded-[22px] flex items-center justify-center moment-glow"
           >
-            <UnlockIcon className="w-10 h-10 text-amber-950" />
+            <UnlockIcon className="w-9 h-9 text-white" strokeWidth={2.25} />
           </motion.div>
         </div>
 
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
+          initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.4 }}
           className="mb-4"
         >
-          <div className="inline-block bg-gradient-to-r from-amber-500 to-orange-500 text-black text-xs font-black px-3 py-1 rounded-full uppercase tracking-widest mb-3">
+          <div className="inline-block glass-card text-violet-300 text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-[0.2em] mb-4">
             {t('unlock.badge')}
           </div>
-          <h1 className="text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-amber-200 to-yellow-500 mb-4">
+          <h1 className="text-3xl font-bold text-white mb-3 tracking-tight">
             {t('unlock.title')}
           </h1>
         </motion.div>
 
-        <motion.p 
-          initial={{ y: 20, opacity: 0 }}
+        <motion.p
+          initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="text-xl font-bold text-white mb-3"
+          className="text-[15px] font-medium text-white/70 mb-5 max-w-sm leading-relaxed"
         >
           {t('unlock.message')}
         </motion.p>
-        
+
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
+          initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className="flex items-start gap-2 bg-white/5 border border-white/10 p-3 rounded-xl mb-8"
+          className="flex items-start gap-2.5 glass-card p-3 rounded-2xl mb-8"
         >
-          <ShieldCheck className="w-5 h-5 text-white/50 shrink-0 mt-0.5" />
-          <p className="text-xs text-white/60 text-left leading-relaxed">
+          <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" strokeWidth={2.25} />
+          <p className="text-[12px] text-white/60 text-start leading-relaxed font-medium">
             {t('unlock.trust')}
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 gap-3 mb-10 text-left w-full">
+        <div className="grid grid-cols-2 gap-2.5 mb-8 text-start w-full">
           {features.map((f, i) => (
-            <motion.div 
+            <motion.div
               key={i}
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.8 + i * 0.1 }}
-              className="bg-white/5 border border-white/10 p-3 rounded-2xl flex flex-col gap-2"
+              transition={{ delay: 0.7 + i * 0.06 }}
+              className="glass-card p-3 rounded-2xl flex flex-col gap-2"
             >
-              <div className={`${f.bg} p-2 rounded-xl w-fit`}>
-                <f.icon className={`w-4 h-4 ${f.color}`} />
+              <div className={`${f.bg} p-1.5 rounded-lg w-fit`}>
+                <f.icon className={`w-3.5 h-3.5 ${f.color}`} strokeWidth={2.25} />
               </div>
-              <span className="font-bold text-xs text-white/90">{f.text}</span>
+              <span className="font-semibold text-[12px] text-white/85 leading-tight">{f.text}</span>
             </motion.div>
           ))}
         </div>
 
-        <motion.div 
-          initial={{ y: 20, opacity: 0 }}
+        <motion.div
+          initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 1.5 }}
+          transition={{ delay: 1.3 }}
           className="w-full space-y-3"
         >
           <Link href="/insights">
-            <Button size="lg" className="w-full h-16 text-lg font-bold rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-black hover:opacity-90 shadow-xl shadow-amber-500/20 border-0" data-testid="btn-explore-real-mode">
+            <Button size="lg" className="w-full h-14 text-base font-bold rounded-2xl bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow active:scale-[0.98] transition-all" data-testid="btn-explore-real-mode">
               {t('unlock.cta')}
             </Button>
           </Link>
           <Link href="/dashboard">
-            <Button variant="ghost" className="w-full h-14 text-white/60 hover:text-white hover:bg-white/10 rounded-2xl font-bold" data-testid="btn-continue-training">
+            <Button variant="ghost" className="w-full h-12 text-white/50 hover:text-white hover:bg-white/[0.04] rounded-2xl font-semibold text-sm" data-testid="btn-continue-training">
               {t('unlock.skip')}
             </Button>
           </Link>

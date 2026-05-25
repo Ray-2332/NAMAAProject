@@ -1,7 +1,5 @@
 import { motion } from 'framer-motion';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Building2, TrendingUp, Users, BookOpen, Sparkles, LineChart } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 
@@ -16,86 +14,78 @@ export default function Banks() {
     { icon: LineChart, title: t('banks.p5_title'), desc: t('banks.p5_desc') },
   ];
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="p-6 pt-16 pb-24 space-y-10 bg-zinc-950 text-white min-h-[100dvh] relative overflow-hidden"
+      className="p-6 pt-16 pb-24 space-y-10 text-white min-h-[100dvh] relative"
     >
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-violet-600/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-600/20 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="text-center space-y-6 relative z-10">
-        <Badge className="px-4 py-1.5 bg-gradient-to-r from-violet-600 to-cyan-600 border-0 text-white font-black tracking-[0.2em] uppercase">
+      <div className="text-center space-y-5 relative z-10">
+        <div className="inline-block glass-card px-3 py-1 rounded-full text-[10px] font-semibold tracking-[0.2em] uppercase text-violet-300">
           {t('banks.badge')}
-        </Badge>
-        <h1 className="text-5xl font-black tracking-tight leading-[1.1]">
+        </div>
+        <h1 className="text-4xl font-bold tracking-tight leading-[1.1] text-white">
           {t('banks.title')} <br />
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-cyan-400">FinQuest</span>
+          <span className="text-violet-300">FinQuest</span>
         </h1>
-        <p className="text-white/70 max-w-sm mx-auto text-lg leading-relaxed">
+        <p className="text-white/55 max-w-sm mx-auto text-[15px] leading-relaxed font-medium">
           {t('banks.sub')}
         </p>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 relative z-10">
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center backdrop-blur-md">
-          <p className="text-2xl font-black text-violet-400 mb-1">18-28</p>
-          <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider">{t('banks.age')}</p>
+      <div className="grid grid-cols-3 gap-2.5 relative z-10">
+        <div className="glass-card rounded-2xl p-3.5 text-center">
+          <p className="text-xl font-bold text-violet-300 mb-1 tabular-nums">18-28</p>
+          <p className="text-[10px] font-semibold text-white/45 uppercase tracking-wider">{t('banks.age')}</p>
         </div>
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center backdrop-blur-md">
-          <p className="text-2xl font-black text-cyan-400 mb-1">3x</p>
-          <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider">{t('banks.engage')}</p>
+        <div className="glass-card rounded-2xl p-3.5 text-center">
+          <p className="text-xl font-bold text-emerald-300 mb-1 tabular-nums">3x</p>
+          <p className="text-[10px] font-semibold text-white/45 uppercase tracking-wider">{t('banks.engage')}</p>
         </div>
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center backdrop-blur-md">
-          <p className="text-2xl font-black text-fuchsia-400 mb-1">67%</p>
-          <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider">{t('banks.improved')}</p>
+        <div className="glass-card rounded-2xl p-3.5 text-center">
+          <p className="text-xl font-bold text-sky-300 mb-1 tabular-nums">67%</p>
+          <p className="text-[10px] font-semibold text-white/45 uppercase tracking-wider">{t('banks.improved')}</p>
         </div>
       </div>
 
-      <div className="grid gap-4 relative z-10">
+      <div className="grid gap-2.5 relative z-10">
         {props.map((prop, i) => (
           <motion.div
             key={i}
-            initial={{ y: 20, opacity: 0 }}
+            initial={{ y: 10, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: i * 0.1 }}
+            transition={{ delay: i * 0.06 }}
+            className="glass-card rounded-2xl p-4 flex gap-3 items-start hover:bg-white/[0.05] transition-colors"
           >
-            <Card className="border-white/10 bg-white/5 backdrop-blur-md overflow-hidden group hover:bg-white/10 transition-colors">
-              <CardContent className="p-5 flex gap-4 items-start relative">
-                <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-violet-500 to-cyan-500 opacity-50" />
-                <div className="text-white/20 font-black text-xl shrink-0 w-6">0{i+1}</div>
-                <div className="bg-gradient-to-br from-violet-500/20 to-cyan-500/20 p-3 rounded-2xl text-white shrink-0 shadow-inner border border-white/10">
-                  <prop.icon className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-1 text-white">{prop.title}</h3>
-                  <p className="text-sm text-white/60 leading-relaxed font-medium">{prop.desc}</p>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="text-white/25 font-bold text-sm tabular-nums shrink-0 w-6 pt-1">0{i+1}</div>
+            <div className="bg-violet-500/10 p-2.5 rounded-xl text-violet-300 shrink-0 border border-violet-500/15">
+              <prop.icon className="w-4 h-4" strokeWidth={2.25} />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-bold text-[15px] mb-1 text-white leading-tight">{prop.title}</h3>
+              <p className="text-[13px] text-white/55 leading-relaxed font-medium">{prop.desc}</p>
+            </div>
           </motion.div>
         ))}
       </div>
 
-      <div className="py-8 relative z-10">
-        <h3 className="text-center font-black uppercase text-xs tracking-[0.2em] text-white/50 mb-8">{t('banks.wl')}</h3>
-        <div className="relative mx-auto w-64 h-24 border border-white/20 rounded-3xl flex items-center justify-center overflow-hidden bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-xl shadow-2xl">
-          <Building2 className="w-8 h-8 text-white mr-3" />
-          <span className="font-black text-xl text-white tracking-wide">{t('banks.wl_placeholder')}</span>
-          
-          <motion.div 
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"
+      <div className="py-4 relative z-10">
+        <h3 className="text-center font-semibold uppercase text-[10px] tracking-[0.2em] text-white/40 mb-5">{t('banks.wl')}</h3>
+        <div className="relative mx-auto w-64 h-20 glass-card rounded-2xl flex items-center justify-center overflow-hidden">
+          <Building2 className="w-6 h-6 text-white/70 me-2" />
+          <span className="font-bold text-base text-white tracking-wide">{t('banks.wl_placeholder')}</span>
+          <motion.div
+            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent skew-x-12"
             animate={{ x: ['-200%', '200%'] }}
-            transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 0.5 }}
+            transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 1.2 }}
           />
         </div>
       </div>
 
       <div className="relative z-10">
-        <Button size="lg" className="w-full h-16 text-lg font-bold rounded-2xl bg-white text-black hover:bg-white/90 shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+        <Button size="lg" className="w-full h-14 text-base font-bold rounded-2xl bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow active:scale-[0.98] transition-all">
           {t('banks.cta')}
         </Button>
-        <p className="text-center text-xs font-bold text-white/40 mt-4 tracking-wide">
+        <p className="text-center text-[11px] font-semibold text-white/40 mt-4 tracking-[0.15em]">
           {t('banks.disclaimer')}
         </p>
       </div>

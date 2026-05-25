@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { useAppStore } from '@/lib/app-context';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Flame, Trophy, Target, Star, LockKeyhole, Play, Brain, Sparkles, Zap, PiggyBank, Users } from 'lucide-react';
@@ -63,110 +62,90 @@ export default function Dashboard() {
         )}
       </AnimatePresence>
 
-      <div className="relative w-full rounded-3xl overflow-hidden bg-gradient-to-br from-violet-900/60 to-fuchsia-900/60 border border-white/10 p-6 flex flex-col items-center">
-        <div className="absolute top-4 right-4 bg-orange-500/20 text-orange-500 px-3 py-1 rounded-full font-bold flex items-center gap-1 text-xs border border-orange-500/30">
+      <div className="relative w-full rounded-3xl overflow-hidden glass-card-strong p-6 flex flex-col items-center">
+        <div className="absolute top-4 end-4 bg-white/[0.04] text-orange-300 px-2.5 py-1 rounded-full font-semibold flex items-center gap-1 text-[11px] border border-white/[0.06]">
           <Flame className="w-3 h-3" /> {streak} {t('dashboard.days')}
         </div>
-        
-        <div className="w-20 h-20 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-4xl shadow-[0_0_30px_rgba(139,92,246,0.3)] border border-white/20 mb-3">
+
+        <div className="w-16 h-16 bg-white/[0.06] backdrop-blur-md rounded-2xl flex items-center justify-center text-3xl border border-white/[0.08] mb-3">
           {getAvatarEmoji()}
         </div>
-        
-        <h2 className="font-bold text-lg text-white mb-1">{personality || t('dashboard.beginner')}</h2>
-        <p className="text-xs text-center text-white/20 font-bold mt-2 mb-2">{t('dashboard.microcopy')}</p>
-        <div className="flex items-center gap-2 text-white/80 text-xs font-bold uppercase tracking-wider mb-4">
-          <Star className="w-3 h-3 fill-current" /> Level {level}
+
+        <h2 className="font-bold text-base text-white mb-1">{personality || t('dashboard.beginner')}</h2>
+        <p className="text-[11px] text-center text-white/35 font-medium mb-3">{t('dashboard.microcopy')}</p>
+        <div className="flex items-center gap-1.5 text-white/60 text-[10px] font-semibold uppercase tracking-[0.15em] mb-4">
+          <Star className="w-3 h-3 fill-current text-violet-400" /> Level {level}
         </div>
-        
+
         <div className="w-full relative">
-          <Progress value={xp} className="h-2 bg-black/20 [&>div]:bg-white" />
-          <motion.div 
-            className="absolute top-0 bottom-0 left-0 bg-white/30"
-            animate={{ x: ["0%", "100%"], opacity: [0, 1, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-            style={{ width: "20%" }}
-          />
+          <Progress value={xp} className="h-1.5 bg-white/[0.06] [&>div]:bg-gradient-to-r [&>div]:from-violet-500 [&>div]:to-violet-400" />
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
-        <Card className="bg-card shadow-sm border">
-          <CardContent className="p-3 text-center">
-            <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">{t('dashboard.balance')}</p>
-            <p className="font-black text-sm">{virtualBalance.toLocaleString()}</p>
-          </CardContent>
-        </Card>
-        <Card className="bg-card shadow-sm border">
-          <CardContent className="p-3 text-center">
-            <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">{t('dashboard.score')}</p>
-            <p className="font-black text-sm text-secondary">{score}</p>
-          </CardContent>
-        </Card>
-        <Card className="bg-card shadow-sm border">
-          <CardContent className="p-3 text-center">
-            <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">{t('dashboard.streak')}</p>
-            <p className="font-black text-sm text-orange-500">{streak} 🔥</p>
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-3 gap-2.5">
+        <div className="glass-card rounded-2xl p-3.5 text-center">
+          <p className="text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1.5">{t('dashboard.balance')}</p>
+          <p className="font-bold text-base text-white tabular-nums">{virtualBalance.toLocaleString()}</p>
+        </div>
+        <div className="glass-card rounded-2xl p-3.5 text-center">
+          <p className="text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1.5">{t('dashboard.score')}</p>
+          <p className="font-bold text-base text-emerald-400 tabular-nums">{score}</p>
+        </div>
+        <div className="glass-card rounded-2xl p-3.5 text-center">
+          <p className="text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1.5">{t('dashboard.streak')}</p>
+          <p className="font-bold text-base text-orange-300 tabular-nums">{streak}<span className="text-[10px] text-white/40 ms-1">{t('dashboard.days')}</span></p>
+        </div>
       </div>
 
       <div>
         <div className="flex justify-between items-center mb-3">
           <h2 className="font-bold flex items-center gap-2"><Trophy className="w-4 h-4 text-accent" /> {t('dashboard.badges')}</h2>
         </div>
-        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide px-1">
-          <div className="bg-card border rounded-2xl p-3 shrink-0 flex flex-col items-center justify-center min-w-[80px] shadow-sm relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-amber-500/10" />
-            <span className="text-2xl mb-1 drop-shadow-md">💰</span>
-            <span className="text-[10px] font-bold">Saver</span>
+        <div className="flex gap-2.5 overflow-x-auto pb-2 scrollbar-hide px-0.5">
+          <div className="glass-card rounded-2xl p-3 shrink-0 flex flex-col items-center justify-center min-w-[76px]">
+            <span className="text-xl mb-1">💰</span>
+            <span className="text-[10px] font-semibold text-white/70">Saver</span>
           </div>
-          <div className="bg-card border rounded-2xl p-3 shrink-0 flex flex-col items-center justify-center min-w-[80px] shadow-sm relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-500/10" />
-            <span className="text-2xl mb-1 drop-shadow-md">🎯</span>
-            <span className="text-[10px] font-bold">Goal Setter</span>
+          <div className="glass-card rounded-2xl p-3 shrink-0 flex flex-col items-center justify-center min-w-[76px]">
+            <span className="text-xl mb-1">🎯</span>
+            <span className="text-[10px] font-semibold text-white/70">Goal Setter</span>
           </div>
-          <div className="bg-card border rounded-2xl p-3 shrink-0 flex flex-col items-center justify-center min-w-[80px] shadow-sm relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-fuchsia-500/10" />
-            <span className="text-2xl mb-1 drop-shadow-md">🎉</span>
-            <span className="text-[10px] font-bold">First Win</span>
+          <div className="glass-card rounded-2xl p-3 shrink-0 flex flex-col items-center justify-center min-w-[76px]">
+            <span className="text-xl mb-1">🎉</span>
+            <span className="text-[10px] font-semibold text-white/70">First Win</span>
           </div>
-          <div className="bg-muted border border-dashed rounded-2xl p-3 shrink-0 flex flex-col items-center justify-center min-w-[80px] opacity-50 grayscale">
-            <LockKeyhole className="w-6 h-6 mb-1 text-muted-foreground" />
-            <span className="text-[10px] font-bold">Locked</span>
+          <div className="bg-white/[0.02] border border-dashed border-white/10 rounded-2xl p-3 shrink-0 flex flex-col items-center justify-center min-w-[76px] opacity-60">
+            <LockKeyhole className="w-5 h-5 mb-1 text-white/30" />
+            <span className="text-[10px] font-semibold text-white/30">Locked</span>
           </div>
         </div>
       </div>
 
-      <Card className="border-2 border-transparent bg-gradient-to-r from-blue-500/10 to-purple-500/10 relative overflow-hidden shadow-sm">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 opacity-20 pointer-events-none" />
-        <CardContent className="p-5 relative z-10">
-          <div className="flex gap-3 mb-4">
-            <div className="bg-white/50 dark:bg-black/50 p-3 rounded-xl h-fit backdrop-blur-sm shadow-sm">
-              <Target className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-            </div>
-            <div className="flex-1">
-              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">{t('dashboard.goal_label')}</p>
-              <h3 className="font-bold text-lg leading-tight">{t('dashboard.goal_title')}</h3>
-              <p className="text-sm font-bold mt-1">680 <span className="text-muted-foreground font-medium">/ 1,200 SAR</span></p>
-            </div>
+      <div className="glass-card rounded-3xl p-5">
+        <div className="flex gap-3 mb-4">
+          <div className="bg-violet-500/10 p-2.5 rounded-xl h-fit">
+            <Target className="w-5 h-5 text-violet-300" strokeWidth={2.25} />
           </div>
-          <div className="relative w-full h-3 bg-white/50 dark:bg-black/50 rounded-full overflow-hidden">
-            <motion.div 
-              className="absolute top-0 bottom-0 left-0 bg-gradient-to-r from-blue-500 to-purple-500"
-              initial={{ width: 0 }}
-              animate={{ width: "57%" }}
-              transition={{ duration: 1, ease: "easeOut" }}
-            />
-            <motion.div 
-              className="absolute top-0 bottom-0 left-0 bg-white/30"
-              animate={{ x: ["0%", "100%"], opacity: [0, 1, 0] }}
-              transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-              style={{ width: "20%" }}
-            />
+          <div className="flex-1 min-w-0">
+            <p className="text-[10px] font-semibold text-white/40 uppercase tracking-[0.15em] mb-1">{t('dashboard.goal_label')}</p>
+            <h3 className="font-bold text-base text-white leading-tight">{t('dashboard.goal_title')}</h3>
+            <p className="text-sm font-semibold mt-1 text-white/80 tabular-nums">680 <span className="text-white/40 font-medium">/ 1,200 SAR</span></p>
           </div>
-          <p className="text-xs text-right mt-2 font-bold text-blue-600 dark:text-blue-400">{t('dashboard.goal_pct')}</p>
-        </CardContent>
-      </Card>
+          <div className="text-end shrink-0">
+            <p className="text-lg font-bold text-violet-300 tabular-nums leading-tight">57%</p>
+            <p className="text-[10px] font-semibold text-white/40 uppercase tracking-wider mt-0.5">{lang === 'ar' ? 'تقدّم' : 'Progress'}</p>
+          </div>
+        </div>
+        <div className="relative w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+          <motion.div
+            className="absolute top-0 bottom-0 start-0 bg-gradient-to-r from-violet-500 to-violet-400 rounded-full"
+            initial={{ width: 0 }}
+            animate={{ width: "57%" }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          />
+        </div>
+        <p className="text-[11px] text-end mt-2 text-white/50 font-medium">{t('dashboard.goal_pct')}</p>
+      </div>
 
       {/* Financial Mood — live vibe state */}
       <motion.div
@@ -213,8 +192,7 @@ export default function Dashboard() {
       </motion.div>
 
       {/* Behavioral Profile — AI Coach */}
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-900 to-violet-950/40 border border-white/[0.08] p-5">
-        <div className="absolute -top-12 -end-12 w-40 h-40 bg-violet-600/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative rounded-3xl overflow-hidden glass-card p-5">
 
         <div className="flex items-center justify-between mb-1 relative">
           <div className="flex items-center gap-2">
@@ -310,7 +288,7 @@ export default function Dashboard() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-900 to-zinc-900/60 border border-white/[0.08] p-5"
+          className="relative rounded-3xl overflow-hidden glass-card p-5"
         >
           <div className="flex items-center gap-2 mb-4">
             <div className="bg-fuchsia-500/15 p-1.5 rounded-lg">
@@ -354,15 +332,10 @@ export default function Dashboard() {
       )}
 
       <Link href="/challenge">
-        <Button size="lg" className="w-full h-16 text-lg rounded-2xl shadow-[0_0_40px_rgba(139,92,246,0.3)] bg-gradient-to-r from-primary to-secondary hover:scale-[1.02] transition-transform group text-white border-0 relative overflow-hidden" data-testid="btn-start-challenge">
-          <motion.div 
-            className="absolute inset-0 bg-white/20"
-            animate={{ opacity: [0, 0.2, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-          />
-          <span className="relative z-10 flex items-center font-bold">
+        <Button size="lg" className="w-full h-14 text-base rounded-2xl cta-glow bg-violet-600 hover:bg-violet-500 transition-all active:scale-[0.98] group text-white border-0" data-testid="btn-start-challenge">
+          <span className="flex items-center font-bold">
             {t('dashboard.cta')}
-            <Play className="ms-2 w-5 h-5 fill-current group-hover:translate-x-1 transition-transform" />
+            <Play className="ms-2 w-4 h-4 fill-current group-hover:translate-x-0.5 transition-transform" />
           </span>
         </Button>
       </Link>

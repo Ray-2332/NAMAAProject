@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { useAppStore } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Coins, TrendingUp, ArrowRight, Brain } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import { getNextScenario, getCoachReaction, type Choice, type Scenario, type CoachReaction } from '@/lib/coach';
@@ -65,7 +64,7 @@ export default function Challenge() {
   };
 
   return (
-    <div className="flex flex-col min-h-[100dvh] p-6 pt-12 pb-24 relative overflow-hidden bg-zinc-50 dark:bg-zinc-950">
+    <div className="flex flex-col min-h-[100dvh] p-6 pt-12 pb-24 relative overflow-hidden text-white">
       <div className="flex justify-between items-center mb-8">
         <Badge value={virtualBalance.toLocaleString() + ' SAR'} icon={<Coins className="w-4 h-4 text-accent" />} />
         <Badge value={t('challenge.score_label') + ': ' + score} icon={<TrendingUp className="w-4 h-4 text-green-500" />} />
@@ -83,10 +82,10 @@ export default function Challenge() {
             {categoryLabel(scenario.category)}
           </span>
         </div>
-        <h1 className="text-2xl font-black leading-tight mb-4 text-white">
+        <h1 className="text-[22px] font-bold leading-tight mb-4 text-white">
           {scenario.scenario[lang]}
         </h1>
-        <p className="text-sm font-bold text-red-500 bg-red-500/10 inline-block px-3 py-1 rounded-full">
+        <p className="text-xs font-semibold text-red-300 bg-red-500/[0.08] border border-red-500/20 inline-block px-3 py-1 rounded-full">
           {scenario.risk[lang]}
         </p>
         <p className="text-xs text-white/20 font-bold mt-4 flex items-center justify-center gap-1.5">
@@ -103,11 +102,11 @@ export default function Challenge() {
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: i * 0.1, type: 'spring' }}
             >
-              <Card
+              <div
                 role="button"
                 tabIndex={0}
                 aria-label={choice.text[lang]}
-                className={`cursor-pointer hover:shadow-lg transition-all active:scale-[0.98] border-l-4 ${choice.color} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400`}
+                className="cursor-pointer glass-card hover:bg-white/[0.05] rounded-2xl p-4 flex items-center gap-4 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
                 onClick={() => handleSelect(choice)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -117,12 +116,10 @@ export default function Challenge() {
                 }}
                 data-testid={`challenge-choice-${choice.id}`}
               >
-                <CardContent className="p-5 flex items-center gap-4">
-                  <div className="text-3xl bg-muted p-2 rounded-xl">{choice.emoji}</div>
-                  <div className="flex-1 font-bold text-lg leading-tight">{choice.text[lang]}</div>
-                  <ArrowRight className="w-5 h-5 text-muted-foreground opacity-50" />
-                </CardContent>
-              </Card>
+                <div className="text-2xl bg-white/[0.04] border border-white/[0.06] w-12 h-12 rounded-xl flex items-center justify-center shrink-0">{choice.emoji}</div>
+                <div className="flex-1 font-semibold text-[15px] leading-tight text-white">{choice.text[lang]}</div>
+                <ArrowRight className="w-4 h-4 text-white/30 shrink-0" />
+              </div>
             </motion.div>
           )) : null}
         </AnimatePresence>
@@ -211,15 +208,15 @@ export default function Challenge() {
               transition={{ delay: 0.6 }}
               className="grid grid-cols-2 gap-4 w-full max-w-sm mb-8"
             >
-              <div className="bg-card border p-4 rounded-2xl shadow-sm">
-                <p className="text-xs font-bold text-muted-foreground uppercase mb-1">{t('challenge.balance')}</p>
-                <div className={`font-black text-2xl flex items-center justify-center gap-1 ${selected.balanceDiff < 0 ? 'text-red-500' : selected.balanceDiff > 0 ? 'text-green-500' : 'text-muted-foreground'}`}>
+              <div className="glass-card rounded-2xl p-4 text-center">
+                <p className="text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1.5">{t('challenge.balance')}</p>
+                <div className={`font-bold text-xl flex items-center justify-center gap-1 tabular-nums ${selected.balanceDiff < 0 ? 'text-red-300' : selected.balanceDiff > 0 ? 'text-emerald-300' : 'text-white/60'}`}>
                   <AnimatedCounter value={selected.balanceDiff} />
                 </div>
               </div>
-              <div className="bg-card border p-4 rounded-2xl shadow-sm">
-                <p className="text-xs font-bold text-muted-foreground uppercase mb-1">{t('challenge.score_label')}</p>
-                <div className={`font-black text-2xl flex items-center justify-center gap-1 ${selected.scoreDiff < 0 ? 'text-red-500' : 'text-green-500'}`}>
+              <div className="glass-card rounded-2xl p-4 text-center">
+                <p className="text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1.5">{t('challenge.score_label')}</p>
+                <div className={`font-bold text-xl flex items-center justify-center gap-1 tabular-nums ${selected.scoreDiff < 0 ? 'text-red-300' : 'text-emerald-300'}`}>
                   <AnimatedCounter value={selected.scoreDiff} prefix="+" />
                 </div>
               </div>
@@ -244,11 +241,11 @@ export default function Challenge() {
             >
               <Button
                 size="lg"
-                className="w-full h-16 rounded-2xl text-lg font-bold shadow-xl shadow-primary/20"
+                className="w-full h-14 rounded-2xl text-base font-bold bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow active:scale-[0.98] transition-all"
                 onClick={() => setLocation('/dashboard')}
                 data-testid="btn-continue-result"
               >
-                {t('challenge.continue')} <ArrowRight className="ms-2" />
+                {t('challenge.continue')} <ArrowRight className="ms-2 w-4 h-4" />
               </Button>
               <button
                 onClick={nextQuest}
@@ -268,7 +265,7 @@ export default function Challenge() {
 
 function Badge({ value, icon }: { value: string, icon: React.ReactNode }) {
   return (
-    <div className="bg-card border shadow-sm px-4 py-2 rounded-full font-bold flex items-center gap-2 text-sm">
+    <div className="glass-card px-3.5 py-1.5 rounded-full font-semibold flex items-center gap-1.5 text-xs text-white/80 tabular-nums">
       {icon} {value}
     </div>
   );

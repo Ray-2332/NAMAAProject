@@ -181,23 +181,23 @@ export default function Recap() {
         {t('recap.s5_title')} <br/><span className="text-6xl">🔥</span>
       </h2>
       
-      <div className="bg-gradient-to-br from-violet-600 to-fuchsia-600 p-6 rounded-3xl shadow-2xl mb-10 relative overflow-hidden text-left border border-white/20">
-        <div className="absolute top-0 right-0 p-4 opacity-50"><Flame className="w-24 h-24 text-white"/></div>
-        <p className="text-white/80 font-bold uppercase tracking-widest text-xs mb-4">FinQuest Weekly</p>
-        <p className="text-3xl font-black text-white mb-2">{score} Score</p>
-        <p className="text-lg font-bold text-white/90 mb-6">{t('recap.s5_sub')}</p>
-        <div className="flex gap-2">
-          <span className="bg-white/20 px-3 py-1 rounded-lg text-xs font-bold text-white">💰 320 Saved</span>
-          <span className="bg-white/20 px-3 py-1 rounded-lg text-xs font-bold text-white">🎯 Goal 57%</span>
+      <div className="glass-card-strong p-6 rounded-3xl mb-10 relative overflow-hidden text-start">
+        <div className="absolute -top-6 -end-6 opacity-20"><Flame className="w-28 h-28 text-violet-300"/></div>
+        <p className="text-white/40 font-semibold uppercase tracking-[0.15em] text-[10px] mb-4">FinQuest Weekly</p>
+        <p className="text-4xl font-bold text-white mb-2 tabular-nums">{score} <span className="text-lg text-white/40 font-medium">Score</span></p>
+        <p className="text-sm font-medium text-white/70 mb-5 leading-snug">{t('recap.s5_sub')}</p>
+        <div className="flex gap-2 flex-wrap">
+          <span className="bg-emerald-500/[0.08] border border-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full text-[11px] font-semibold">💰 320 Saved</span>
+          <span className="bg-violet-500/[0.08] border border-violet-500/20 text-violet-300 px-2.5 py-1 rounded-full text-[11px] font-semibold">🎯 Goal 57%</span>
         </div>
       </div>
 
-      <div className="space-y-4 w-full">
-        <Button size="lg" className="w-full h-16 rounded-2xl text-lg font-bold bg-white text-black hover:bg-white/90 shadow-xl" onClick={() => {}}>
-          <Share2 className="mr-2 w-5 h-5" /> {t('recap.share')}
+      <div className="space-y-3 w-full">
+        <Button size="lg" className="w-full h-14 rounded-2xl text-base font-bold bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow active:scale-[0.98] transition-all" onClick={() => {}}>
+          <Share2 className="me-2 w-4 h-4" /> {t('recap.share')}
         </Button>
         <Link href="/dashboard">
-          <Button variant="ghost" className="w-full h-14 rounded-2xl font-bold text-white/60 hover:text-white hover:bg-white/10">
+          <Button variant="ghost" className="w-full h-12 rounded-2xl font-semibold text-sm text-white/50 hover:text-white hover:bg-white/[0.04]">
             {t('recap.dashboard')} <ArrowRight className="ms-2 w-4 h-4" />
           </Button>
         </Link>
@@ -206,18 +206,18 @@ export default function Recap() {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-zinc-950 flex flex-col touch-none">
-      {/* Dynamic Background */}
-      <motion.div 
-        className="absolute inset-0 opacity-40 transition-colors duration-1000"
+    <div className="fixed inset-0 z-50 bg-app flex flex-col touch-none">
+      {/* Dynamic ambient background — soft, refined */}
+      <motion.div
+        className="absolute inset-0 opacity-25 transition-colors duration-1000 pointer-events-none"
         style={{
-          background: `radial-gradient(circle at 50% 50%, ${
-            section === 0 ? '#4c1d95' : 
-            section === 1 ? '#86198f' : 
-            section === 2 ? '#0891b2' : 
-            section === 3 ? '#b45309' : 
-            '#6d28d9'
-          } 0%, transparent 100%)`
+          background: `radial-gradient(circle at 50% 35%, ${
+            section === 0 ? '#7c3aed' :
+            section === 1 ? '#a855f7' :
+            section === 2 ? '#0ea5e9' :
+            section === 3 ? '#f59e0b' :
+            '#8b5cf6'
+          } 0%, transparent 65%)`
         }}
       />
 
