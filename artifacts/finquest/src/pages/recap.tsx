@@ -7,7 +7,7 @@ import { ChevronRight, ArrowRight, Share2, Flame, Award, Zap } from 'lucide-reac
 import { useLang } from '@/lib/i18n';
 
 export default function Recap() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [section, setSection] = useState(0);
   const { score, level } = useAppStore();
   const totalSections = 5;
@@ -183,7 +183,7 @@ export default function Recap() {
       
       <div className="glass-card-strong p-6 rounded-3xl mb-10 relative overflow-hidden text-start">
         <div className="absolute -top-6 -end-6 opacity-20"><Flame className="w-28 h-28 text-violet-300"/></div>
-        <p className="text-white/40 font-semibold uppercase tracking-[0.15em] text-[10px] mb-4">FinQuest Weekly</p>
+        <p className="text-white/40 font-semibold uppercase tracking-[0.15em] text-[10px] mb-4">{lang === 'ar' ? 'نماء الأسبوعي' : 'FinQuest Weekly'}</p>
         <p className="text-4xl font-bold text-white mb-2 tabular-nums">{score} <span className="text-lg text-white/40 font-medium">Score</span></p>
         <p className="text-sm font-medium text-white/70 mb-5 leading-snug">{t('recap.s5_sub')}</p>
         <div className="flex gap-2 flex-wrap">

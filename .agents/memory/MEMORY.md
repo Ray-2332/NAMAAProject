@@ -1,0 +1,1 @@
+- [FinQuest Arabic branding](finquest-arabic-branding.md) — in Arabic locale the app rebrands to "نماء"/"NAMAA" and shows an Alinma Bank co-brand; English stays "FinQuest".

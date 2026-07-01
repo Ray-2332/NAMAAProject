@@ -2,9 +2,10 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Building2, TrendingUp, Users, BookOpen, Sparkles, LineChart } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
+import alinmaLogo from '@/assets/alinma-bank.png';
 
 export default function Banks() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const props = [
     { icon: TrendingUp, title: t('banks.p1_title'), desc: t('banks.p1_desc') },
@@ -25,7 +26,7 @@ export default function Banks() {
         </div>
         <h1 className="text-4xl font-bold tracking-tight leading-[1.1] text-white">
           {t('banks.title')} <br />
-          <span className="text-violet-300">FinQuest</span>
+          <span className="text-violet-300">{lang === 'ar' ? 'نماء' : 'FinQuest'}</span>
         </h1>
         <p className="text-white/55 max-w-sm mx-auto text-[15px] leading-relaxed font-medium">
           {t('banks.sub')}
@@ -34,7 +35,7 @@ export default function Banks() {
 
       <div className="grid grid-cols-3 gap-2.5 relative z-10">
         <div className="glass-card rounded-2xl p-3.5 text-center">
-          <p className="text-xl font-bold text-violet-300 mb-1 tabular-nums">18-28</p>
+          <p className="text-xl font-bold text-violet-300 mb-1 tabular-nums">{lang === 'ar' ? '15-30' : '18-28'}</p>
           <p className="text-[10px] font-semibold text-white/45 uppercase tracking-wider">{t('banks.age')}</p>
         </div>
         <div className="glass-card rounded-2xl p-3.5 text-center">
@@ -70,15 +71,31 @@ export default function Banks() {
 
       <div className="py-4 relative z-10">
         <h3 className="text-center font-semibold uppercase text-[10px] tracking-[0.2em] text-white/40 mb-5">{t('banks.wl')}</h3>
-        <div className="relative mx-auto w-64 h-20 glass-card rounded-2xl flex items-center justify-center overflow-hidden">
-          <Building2 className="w-6 h-6 text-white/70 me-2" />
-          <span className="font-bold text-base text-white tracking-wide">{t('banks.wl_placeholder')}</span>
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent skew-x-12"
-            animate={{ x: ['-200%', '200%'] }}
-            transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 1.2 }}
-          />
-        </div>
+        {lang === 'ar' ? (
+          <div className="relative mx-auto w-72 glass-card rounded-2xl overflow-hidden py-4 px-5 flex items-center justify-center gap-4">
+            <img src={alinmaLogo} alt="مصرف الإنماء" className="h-9 w-auto bg-white rounded-lg px-2 py-1.5 object-contain" />
+            <span className="text-white/25 text-xl font-light">×</span>
+            <div className="flex flex-col items-center leading-none">
+              <span className="font-bold text-xl text-violet-300">نماء</span>
+              <span className="text-[9px] font-semibold text-white/40 tracking-[0.25em] mt-1">NAMAA</span>
+            </div>
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent skew-x-12"
+              animate={{ x: ['-200%', '200%'] }}
+              transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 1.2 }}
+            />
+          </div>
+        ) : (
+          <div className="relative mx-auto w-64 h-20 glass-card rounded-2xl flex items-center justify-center overflow-hidden">
+            <Building2 className="w-6 h-6 text-white/70 me-2" />
+            <span className="font-bold text-base text-white tracking-wide">{t('banks.wl_placeholder')}</span>
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent skew-x-12"
+              animate={{ x: ['-200%', '200%'] }}
+              transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 1.2 }}
+            />
+          </div>
+        )}
       </div>
 
       <div className="relative z-10">
