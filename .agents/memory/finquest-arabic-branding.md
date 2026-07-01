@@ -1,10 +1,14 @@
 ---
-name: FinQuest Arabic branding
-description: Locale-dependent brand name and white-label co-brand rules for the FinQuest web prototype.
+name: FinQuest / NAMAA branding
+description: Brand name and white-label co-brand rules for the FinQuest web prototype (now branded NAMAA).
 ---
 
-The brand name is **locale-dependent**: Arabic locale = **نماء** (latin form **NAMAA**); English locale stays **FinQuest**.
+The product brand is **NAMAA** in both locales: Arabic shows **نماء**, English shows **NAMAA**. (Originally the app was "FinQuest"; the English name was migrated to NAMAA too.)
 
-**Why:** The user asked to rebrand the Arabic version only; English copy must stay FinQuest. It is enforced in scattered spots (inline `lang === 'ar'` ternaries + a few `ar` i18n strings), so a new brand mention is easy to get wrong.
+**Why:** The user rebranded — first Arabic-only to نماء, then the English name to NAMAA as well.
 
-**How to apply:** Any new user-facing brand mention must be gated on locale — Arabic → نماء, English → FinQuest. The bank-partner showcase uses a real Alinma Bank logo (needs a light backing to be visible on the dark bg) only in Arabic; English keeps a generic placeholder. The banks target-age stat is likewise locale-split (AR 15-30 / EN 18-28).
+**How to apply:** Any new user-facing brand mention → Arabic **نماء**, English **NAMAA**. It's enforced in scattered inline `lang === 'ar'` ternaries (banks title, recap weekly label) plus `en`/`ar` i18n strings, so it's easy to miss one.
+
+Bank-partner showcase (banks page white-label box): shows a real **Alinma Bank** logo (needs a light/white backing to be visible on the dark bg) paired with the نماء/NAMAA wordmark, gated to Arabic only; English keeps a generic placeholder. Logo asset in `artifacts/finquest/src/assets/`.
+
+Banks target-age stat is **+15** for both locales.
