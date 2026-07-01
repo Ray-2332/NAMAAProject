@@ -1,13 +1,5 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-
-type Lang = 'en' | 'ar';
-
-interface LangContextType {
-  lang: Lang;
-  setLang: (l: Lang) => void;
-  t: (key: string) => string;
-  isRTL: boolean;
-}
+import { useState, useEffect, type ReactNode } from 'react';
+import { LangContext, type Lang } from './i18n-context';
 
 const translations: Record<Lang, Record<string, string>> = {
   en: {
@@ -390,8 +382,6 @@ const translations: Record<Lang, Record<string, string>> = {
   }
 };
 
-const LangContext = createContext<LangContextType | undefined>(undefined);
-
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('en');
 
@@ -416,12 +406,4 @@ export function LangProvider({ children }: { children: ReactNode }) {
       {children}
     </LangContext.Provider>
   );
-}
-
-export function useLang() {
-  const context = useContext(LangContext);
-  if (!context) {
-    throw new Error('useLang must be used within a LangProvider');
-  }
-  return context;
 }

@@ -5,7 +5,7 @@ import { useAppStore } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Flame, Trophy, Target, Star, LockKeyhole, Play, Brain, Sparkles, Zap, PiggyBank, Users } from 'lucide-react';
-import { useLang } from '@/lib/i18n';
+import { useLang } from '@/lib/i18n-context';
 import { profileLabel, getProfileInsights, getFinancialMood, getDetectedPatterns } from '@/lib/coach';
 
 export default function Dashboard() {

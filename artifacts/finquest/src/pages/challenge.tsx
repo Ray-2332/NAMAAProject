@@ -4,7 +4,7 @@ import { useLocation } from 'wouter';
 import { useAppStore } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 import { Coins, TrendingUp, ArrowRight, Brain } from 'lucide-react';
-import { useLang } from '@/lib/i18n';
+import { useLang } from '@/lib/i18n-context';
 import { getNextScenario, getCoachReaction, type Choice, type Scenario, type CoachReaction } from '@/lib/coach';
 
 export default function Challenge() {

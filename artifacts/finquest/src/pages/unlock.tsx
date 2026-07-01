@@ -4,7 +4,7 @@ import { useAppStore } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 import { UnlockIcon, LineChart, BellRing, Target, Bot, Calendar, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useLang } from '@/lib/i18n';
+import { useLang } from '@/lib/i18n-context';
 
 export default function Unlock() {
   const { t } = useLang();

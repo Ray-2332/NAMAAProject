@@ -4,7 +4,7 @@ import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { useAppStore } from '@/lib/app-context';
 import { Sparkles, Star, Zap, Target, Trophy } from 'lucide-react';
-import { useLang } from '@/lib/i18n';
+import { useLang } from '@/lib/i18n-context';
 
 const getQuestions = (t: (key: string) => string) => [
   {

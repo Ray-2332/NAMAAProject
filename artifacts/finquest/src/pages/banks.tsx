@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Building2, TrendingUp, Users, BookOpen, Sparkles, LineChart } from 'lucide-react';
-import { useLang } from '@/lib/i18n';
+import { useLang } from '@/lib/i18n-context';
 import alinmaLogo from '@/assets/alinma-bank.png';
 
 export default function Banks() {

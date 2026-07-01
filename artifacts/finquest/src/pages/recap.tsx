@@ -4,7 +4,7 @@ import { Link } from 'wouter';
 import { useAppStore } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 import { ChevronRight, ArrowRight, Share2, Flame, Award, Zap } from 'lucide-react';
-import { useLang } from '@/lib/i18n';
+import { useLang } from '@/lib/i18n-context';
 
 export default function Recap() {
   const { t, lang } = useLang();

@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Home, LayoutDashboard, Target, LineChart, BarChart2 } from 'lucide-react';
-import { useLang } from '@/lib/i18n';
+import { useLang } from '@/lib/i18n-context';
 
 export function Layout({ children }: { children: ReactNode }) {
   const [location] = useLocation();

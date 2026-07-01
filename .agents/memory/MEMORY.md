@@ -1,1 +1,2 @@
 - [FinQuest Arabic branding](finquest-arabic-branding.md) — in Arabic locale the app rebrands to "نماء"/"NAMAA" and shows an Alinma Bank co-brand; English stays "FinQuest".
+- [i18n Fast Refresh split](finquest-i18n-fastrefresh.md) — keep React context/hook in a component-free module so editing translations doesn't break HMR.

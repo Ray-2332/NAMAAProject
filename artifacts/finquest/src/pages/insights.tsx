@@ -3,7 +3,7 @@ import { Progress } from '@/components/ui/progress';
 import { AlertCircle, Target, Search, X, TrendingUp } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { useState } from 'react';
-import { useLang } from '@/lib/i18n';
+import { useLang } from '@/lib/i18n-context';
 
 export default function Insights() {
   const { t } = useLang();

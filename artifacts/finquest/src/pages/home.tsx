@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, ShieldCheck, User, TrendingUp } from 'lucide-react';
-import { useLang } from '@/lib/i18n';
+import { useLang } from '@/lib/i18n-context';
 
 const features = [
   { icon: ShieldCheck, color: 'text-violet-400', bg: 'bg-violet-500/10', titleKey: 'home.feat1_title', descKey: 'home.feat1_desc' },
