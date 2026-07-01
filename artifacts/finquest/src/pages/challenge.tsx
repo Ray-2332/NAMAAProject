@@ -66,8 +66,8 @@ export default function Challenge() {
   return (
     <div className="flex flex-col min-h-[100dvh] p-6 pt-12 pb-24 relative overflow-hidden text-white">
       <div className="flex justify-between items-center mb-8">
-        <Badge value={virtualBalance.toLocaleString() + ' SAR'} icon={<Coins className="w-4 h-4 text-accent" />} />
-        <Badge value={t('challenge.score_label') + ': ' + score} icon={<TrendingUp className="w-4 h-4 text-green-500" />} />
+        <Badge value={virtualBalance.toLocaleString() + ' SAR'} icon={<Coins className="w-4 h-4 text-primary" />} />
+        <Badge value={t('challenge.score_label') + ': ' + score} icon={<TrendingUp className="w-4 h-4 text-teal-400" />} />
       </div>
 
       <motion.div
@@ -78,7 +78,7 @@ export default function Challenge() {
         <div className="inline-flex items-center gap-2 mb-4">
           <span className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">{t('challenge.label')}</span>
           <span className="text-white/30">·</span>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-full border border-violet-500/20">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
             {categoryLabel(scenario.category)}
           </span>
         </div>
@@ -88,7 +88,7 @@ export default function Challenge() {
         <p className="text-xs font-semibold text-red-300 bg-red-500/[0.08] border border-red-500/20 inline-block px-3 py-1 rounded-full">
           {scenario.risk[lang]}
         </p>
-        <p className="text-xs text-white/20 font-bold mt-4 flex items-center justify-center gap-1.5">
+        <p className="text-xs text-white/40 font-bold mt-4 flex items-center justify-center gap-1.5">
           <Brain className="w-3 h-3" /> {t('challenge.microcopy')}
         </p>
       </motion.div>
@@ -106,7 +106,7 @@ export default function Challenge() {
                 role="button"
                 tabIndex={0}
                 aria-label={choice.text[lang]}
-                className="cursor-pointer glass-card hover:bg-white/[0.05] rounded-2xl p-4 flex items-center gap-4 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                className="cursor-pointer glass-card hover:bg-white/[0.05] rounded-2xl p-4 flex items-center gap-4 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 onClick={() => handleSelect(choice)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -144,10 +144,10 @@ export default function Challenge() {
               transition={{ duration: 0.7 }}
               className={`absolute inset-0 pointer-events-none ${
                 selected.scoreDiff > 0
-                  ? 'bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.28),transparent_65%)]'
+                  ? 'bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.15),transparent_65%)]'
                   : selected.scoreDiff < 0
-                  ? 'bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.24),transparent_65%)]'
-                  : 'bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.20),transparent_65%)]'
+                  ? 'bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.15),transparent_65%)]'
+                  : 'bg-[radial-gradient(circle_at_center,hsla(15,95%,65%,0.15),transparent_65%)]'
               }`}
             />
             {/* Confetti particles only on good decisions */}
@@ -160,7 +160,7 @@ export default function Challenge() {
                     animate={{ y: '-20%', opacity: [1, 1, 0], rotate: 180 }}
                     transition={{ duration: 1.8, delay: 0.2 + (i % 6) * 0.07, ease: 'easeOut' }}
                     className="absolute w-1.5 h-1.5 rounded-full"
-                    style={{ backgroundColor: ['#10b981', '#a78bfa', '#f0abfc', '#fbbf24'][i % 4] }}
+                    style={{ backgroundColor: ['#10b981', '#ff7b54', '#ff8b94', '#fbbf24'][i % 4] }}
                   />
                 ))}
               </div>
@@ -179,7 +179,7 @@ export default function Challenge() {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.35 }}
-              className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-violet-400 bg-violet-500/10 px-3 py-1.5 rounded-full border border-violet-500/20 mb-4"
+              className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary bg-primary/10 px-3 py-1.5 rounded-full border border-primary/20 mb-4"
             >
               <Brain className="w-3 h-3" /> {lang === 'ar' ? 'تحليل المدرّب' : 'Coach Analysis'}
             </motion.div>
@@ -188,7 +188,7 @@ export default function Challenge() {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="text-2xl font-black mb-2 max-w-md"
+              className="text-2xl font-black mb-2 max-w-md text-white"
             >
               {reaction.headline}
             </motion.h2>
@@ -197,7 +197,7 @@ export default function Challenge() {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="text-muted-foreground font-medium mb-10 max-w-md"
+              className="text-white/60 font-medium mb-10 max-w-md"
             >
               {reaction.sub}
             </motion.p>
@@ -210,13 +210,13 @@ export default function Challenge() {
             >
               <div className="glass-card rounded-2xl p-4 text-center">
                 <p className="text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1.5">{t('challenge.balance')}</p>
-                <div className={`font-bold text-xl flex items-center justify-center gap-1 tabular-nums ${selected.balanceDiff < 0 ? 'text-red-300' : selected.balanceDiff > 0 ? 'text-emerald-300' : 'text-white/60'}`}>
+                <div className={`font-bold text-xl flex items-center justify-center gap-1 tabular-nums ${selected.balanceDiff < 0 ? 'text-red-400' : selected.balanceDiff > 0 ? 'text-teal-400' : 'text-white/60'}`}>
                   <AnimatedCounter value={selected.balanceDiff} />
                 </div>
               </div>
               <div className="glass-card rounded-2xl p-4 text-center">
                 <p className="text-[10px] font-semibold text-white/40 uppercase tracking-wider mb-1.5">{t('challenge.score_label')}</p>
-                <div className={`font-bold text-xl flex items-center justify-center gap-1 tabular-nums ${selected.scoreDiff < 0 ? 'text-red-300' : 'text-emerald-300'}`}>
+                <div className={`font-bold text-xl flex items-center justify-center gap-1 tabular-nums ${selected.scoreDiff < 0 ? 'text-red-400' : 'text-teal-400'}`}>
                   <AnimatedCounter value={selected.scoreDiff} prefix="+" />
                 </div>
               </div>
@@ -227,7 +227,7 @@ export default function Challenge() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.8, type: 'spring' }}
-                className="bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold px-6 py-3 rounded-full border border-amber-500/30 mb-8"
+                className="bg-teal-500/10 text-teal-400 font-bold px-6 py-3 rounded-full border border-teal-500/30 mb-8"
               >
                 +{selected.scoreDiff} XP
               </motion.div>
@@ -241,7 +241,7 @@ export default function Challenge() {
             >
               <Button
                 size="lg"
-                className="w-full h-14 rounded-2xl text-base font-bold bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow active:scale-[0.98] transition-all"
+                className="w-full h-14 rounded-2xl text-base font-bold bg-primary hover:bg-primary/90 text-primary-foreground border-0 cta-glow active:scale-[0.98] transition-all"
                 onClick={() => setLocation('/dashboard')}
                 data-testid="btn-continue-result"
               >

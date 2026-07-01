@@ -22,29 +22,29 @@ export function Layout({ children }: { children: ReactNode }) {
     >
       {/* Premium ambient orbs — subtle, blurred, finance-inspired */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-32 -end-24 w-[420px] h-[420px] rounded-full bg-violet-600/[0.08] blur-[120px]" />
-        <div className="absolute bottom-40 -start-32 w-[380px] h-[380px] rounded-full bg-sky-600/[0.05] blur-[120px]" />
+        <div className="absolute -top-32 -end-24 w-[420px] h-[420px] rounded-full bg-primary/[0.04] blur-[120px]" />
+        <div className="absolute bottom-40 -start-32 w-[380px] h-[380px] rounded-full bg-secondary/[0.04] blur-[120px]" />
       </div>
 
       {/* Language toggle — refined glass pill */}
       <button
         data-testid="lang-toggle"
         onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
-        className="fixed top-4 start-4 z-[60] glass-card rounded-full px-3 py-1.5 text-[11px] font-bold text-white/90 flex items-center gap-2 hover:bg-white/[0.04] transition-colors"
+        className="fixed top-4 start-4 z-[60] glass-card rounded-full px-4 py-1.5 text-[11px] font-medium text-white/90 flex items-center gap-2 hover:bg-white/[0.06] transition-colors border border-white/10"
       >
-        <span className={lang === 'en' ? 'text-white' : 'text-white/40'}>EN</span>
-        <span className="text-white/15">·</span>
-        <span className={lang === 'ar' ? 'text-white' : 'text-white/40'}>عربي</span>
+        <span className={lang === 'en' ? 'text-primary font-bold' : 'text-white/50'}>EN</span>
+        <span className="text-white/20">·</span>
+        <span className={lang === 'ar' ? 'text-primary font-bold' : 'text-white/50'}>عربي</span>
       </button>
 
-      <main className="flex-1 pb-24 overflow-y-auto">
+      <main className="flex-1 pb-28 overflow-y-auto">
         {children}
       </main>
 
       {/* Bottom nav — clean fintech, no neon */}
       <nav className="fixed bottom-0 w-full max-w-md z-50">
-        <div className="mx-3 mb-3 glass-card-strong rounded-2xl">
-          <div className="flex justify-around items-center h-16 px-1">
+        <div className="mx-4 mb-4 glass-card-strong rounded-3xl overflow-hidden shadow-2xl">
+          <div className="flex justify-around items-center h-16 px-2">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = location === item.href || (location.startsWith(item.href) && item.href !== '/');
@@ -52,13 +52,13 @@ export function Layout({ children }: { children: ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex flex-col items-center justify-center w-full h-full text-white/45 hover:text-white/80 transition-colors data-[active=true]:text-white"
+                  className="flex flex-col items-center justify-center w-full h-full text-white/40 hover:text-white/80 transition-colors data-[active=true]:text-primary"
                   data-active={isActive}
                 >
-                  <div className={`p-1.5 rounded-xl transition-colors ${isActive ? 'bg-violet-500/15 text-violet-300' : ''}`}>
-                    <Icon className="w-[18px] h-[18px]" strokeWidth={2.25} />
+                  <div className={`p-1.5 rounded-2xl transition-all duration-300 ${isActive ? 'text-primary' : 'text-white/40'}`}>
+                    <Icon className="w-[20px] h-[20px]" strokeWidth={isActive ? 2.5 : 2} />
                   </div>
-                  <span className="text-[10px] font-semibold mt-0.5 tracking-tight">{item.label}</span>
+                  {isActive && <span className="text-[10px] font-medium mt-0.5 tracking-wide text-primary">{item.label}</span>}
                 </Link>
               );
             })}

@@ -8,12 +8,13 @@ import { useLang } from '@/lib/i18n-context';
 export default function Insights() {
   const { t } = useLang();
 
+  // Mapping to our CSS custom properties defined in index.css
   const data = [
-    { name: t('insights.food'), value: 780, color: '#a78bfa', icon: '🍔', pct: 33 },
-    { name: t('insights.shopping'), value: 540, color: '#34d399', icon: '🛍️', pct: 23 },
-    { name: t('insights.subs'), value: 320, color: '#60a5fa', icon: '📱', pct: 14 },
-    { name: t('insights.transport'), value: 280, color: '#fbbf24', icon: '🚗', pct: 12 },
-    { name: t('insights.other'), value: 420, color: '#94a3b8', icon: '✨', pct: 18 },
+    { name: t('insights.food'), value: 780, color: 'hsl(var(--chart-1))', icon: '🍔', pct: 33 },
+    { name: t('insights.shopping'), value: 540, color: 'hsl(var(--chart-2))', icon: '🛍️', pct: 23 },
+    { name: t('insights.subs'), value: 320, color: 'hsl(var(--chart-3))', icon: '📱', pct: 14 },
+    { name: t('insights.transport'), value: 280, color: 'hsl(var(--chart-4))', icon: '🚗', pct: 12 },
+    { name: t('insights.other'), value: 420, color: 'hsl(var(--chart-5))', icon: '✨', pct: 18 },
   ];
 
   const [nudges, setNudges] = useState([
@@ -112,11 +113,11 @@ export default function Insights() {
             <h3 className="font-bold text-base text-white">{t('insights.goal_title')}</h3>
           </div>
           <div className="text-end">
-            <span className="font-bold text-base text-violet-300 tabular-nums">680</span>
+            <span className="font-bold text-base text-primary tabular-nums">680</span>
             <span className="text-xs text-white/40 tabular-nums"> / 1,200</span>
           </div>
         </div>
-        <Progress value={57} className="h-1.5 mb-2 bg-white/[0.06] [&>div]:bg-gradient-to-r [&>div]:from-violet-500 [&>div]:to-violet-400" />
+        <Progress value={57} className="h-1.5 mb-2 bg-white/[0.06] [&>div]:bg-gradient-to-r [&>div]:from-primary [&>div]:to-primary/80" />
         <p className="text-[11px] text-end font-medium text-white/50">{t('insights.goal_remaining')}</p>
       </div>
 
@@ -134,9 +135,9 @@ export default function Insights() {
               className="glass-card rounded-2xl p-3.5 flex gap-3 items-center"
             >
               <div className={`p-2.5 rounded-xl shrink-0 ${
-                nudge.type === 'warning' ? 'bg-orange-500/10 text-orange-300' :
-                nudge.type === 'success' ? 'bg-emerald-500/10 text-emerald-300' :
-                'bg-sky-500/10 text-sky-300'
+                nudge.type === 'warning' ? 'bg-amber-500/10 text-amber-400' :
+                nudge.type === 'success' ? 'bg-teal-500/10 text-teal-400' :
+                'bg-chart-4/10 text-chart-4'
               }`}>
                 <nudge.icon className="w-4 h-4" strokeWidth={2.25} />
               </div>

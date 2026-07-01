@@ -5,9 +5,9 @@ import { ArrowRight, ShieldCheck, User, TrendingUp } from 'lucide-react';
 import { useLang } from '@/lib/i18n-context';
 
 const features = [
-  { icon: ShieldCheck, color: 'text-violet-400', bg: 'bg-violet-500/10', titleKey: 'home.feat1_title', descKey: 'home.feat1_desc' },
-  { icon: User,        color: 'text-fuchsia-400', bg: 'bg-fuchsia-500/10', titleKey: 'home.feat2_title', descKey: 'home.feat2_desc' },
-  { icon: TrendingUp,  color: 'text-cyan-400',    bg: 'bg-cyan-500/10',    titleKey: 'home.feat3_title', descKey: 'home.feat3_desc' },
+  { icon: ShieldCheck, color: 'text-primary', bg: 'bg-primary/10', titleKey: 'home.feat1_title', descKey: 'home.feat1_desc' },
+  { icon: User,        color: 'text-secondary', bg: 'bg-secondary/10', titleKey: 'home.feat2_title', descKey: 'home.feat2_desc' },
+  { icon: TrendingUp,  color: 'text-amber-400', bg: 'bg-amber-400/10', titleKey: 'home.feat3_title', descKey: 'home.feat3_desc' },
 ];
 
 export default function Home() {
@@ -30,24 +30,24 @@ export default function Home() {
         >
           <div className="relative w-20 h-20">
             {/* Icon box — premium, single subtle glow */}
-            <div className="relative w-20 h-20 rounded-[22px] bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center shadow-[0_10px_40px_-10px_rgba(139,92,246,0.5)] overflow-hidden">
+            <div className="relative w-20 h-20 rounded-[22px] bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-[0_10px_40px_-10px_hsla(15,95%,65%,0.5)] overflow-hidden">
               {/* Sheen */}
               <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent rounded-t-3xl pointer-events-none" />
               {/* Custom FQ mark */}
               <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
                 {/* Coin ring */}
-                <circle cx="23" cy="27" r="12" stroke="white" strokeWidth="2.2" strokeOpacity="0.35" fill="none"/>
+                <circle cx="23" cy="27" r="12" stroke="currentColor" className="text-primary-foreground" strokeWidth="2.2" strokeOpacity="0.35" fill="none"/>
                 {/* Upward arrow shaft */}
-                <line x1="23" y1="31" x2="23" y2="10" stroke="white" strokeWidth="3" strokeLinecap="round"/>
+                <line x1="23" y1="31" x2="23" y2="10" stroke="currentColor" className="text-primary-foreground" strokeWidth="3" strokeLinecap="round"/>
                 {/* Arrow head */}
-                <path d="M16 17L23 10L30 17" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                <path d="M16 17L23 10L30 17" stroke="currentColor" className="text-primary-foreground" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
                 {/* Coin center dot */}
-                <circle cx="23" cy="27" r="3.5" fill="white" fillOpacity="0.25"/>
+                <circle cx="23" cy="27" r="3.5" fill="currentColor" className="text-primary-foreground" fillOpacity="0.25"/>
                 {/* Sparkle — top right */}
-                <path d="M36 6 L37 9.2 L40.2 10.2 L37 11.2 L36 14.4 L35 11.2 L31.8 10.2 L35 9.2 Z" fill="white" fillOpacity="0.85"/>
+                <path d="M36 6 L37 9.2 L40.2 10.2 L37 11.2 L36 14.4 L35 11.2 L31.8 10.2 L35 9.2 Z" fill="currentColor" className="text-primary-foreground" fillOpacity="0.85"/>
                 {/* Tiny dot accents */}
-                <circle cx="9" cy="13" r="1.4" fill="white" fillOpacity="0.4"/>
-                <circle cx="40" cy="20" r="1" fill="white" fillOpacity="0.35"/>
+                <circle cx="9" cy="13" r="1.4" fill="currentColor" className="text-primary-foreground" fillOpacity="0.4"/>
+                <circle cx="40" cy="20" r="1" fill="currentColor" className="text-primary-foreground" fillOpacity="0.35"/>
               </svg>
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function Home() {
           <h1 className="font-display-ar text-4xl font-black leading-tight tracking-tight text-white">
             {t('home.line1')}
           </h1>
-          <h1 className="font-display-ar text-4xl font-black leading-tight tracking-tight text-violet-400">
+          <h1 className="font-display-ar text-4xl font-black leading-tight tracking-tight text-primary">
             {t('home.line2')}
           </h1>
         </motion.div>
@@ -89,7 +89,7 @@ export default function Home() {
             <Button
               size="lg"
               data-testid="button-start-journey"
-              className="w-full h-14 text-base font-bold rounded-2xl bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow transition-all active:scale-[0.98]"
+              className="w-full h-14 text-base font-bold rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground border-0 cta-glow transition-all active:scale-[0.98]"
             >
               {t('home.cta')} <ArrowRight className="ms-2 w-5 h-5" />
             </Button>
@@ -107,7 +107,7 @@ export default function Home() {
                 initial={{ y: 24, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.55 + i * 0.1, type: 'spring', stiffness: 200, damping: 20 }}
-                className="flex items-start gap-4 bg-white/[0.04] border border-white/[0.07] rounded-2xl px-5 py-4 text-start backdrop-blur-sm"
+                className="flex items-start gap-4 bg-white/[0.02] border border-white/[0.05] rounded-2xl px-5 py-4 text-start backdrop-blur-sm shadow-sm"
               >
                 <div className={`${feat.bg} p-2.5 rounded-xl shrink-0 mt-0.5`}>
                   <Icon className={`w-5 h-5 ${feat.color}`} />

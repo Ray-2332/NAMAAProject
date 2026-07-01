@@ -17,19 +17,19 @@ export default function Unlock() {
   }, [setRealModeUnlocked]);
 
   const features = [
-    { icon: LineChart, text: t('unlock.f1'), color: "text-sky-300", bg: "bg-sky-500/10" },
-    { icon: BellRing, text: t('unlock.f2'), color: "text-amber-300", bg: "bg-amber-500/10" },
-    { icon: Target, text: t('unlock.f3'), color: "text-emerald-300", bg: "bg-emerald-500/10" },
-    { icon: Bot, text: t('unlock.f4'), color: "text-violet-300", bg: "bg-violet-500/10" },
-    { icon: Calendar, text: t('unlock.f5'), color: "text-fuchsia-300", bg: "bg-fuchsia-500/10" },
-    { icon: ShieldCheck, text: t('unlock.f6'), color: "text-cyan-300", bg: "bg-cyan-500/10" },
+    { icon: LineChart, text: t('unlock.f1'), color: "text-chart-4", bg: "bg-chart-4/10" },
+    { icon: BellRing, text: t('unlock.f2'), color: "text-amber-400", bg: "bg-amber-500/10" },
+    { icon: Target, text: t('unlock.f3'), color: "text-teal-400", bg: "bg-teal-500/10" },
+    { icon: Bot, text: t('unlock.f4'), color: "text-primary", bg: "bg-primary/10" },
+    { icon: Calendar, text: t('unlock.f5'), color: "text-secondary", bg: "bg-secondary/10" },
+    { icon: ShieldCheck, text: t('unlock.f6'), color: "text-chart-3", bg: "bg-chart-3/10" },
   ];
 
   return (
     <div className="min-h-[100dvh] text-white flex flex-col items-center justify-center p-6 text-center relative overflow-hidden pb-24">
       {/* Confetti — celebratory reward moment, keep glow allowed here */}
       {mounted && Array.from({ length: 18 }).map((_, i) => {
-        const colors = ['bg-violet-400', 'bg-emerald-400', 'bg-amber-300', 'bg-sky-300'];
+        const colors = ['bg-primary', 'bg-secondary', 'bg-amber-400', 'bg-chart-4'];
         const color = colors[i % colors.length];
         return (
           <motion.div
@@ -59,9 +59,9 @@ export default function Unlock() {
             initial={{ rotateY: 90, scale: 0 }}
             animate={{ rotateY: 0, scale: 1 }}
             transition={{ type: 'spring', bounce: 0.5, delay: 0.2 }}
-            className="relative w-20 h-20 bg-gradient-to-br from-violet-500 to-violet-700 rounded-[22px] flex items-center justify-center moment-glow"
+            className="relative w-20 h-20 bg-gradient-to-br from-secondary to-secondary/80 rounded-[22px] flex items-center justify-center moment-glow"
           >
-            <UnlockIcon className="w-9 h-9 text-white" strokeWidth={2.25} />
+            <UnlockIcon className="w-9 h-9 text-secondary-foreground" strokeWidth={2.25} />
           </motion.div>
         </div>
 
@@ -71,7 +71,7 @@ export default function Unlock() {
           transition={{ delay: 0.4 }}
           className="mb-4"
         >
-          <div className="inline-block glass-card text-violet-300 text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-[0.2em] mb-4">
+          <div className="inline-block glass-card text-secondary text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-[0.2em] mb-4">
             {t('unlock.badge')}
           </div>
           <h1 className="text-3xl font-bold text-white mb-3 tracking-tight">
@@ -94,7 +94,7 @@ export default function Unlock() {
           transition={{ delay: 0.6 }}
           className="flex items-start gap-2.5 glass-card p-3 rounded-2xl mb-8"
         >
-          <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" strokeWidth={2.25} />
+          <ShieldCheck className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" strokeWidth={2.25} />
           <p className="text-[12px] text-white/60 text-start leading-relaxed font-medium">
             {t('unlock.trust')}
           </p>
@@ -124,7 +124,7 @@ export default function Unlock() {
           className="w-full space-y-3"
         >
           <Link href="/insights">
-            <Button size="lg" className="w-full h-14 text-base font-bold rounded-2xl bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow active:scale-[0.98] transition-all" data-testid="btn-explore-real-mode">
+            <Button size="lg" className="w-full h-14 text-base font-bold rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground border-0 cta-glow active:scale-[0.98] transition-all" data-testid="btn-explore-real-mode">
               {t('unlock.cta')}
             </Button>
           </Link>

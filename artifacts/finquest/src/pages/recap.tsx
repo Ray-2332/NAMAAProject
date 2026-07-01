@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { useAppStore } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
-import { ChevronRight, ArrowRight, Share2, Flame, Award, Zap } from 'lucide-react';
+import { ArrowRight, Share2, Flame, Award, Zap } from 'lucide-react';
 import { useLang } from '@/lib/i18n-context';
 
 export default function Recap() {
@@ -20,7 +20,7 @@ export default function Recap() {
     // Section 1: Overview
     <motion.div key="s1" className="h-full flex flex-col justify-center px-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <div className="text-center mb-10">
-        <p className="text-xs font-black text-violet-300 uppercase tracking-[0.3em] mb-4">{t('recap.label')}</p>
+        <p className="text-xs font-black text-primary uppercase tracking-[0.3em] mb-4">{t('recap.label')}</p>
         <h2 className="text-4xl font-black text-white leading-tight">{t('recap.s1_title')}</h2>
       </div>
       <div className="grid gap-4">
@@ -35,7 +35,7 @@ export default function Recap() {
             initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: i * 0.15 + 0.3 }}
-            className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl flex items-center gap-4"
+            className="bg-white/5 backdrop-blur-md border border-white/10 p-4 rounded-2xl flex items-center gap-4"
           >
             <span className="text-3xl">{item.icon}</span>
             <span className="font-bold text-white text-lg">{item.text}</span>
@@ -46,7 +46,7 @@ export default function Recap() {
 
     // Section 2: Category
     <motion.div key="s2" className="h-full flex flex-col justify-center px-6 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <p className="text-sm font-black text-fuchsia-300 uppercase tracking-widest mb-6">{t('recap.s2_label')}</p>
+      <p className="text-sm font-black text-secondary uppercase tracking-widest mb-6">{t('recap.s2_label')}</p>
       <motion.div 
         initial={{ scale: 0.5, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -67,7 +67,7 @@ export default function Recap() {
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5 }}
-        className="text-2xl font-bold text-fuchsia-200 mb-2"
+        className="text-2xl font-bold text-secondary mb-2"
       >
         {t('recap.s2_amount').split('·')[0]}
       </motion.p>
@@ -83,7 +83,7 @@ export default function Recap() {
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.8 }}
-        className="bg-red-500/20 border border-red-500/30 text-red-200 px-4 py-2 rounded-xl inline-block mx-auto font-bold"
+        className="bg-amber-500/20 border border-amber-500/30 text-amber-300 px-4 py-2 rounded-xl inline-block mx-auto font-bold"
       >
         {t('recap.s2_change')}
       </motion.div>
@@ -95,7 +95,7 @@ export default function Recap() {
       {Array.from({ length: 12 }).map((_, i) => (
         <motion.div
           key={`conf-${i}`}
-          className="absolute w-3 h-3 rounded-sm bg-cyan-400 z-0"
+          className="absolute w-3 h-3 rounded-sm bg-chart-4 z-0"
           initial={{ x: '50%', y: '50%', scale: 0 }}
           animate={{ 
             x: `${Math.random() * 100}%`, 
@@ -108,22 +108,22 @@ export default function Recap() {
         />
       ))}
       <div className="relative z-10">
-        <p className="text-sm font-black text-cyan-300 uppercase tracking-widest mb-6">{t('recap.s3_label')}</p>
+        <p className="text-sm font-black text-chart-4 uppercase tracking-widest mb-6">{t('recap.s3_label')}</p>
         <h2 className="text-4xl font-black text-white leading-tight mb-8">
           {t('recap.s3_title')}
         </h2>
         
-        <div className="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-3xl mb-8">
+        <div className="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-3xl mb-8">
           <p className="text-lg font-bold text-white mb-2">Phone Goal 📱</p>
           <div className="w-full h-4 bg-black/40 rounded-full overflow-hidden mb-2 relative">
             <motion.div 
-              className="absolute top-0 bottom-0 left-0 bg-cyan-400"
+              className="absolute top-0 bottom-0 left-0 bg-chart-4"
               initial={{ width: 0 }}
               animate={{ width: "57%" }}
               transition={{ delay: 0.5, duration: 1 }}
             />
           </div>
-          <p className="text-sm font-bold text-cyan-200">Now 57% there!</p>
+          <p className="text-sm font-bold text-chart-4">Now 57% there!</p>
         </div>
 
         <motion.div 
@@ -139,13 +139,13 @@ export default function Recap() {
 
     // Section 4: Score
     <motion.div key="s4" className="h-full flex flex-col justify-center px-6 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <p className="text-sm font-black text-amber-300 uppercase tracking-widest mb-10">{t('recap.s4_label')}</p>
+      <p className="text-sm font-black text-amber-400 uppercase tracking-widest mb-10">{t('recap.s4_label')}</p>
       
       <div className="relative w-64 h-64 mx-auto mb-10">
         <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="8" />
           <motion.circle 
-            cx="50" cy="50" r="45" fill="none" stroke="#fbbf24" strokeWidth="8"
+            cx="50" cy="50" r="45" fill="none" stroke="hsl(var(--chart-3))" strokeWidth="8"
             strokeDasharray="283"
             initial={{ strokeDashoffset: 283 }}
             animate={{ strokeDashoffset: 283 - (283 * (score/1000)) }}
@@ -155,11 +155,11 @@ export default function Recap() {
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-5xl font-black text-white">{score}</span>
-          <span className="text-sm font-bold text-amber-200 uppercase tracking-wider mt-1">Score</span>
+          <span className="text-sm font-bold text-amber-300 uppercase tracking-wider mt-1">Score</span>
         </div>
       </div>
 
-      <div className="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-3xl space-y-4">
+      <div className="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-3xl space-y-4">
         <div className="flex justify-between items-center border-b border-white/10 pb-4">
           <span className="font-bold text-white/70">Ranking</span>
           <span className="font-black text-white flex items-center gap-1"><Flame className="w-4 h-4 text-amber-400"/> {t('recap.s4_rank')}</span>
@@ -182,18 +182,18 @@ export default function Recap() {
       </h2>
       
       <div className="glass-card-strong p-6 rounded-3xl mb-10 relative overflow-hidden text-start">
-        <div className="absolute -top-6 -end-6 opacity-20"><Flame className="w-28 h-28 text-violet-300"/></div>
+        <div className="absolute -top-6 -end-6 opacity-20"><Flame className="w-28 h-28 text-primary"/></div>
         <p className="text-white/40 font-semibold uppercase tracking-[0.15em] text-[10px] mb-4">{lang === 'ar' ? 'نماء الأسبوعي' : 'NAMAA Weekly'}</p>
         <p className="text-4xl font-bold text-white mb-2 tabular-nums">{score} <span className="text-lg text-white/40 font-medium">Score</span></p>
         <p className="text-sm font-medium text-white/70 mb-5 leading-snug">{t('recap.s5_sub')}</p>
         <div className="flex gap-2 flex-wrap">
-          <span className="bg-emerald-500/[0.08] border border-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full text-[11px] font-semibold">💰 320 Saved</span>
-          <span className="bg-violet-500/[0.08] border border-violet-500/20 text-violet-300 px-2.5 py-1 rounded-full text-[11px] font-semibold">🎯 Goal 57%</span>
+          <span className="bg-teal-500/[0.08] border border-teal-500/20 text-teal-400 px-2.5 py-1 rounded-full text-[11px] font-semibold">💰 320 Saved</span>
+          <span className="bg-primary/[0.08] border border-primary/20 text-primary px-2.5 py-1 rounded-full text-[11px] font-semibold">🎯 Goal 57%</span>
         </div>
       </div>
 
       <div className="space-y-3 w-full">
-        <Button size="lg" className="w-full h-14 rounded-2xl text-base font-bold bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow active:scale-[0.98] transition-all" onClick={() => {}}>
+        <Button size="lg" className="w-full h-14 rounded-2xl text-base font-bold bg-primary hover:bg-primary/90 text-primary-foreground border-0 cta-glow active:scale-[0.98] transition-all" onClick={() => {}}>
           <Share2 className="me-2 w-4 h-4" /> {t('recap.share')}
         </Button>
         <Link href="/dashboard">
@@ -212,11 +212,11 @@ export default function Recap() {
         className="absolute inset-0 opacity-25 transition-colors duration-1000 pointer-events-none"
         style={{
           background: `radial-gradient(circle at 50% 35%, ${
-            section === 0 ? '#7c3aed' :
-            section === 1 ? '#a855f7' :
-            section === 2 ? '#0ea5e9' :
-            section === 3 ? '#f59e0b' :
-            '#8b5cf6'
+            section === 0 ? 'hsl(var(--primary))' :
+            section === 1 ? 'hsl(var(--secondary))' :
+            section === 2 ? 'hsl(var(--chart-4))' :
+            section === 3 ? 'hsl(var(--chart-3))' :
+            'hsl(var(--primary))'
           } 0%, transparent 65%)`
         }}
       />

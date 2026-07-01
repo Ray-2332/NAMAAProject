@@ -69,9 +69,9 @@ const getPersonalities = (t: (key: string) => string) => [
     key: '👑 Queen of Saving',
     label: t('persona.queen.label'),
     emoji: '👑',
-    color: 'from-yellow-500 to-amber-400',
-    glow: 'shadow-yellow-500/40',
-    border: 'border-yellow-500/50',
+    color: 'from-amber-400 to-amber-600',
+    glow: 'shadow-amber-500/40',
+    border: 'border-amber-500/50',
     desc: t('persona.queen.desc'),
     trait: t('persona.queen.trait'),
     icon: Trophy,
@@ -80,9 +80,9 @@ const getPersonalities = (t: (key: string) => string) => [
     key: '❤️ Emotional Spender',
     label: t('persona.emotional.label'),
     emoji: '❤️',
-    color: 'from-rose-500 to-pink-400',
-    glow: 'shadow-rose-500/40',
-    border: 'border-rose-500/50',
+    color: 'from-secondary to-secondary/80',
+    glow: 'shadow-secondary/40',
+    border: 'border-secondary/50',
     desc: t('persona.emotional.desc'),
     trait: t('persona.emotional.trait'),
     icon: Zap,
@@ -91,9 +91,9 @@ const getPersonalities = (t: (key: string) => string) => [
     key: '⚖️ Balanced Boss',
     label: t('persona.balanced.label'),
     emoji: '⚖️',
-    color: 'from-violet-500 to-purple-400',
-    glow: 'shadow-violet-500/40',
-    border: 'border-violet-500/50',
+    color: 'from-primary to-primary/80',
+    glow: 'shadow-primary/40',
+    border: 'border-primary/50',
     desc: t('persona.balanced.desc'),
     trait: t('persona.balanced.trait'),
     icon: Star,
@@ -102,16 +102,16 @@ const getPersonalities = (t: (key: string) => string) => [
     key: '🚀 YOLO Buyer',
     label: t('persona.yolo.label'),
     emoji: '🚀',
-    color: 'from-cyan-500 to-sky-400',
-    glow: 'shadow-cyan-500/40',
-    border: 'border-cyan-500/50',
+    color: 'from-teal-400 to-teal-600',
+    glow: 'shadow-teal-500/40',
+    border: 'border-teal-500/50',
     desc: t('persona.yolo.desc'),
     trait: t('persona.yolo.trait'),
     icon: Target,
   },
 ];
 
-const OPTION_STYLE = 'glass-card hover:bg-white/[0.06] border-white/[0.06] text-white';
+const OPTION_STYLE = 'glass-card hover:bg-white/[0.04] border-white/[0.04] text-white';
 
 export default function Quiz() {
   const { t } = useLang();
@@ -182,7 +182,7 @@ export default function Quiz() {
               transition={{ delay: 0.4, type: 'spring', stiffness: 300 }}
               className={`w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br ${currentPersonality.color} flex items-center justify-center`}
             >
-              <PersonIcon className="w-8 h-8 text-white" strokeWidth={2.25} />
+              <PersonIcon className="w-8 h-8 text-primary-foreground" strokeWidth={2.25} />
             </motion.div>
 
             <motion.div
@@ -194,7 +194,7 @@ export default function Quiz() {
               <h1 className="text-2xl font-bold mb-2 text-white tracking-tight">
                 {currentPersonality.label}
               </h1>
-              <div className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold mb-4 bg-violet-500/15 border border-violet-500/25 text-violet-300 uppercase tracking-wider">
+              <div className="inline-block px-3 py-1 rounded-full text-[11px] font-semibold mb-4 bg-primary/15 border border-primary/25 text-primary uppercase tracking-wider">
                 {currentPersonality.trait} · {t('quiz.result_trait')}
               </div>
               <p className="text-white/65 text-[14px] leading-relaxed font-medium">
@@ -210,7 +210,7 @@ export default function Quiz() {
           >
             <Button
               size="lg"
-              className="w-full h-14 rounded-2xl text-base font-bold bg-violet-600 hover:bg-violet-500 text-white border-0 cta-glow active:scale-[0.98] transition-all"
+              className="w-full h-14 rounded-2xl text-base font-bold bg-primary hover:bg-primary/90 text-primary-foreground border-0 cta-glow active:scale-[0.98] transition-all"
               onClick={() => setLocation('/dashboard')}
               data-testid="button-start-training"
             >
@@ -233,13 +233,13 @@ export default function Quiz() {
           <span className="text-[11px] font-semibold text-white/40 uppercase tracking-[0.2em]">
             {t('quiz.label')} {step + 1} <span className="text-white/20">{t('quiz.of')} {questions.length}</span>
           </span>
-          <span className="text-xs font-bold text-violet-300 tabular-nums">
+          <span className="text-xs font-bold text-primary tabular-nums">
             {Math.round(progressPct)}%
           </span>
         </div>
         <div className="relative h-1 bg-white/[0.06] rounded-full overflow-hidden">
           <motion.div
-            className="absolute inset-y-0 start-0 rounded-full bg-gradient-to-r from-violet-500 to-violet-400"
+            className="absolute inset-y-0 start-0 rounded-full bg-gradient-to-r from-primary to-primary/80"
             animate={{ width: `${progressPct}%` }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
           />
@@ -290,7 +290,7 @@ export default function Quiz() {
                     relative w-full flex items-center gap-3.5 px-4 py-4 rounded-2xl
                     transition-all duration-200 cursor-pointer text-start
                     ${OPTION_STYLE}
-                    ${isSelected ? 'ring-2 ring-violet-400/60 bg-violet-500/[0.08]' : ''}
+                    ${isSelected ? 'ring-2 ring-primary/60 bg-primary/[0.08]' : ''}
                   `}
                 >
                   <span className="text-2xl flex-shrink-0 w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center">{opt.emoji}</span>
@@ -303,8 +303,8 @@ export default function Quiz() {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                     >
-                      <div className="w-5 h-5 rounded-full bg-violet-500 flex items-center justify-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                      <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground" />
                       </div>
                     </motion.div>
                   )}
