@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Building2, TrendingUp, Users, BookOpen, Sparkles, LineChart } from 'lucide-react';
 import { useLang } from '@/lib/i18n-context';
 import alinmaLogo from '@/assets/alinma-bank.png';
+import namaaMark from '@/assets/namaa-mark.png';
 
 export default function Banks() {
   const { t, lang } = useLang();
@@ -75,9 +76,9 @@ export default function Banks() {
           <div className="relative mx-auto w-80 glass-card rounded-2xl overflow-hidden py-5 px-6 flex items-center justify-center gap-5 bg-white/5 backdrop-blur-xl border border-white/10">
             <img src={alinmaLogo} alt="مصرف الإنماء" className="h-14 w-auto bg-white rounded-xl px-3 py-2 object-contain" />
             <span className="text-white/25 text-2xl font-light">×</span>
-            <div className="flex flex-col items-center leading-none">
-              <span className="font-bold text-3xl text-primary">نماء</span>
-              <span className="text-[10px] font-semibold text-white/40 tracking-[0.3em] mt-1.5">NAMAA</span>
+            <div className="flex flex-col items-center leading-none gap-1.5">
+              <img src={namaaMark} alt="نماء" className="h-12 w-12 object-contain" />
+              <span className="text-[10px] font-semibold text-white/40 tracking-[0.3em]">NAMAA</span>
             </div>
             <motion.div
               className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent skew-x-12"

@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, ShieldCheck, User, TrendingUp } from 'lucide-react';
 import { useLang } from '@/lib/i18n-context';
+import namaaMark from '@/assets/namaa-mark.png';
 
 const features = [
   { icon: ShieldCheck, color: 'text-primary', bg: 'bg-primary/10', titleKey: 'home.feat1_title', descKey: 'home.feat1_desc' },
@@ -28,28 +29,14 @@ export default function Home() {
           transition={{ type: 'spring', stiffness: 280, damping: 22 }}
           className="mb-8"
         >
-          <div className="relative w-20 h-20">
-            {/* Icon box — premium, single subtle glow */}
-            <div className="relative w-20 h-20 rounded-[22px] bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-[0_10px_40px_-10px_hsla(15,95%,65%,0.5)] overflow-hidden">
-              {/* Sheen */}
-              <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent rounded-t-3xl pointer-events-none" />
-              {/* Custom FQ mark */}
-              <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
-                {/* Coin ring */}
-                <circle cx="23" cy="27" r="12" stroke="currentColor" className="text-primary-foreground" strokeWidth="2.2" strokeOpacity="0.35" fill="none"/>
-                {/* Upward arrow shaft */}
-                <line x1="23" y1="31" x2="23" y2="10" stroke="currentColor" className="text-primary-foreground" strokeWidth="3" strokeLinecap="round"/>
-                {/* Arrow head */}
-                <path d="M16 17L23 10L30 17" stroke="currentColor" className="text-primary-foreground" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                {/* Coin center dot */}
-                <circle cx="23" cy="27" r="3.5" fill="currentColor" className="text-primary-foreground" fillOpacity="0.25"/>
-                {/* Sparkle — top right */}
-                <path d="M36 6 L37 9.2 L40.2 10.2 L37 11.2 L36 14.4 L35 11.2 L31.8 10.2 L35 9.2 Z" fill="currentColor" className="text-primary-foreground" fillOpacity="0.85"/>
-                {/* Tiny dot accents */}
-                <circle cx="9" cy="13" r="1.4" fill="currentColor" className="text-primary-foreground" fillOpacity="0.4"/>
-                <circle cx="40" cy="20" r="1" fill="currentColor" className="text-primary-foreground" fillOpacity="0.35"/>
-              </svg>
-            </div>
+          <div className="relative w-24 h-24">
+            {/* Soft brand glow behind the official mark */}
+            <div className="absolute inset-0 rounded-[28px] bg-primary/25 blur-2xl scale-110 pointer-events-none" />
+            <img
+              src={namaaMark}
+              alt="NAMAA"
+              className="relative w-24 h-24 object-contain drop-shadow-[0_10px_30px_hsla(15,95%,65%,0.35)]"
+            />
           </div>
         </motion.div>
 

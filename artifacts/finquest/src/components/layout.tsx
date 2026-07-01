@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Home, LayoutDashboard, Target, LineChart, BarChart2 } from 'lucide-react';
 import { useLang } from '@/lib/i18n-context';
+import namaaMark from '@/assets/namaa-mark.png';
 
 export function Layout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
@@ -36,6 +37,17 @@ export function Layout({ children }: { children: ReactNode }) {
         <span className="text-white/20">·</span>
         <span className={lang === 'ar' ? 'text-primary font-bold' : 'text-white/50'}>عربي</span>
       </button>
+
+      {/* Brand mark — top corner opposite the language toggle */}
+      <Link
+        href="/"
+        aria-label={lang === 'ar' ? 'نماء — الرئيسية' : 'NAMAA — Home'}
+        className="fixed top-4 end-4 z-[60] glass-card rounded-full ps-1.5 pe-3.5 py-1 flex items-center gap-2 border border-white/10 hover:bg-white/[0.06] transition-colors"
+        data-testid="nav-brand"
+      >
+        <img src={namaaMark} alt="" className="h-7 w-7 object-contain" />
+        <span className="text-[12px] font-bold text-white/90 leading-none">{lang === 'ar' ? 'نماء' : 'NAMAA'}</span>
+      </Link>
 
       <main className="flex-1 pb-28 overflow-y-auto">
         {children}
