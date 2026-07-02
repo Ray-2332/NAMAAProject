@@ -1,0 +1,207 @@
+Use the attached NAMAA logo as the official design system and visual identity for the entire website.
+
+Analyze the logo carefully and extract its colors, gradients, typography style, spacing, and premium aesthetic.
+
+IMPORTANT:
+Do NOT change any functionality, business logic, routing, APIs, database, or existing features.
+Only redesign the UI and UX.
+
+## Brand Personality
+
+NAMAA is an AI-powered financial growth assistant developed as a smart banking tool.
+
+The interface should communicate:
+
+• Trust
+• Intelligence
+• Financial growth
+• Simplicity
+• Premium banking
+• Modern AI
+• Youth-friendly
+• Elegant
+• Innovative
+
+The design should feel like Apple meets a premium fintech product inside Alinma Bank.
+
+--------------------------------------------------------
+
+## Color System
+
+Use the colors from the attached logo throughout the interface.
+
+Primary Background
+Deep Navy (#071E2F)
+
+Secondary Background
+Midnight Blue (#0D2A40)
+
+Primary Gradient
+Soft Peach → Pink → Lavender
+(#F7B1A3 → #F8C6C4 → #A88BE8)
+
+AI Gradient
+Sky Blue → Lavender
+(#69C6F2 → #A88BE8)
+
+Cards
+White (#FFFFFF)
+
+Secondary Background
+Light Gray (#F7F9FC)
+
+Text
+Dark Navy
+White
+Soft Gray
+
+DO NOT make the interface mostly orange.
+
+Balance all colors beautifully across the UI.
+
+--------------------------------------------------------
+
+## Dashboard Layout
+
+The dashboard should feel open, modern and premium.
+
+Large greeting section
+
+Financial Health Score
+
+AI Insights
+
+Weekly Challenge
+
+Goals Progress
+
+Recent Transactions
+
+Rewards
+
+Smart Recommendations
+
+Spending Analytics
+
+Savings Overview
+
+Everything should have generous spacing.
+
+--------------------------------------------------------
+
+## Components
+
+Cards
+
+White cards
+
+20px border radius
+
+Soft shadows
+
+Hover elevation
+
+Buttons
+
+Rounded
+
+Gradient backgrounds
+
+Smooth hover animations
+
+Charts
+
+Use multiple colors from the logo.
+
+Blue
+
+Purple
+
+Peach
+
+Pink
+
+Never use default chart colors.
+
+Progress Bars
+
+Beautiful gradients
+
+Animated filling
+
+Navigation
+
+Dark Navy
+
+Floating feeling
+
+Minimal icons
+
+Rounded active states
+
+--------------------------------------------------------
+
+## AI Assistant
+
+The AI Assistant should become the visual highlight of the platform.
+
+Give it a unique Blue → Purple gradient.
+
+Modern AI chat interface.
+
+Glassmorphism effects.
+
+Friendly illustrations.
+
+Smart suggestion chips.
+
+Typing animation.
+
+--------------------------------------------------------
+
+## Micro Interactions
+
+Cards lift on hover.
+
+Buttons animate.
+
+Charts animate on load.
+
+Progress bars fill smoothly.
+
+Numbers count up.
+
+Smooth page transitions.
+
+Premium loading animations.
+
+--------------------------------------------------------
+
+## Typography
+
+Arabic-first.
+
+IBM Plex Sans Arabic.
+
+Clean hierarchy.
+
+Large headings.
+
+Comfortable spacing.
+
+--------------------------------------------------------
+
+## Overall Experience
+
+The interface should feel production-ready.
+
+Every screen must belong to the same design system.
+
+The entire website should look like it was professionally designed by a world-class fintech design team.
+
+Make users immediately feel:
+"This is a premium AI banking product."
+
+Maintain a bright, elegant interface with white cards and colorful gradients inspired by the NAMAA logo.
+
+The final result should be visually stunning.

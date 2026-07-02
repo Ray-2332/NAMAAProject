@@ -1,2 +1,3 @@
 - [FinQuest Arabic branding](finquest-arabic-branding.md) — in Arabic locale the app rebrands to "نماء"/"NAMAA" and shows an Alinma Bank co-brand; English stays "FinQuest".
 - [i18n Fast Refresh split](finquest-i18n-fastrefresh.md) — keep React context/hook in a component-free module so editing translations doesn't break HMR.
+- [Design subagent constraint drift](design-subagent-constraints.md) — "UI-only" delegations can mutate logic/delete sections; always git-diff audit vs checkpoint before accepting.

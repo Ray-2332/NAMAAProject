@@ -69,7 +69,7 @@ const getPersonalities = (t: (key: string) => string) => [
     key: '👑 Queen of Saving',
     label: t('persona.queen.label'),
     emoji: '👑',
-    color: 'from-amber-400 to-amber-600',
+    color: 'from-amber-400 to-amber-500',
     glow: 'shadow-amber-500/40',
     border: 'border-amber-500/50',
     desc: t('persona.queen.desc'),
@@ -80,9 +80,9 @@ const getPersonalities = (t: (key: string) => string) => [
     key: '❤️ Emotional Spender',
     label: t('persona.emotional.label'),
     emoji: '❤️',
-    color: 'from-secondary to-secondary/80',
-    glow: 'shadow-secondary/40',
-    border: 'border-secondary/50',
+    color: 'from-[#F8C6C4] to-[#F7B1A3]',
+    glow: 'shadow-[#F8C6C4]/40',
+    border: 'border-[#F8C6C4]/50',
     desc: t('persona.emotional.desc'),
     trait: t('persona.emotional.trait'),
     icon: Zap,
@@ -91,9 +91,9 @@ const getPersonalities = (t: (key: string) => string) => [
     key: '⚖️ Balanced Boss',
     label: t('persona.balanced.label'),
     emoji: '⚖️',
-    color: 'from-primary to-primary/80',
-    glow: 'shadow-primary/40',
-    border: 'border-primary/50',
+    color: 'from-[#A88BE8] to-[#69C6F2]',
+    glow: 'shadow-[#A88BE8]/40',
+    border: 'border-[#A88BE8]/50',
     desc: t('persona.balanced.desc'),
     trait: t('persona.balanced.trait'),
     icon: Star,
@@ -102,7 +102,7 @@ const getPersonalities = (t: (key: string) => string) => [
     key: '🚀 YOLO Buyer',
     label: t('persona.yolo.label'),
     emoji: '🚀',
-    color: 'from-teal-400 to-teal-600',
+    color: 'from-teal-400 to-teal-500',
     glow: 'shadow-teal-500/40',
     border: 'border-teal-500/50',
     desc: t('persona.yolo.desc'),
@@ -111,7 +111,7 @@ const getPersonalities = (t: (key: string) => string) => [
   },
 ];
 
-const OPTION_STYLE = 'glass-card hover:bg-white/[0.04] border-white/[0.04] text-white';
+const OPTION_STYLE = 'glass-card hover:bg-[#F7F9FC] text-[#071E2F]';
 
 export default function Quiz() {
   const { t } = useLang();
@@ -149,7 +149,7 @@ export default function Quiz() {
   if (showResult) {
     const PersonIcon = currentPersonality.icon;
     return (
-      <div className="relative min-h-[100dvh] flex flex-col items-center justify-center p-6 pb-28 overflow-hidden">
+      <div className="relative min-h-[100dvh] bg-[#F7F9FC] text-[#071E2F] flex flex-col items-center justify-center p-6 pb-28 overflow-hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -162,11 +162,11 @@ export default function Quiz() {
             transition={{ delay: 0.1 }}
             className="mb-6"
           >
-            <p className="text-base font-semibold text-white/50 tracking-widest uppercase mb-2">{t('quiz.result_label')}</p>
-            <div className="flex items-center justify-center gap-2 text-white/40">
-              <div className="h-px flex-1 bg-white/10" />
-              <Sparkles className="w-4 h-4" />
-              <div className="h-px flex-1 bg-white/10" />
+            <p className="text-base font-semibold text-[#071E2F]/50 tracking-widest uppercase mb-2">{t('quiz.result_label')}</p>
+            <div className="flex items-center justify-center gap-2 text-[#071E2F]/20">
+              <div className="h-px flex-1 bg-[#071E2F]/10" />
+              <Sparkles className="w-4 h-4 text-[#A88BE8]" />
+              <div className="h-px flex-1 bg-[#071E2F]/10" />
             </div>
           </motion.div>
 
@@ -174,15 +174,15 @@ export default function Quiz() {
             initial={{ y: 30, opacity: 0, scale: 0.9 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             transition={{ delay: 0.25, type: 'spring', stiffness: 180, damping: 18 }}
-            className="relative rounded-3xl glass-card-strong p-7 mb-8 moment-glow"
+            className="relative rounded-3xl glass-card-strong p-7 mb-8 bg-white shadow-xl"
           >
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.4, type: 'spring', stiffness: 300 }}
-              className={`w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br ${currentPersonality.color} flex items-center justify-center`}
+              className={`w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br ${currentPersonality.color} flex items-center justify-center shadow-md`}
             >
-              <PersonIcon className="w-8 h-8 text-primary-foreground" strokeWidth={2.25} />
+              <PersonIcon className="w-8 h-8 text-white" strokeWidth={2.25} />
             </motion.div>
 
             <motion.div
@@ -191,13 +191,13 @@ export default function Quiz() {
               transition={{ delay: 0.5 }}
             >
               <div className="text-4xl mb-3">{currentPersonality.emoji}</div>
-              <h1 className="text-2xl font-bold mb-2 text-white tracking-tight">
+              <h1 className="text-2xl font-bold mb-2 text-[#071E2F] tracking-tight">
                 {currentPersonality.label}
               </h1>
-              <div className="inline-block px-3 py-1 rounded-full text-[11px] font-semibold mb-4 bg-primary/15 border border-primary/25 text-primary uppercase tracking-wider">
+              <div className="inline-block px-3 py-1 rounded-full text-[11px] font-semibold mb-4 bg-gradient-ai text-white uppercase tracking-wider">
                 {currentPersonality.trait} · {t('quiz.result_trait')}
               </div>
-              <p className="text-white/65 text-[14px] leading-relaxed font-medium">
+              <p className="text-[#071E2F]/70 text-[14px] leading-relaxed font-medium">
                 {currentPersonality.desc}
               </p>
             </motion.div>
@@ -210,7 +210,7 @@ export default function Quiz() {
           >
             <Button
               size="lg"
-              className="w-full h-14 rounded-2xl text-base font-bold bg-primary hover:bg-primary/90 text-primary-foreground border-0 cta-glow active:scale-[0.98] transition-all"
+              className="w-full h-14 rounded-2xl text-base font-bold bg-gradient-primary hover:opacity-90 text-white border-0 cta-glow active:scale-[0.98] transition-all shadow-md"
               onClick={() => setLocation('/dashboard')}
               data-testid="button-start-training"
             >
@@ -226,20 +226,20 @@ export default function Quiz() {
   const currentQ = questions[step];
 
   return (
-    <div className="relative min-h-[100dvh] flex flex-col p-5 pt-10 pb-28 overflow-hidden">
+    <div className="relative min-h-[100dvh] bg-[#F7F9FC] text-[#071E2F] flex flex-col p-5 pt-10 pb-28 overflow-hidden">
       {/* Progress header */}
       <div className="relative z-10 mb-8">
         <div className="flex justify-between items-center mb-3">
-          <span className="text-[11px] font-semibold text-white/40 uppercase tracking-[0.2em]">
-            {t('quiz.label')} {step + 1} <span className="text-white/20">{t('quiz.of')} {questions.length}</span>
+          <span className="text-[11px] font-semibold text-[#071E2F]/60 uppercase tracking-[0.2em]">
+            {t('quiz.label')} {step + 1} <span className="text-[#071E2F]/40">{t('quiz.of')} {questions.length}</span>
           </span>
-          <span className="text-xs font-bold text-primary tabular-nums">
+          <span className="text-xs font-bold text-[#A88BE8] tabular-nums">
             {Math.round(progressPct)}%
           </span>
         </div>
-        <div className="relative h-1 bg-white/[0.06] rounded-full overflow-hidden">
+        <div className="relative h-1 bg-[#071E2F]/10 rounded-full overflow-hidden">
           <motion.div
-            className="absolute inset-y-0 start-0 rounded-full bg-gradient-to-r from-primary to-primary/80"
+            className="absolute inset-y-0 start-0 rounded-full bg-gradient-ai"
             animate={{ width: `${progressPct}%` }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
           />
@@ -265,10 +265,10 @@ export default function Quiz() {
             >
               {currentQ.icon}
             </motion.div>
-            <h2 className="text-2xl font-bold text-white leading-tight tracking-tight mb-2">
+            <h2 className="text-2xl font-bold text-[#071E2F] leading-tight tracking-tight mb-2">
               {currentQ.text}
             </h2>
-            <p className="text-sm font-medium text-white/45 tracking-wide">
+            <p className="text-sm font-medium text-[#071E2F]/60 tracking-wide">
               {t('quiz.subtitle')}
             </p>
           </div>
@@ -290,10 +290,10 @@ export default function Quiz() {
                     relative w-full flex items-center gap-3.5 px-4 py-4 rounded-2xl
                     transition-all duration-200 cursor-pointer text-start
                     ${OPTION_STYLE}
-                    ${isSelected ? 'ring-2 ring-primary/60 bg-primary/[0.08]' : ''}
+                    ${isSelected ? 'ring-2 ring-[#A88BE8]/60 bg-white shadow-md' : ''}
                   `}
                 >
-                  <span className="text-2xl flex-shrink-0 w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center">{opt.emoji}</span>
+                  <span className="text-2xl flex-shrink-0 w-10 h-10 rounded-xl bg-[#071E2F]/5 border border-[#071E2F]/5 flex items-center justify-center">{opt.emoji}</span>
                   <span className="text-[15px] font-semibold flex-1 leading-snug">
                     {opt.label}
                   </span>
@@ -303,8 +303,8 @@ export default function Quiz() {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                     >
-                      <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground" />
+                      <div className="w-5 h-5 rounded-full bg-[#A88BE8] flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-white" />
                       </div>
                     </motion.div>
                   )}

@@ -41,15 +41,6 @@
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
 
-  --color-sidebar: hsl(var(--sidebar));
-  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
-  --color-sidebar-border: hsl(var(--sidebar-border));
-  --color-sidebar-primary: hsl(var(--sidebar-primary));
-  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
-  --color-sidebar-accent: hsl(var(--sidebar-accent));
-  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
-  --color-sidebar-ring: hsl(var(--sidebar-ring));
-
   --font-sans: "Outfit", sans-serif;
   --font-arabic: "IBM Plex Sans Arabic", sans-serif;
   
@@ -60,102 +51,43 @@
 }
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 228 50% 10%;
-  --border: 228 20% 90%;
+  --background: 216 33% 97%; /* #F7F9FC */
+  --foreground: 206 74% 11%; /* #071E2F */
+  --border: 214 32% 91%;
   
   --card: 0 0% 100%;
-  --card-foreground: 228 50% 10%;
-  --card-border: 228 20% 90%;
+  --card-foreground: 206 74% 11%;
+  --card-border: 214 32% 91%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 228 50% 10%;
-  --popover-border: 228 20% 90%;
+  --popover-foreground: 206 74% 11%;
+  --popover-border: 214 32% 91%;
 
-  --primary: 15 90% 65%;
+  --primary: 358 83% 76%; /* #F8C6C4 approximate */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 345 35% 65%;
+  --secondary: 205 76% 15%; /* #0D2A40 */
   --secondary-foreground: 0 0% 100%;
 
-  --muted: 228 15% 95%;
-  --muted-foreground: 228 15% 45%;
+  --muted: 216 20% 95%;
+  --muted-foreground: 215 16% 47%;
 
-  --accent: 15 90% 95%;
-  --accent-foreground: 15 90% 40%;
+  --accent: 216 20% 95%;
+  --accent-foreground: 206 74% 11%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 228 20% 90%;
-  --ring: 15 90% 65%;
+  --input: 214 32% 91%;
+  --ring: 358 83% 76%;
 
-  --sidebar: 0 0% 100%;
-  --sidebar-foreground: 228 50% 10%;
-  --sidebar-border: 228 20% 90%;
-  --sidebar-primary: 15 90% 65%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 228 15% 95%;
-  --sidebar-accent-foreground: 228 50% 10%;
-  --sidebar-ring: 15 90% 65%;
-
-  --chart-1: 15 90% 65%;
-  --chart-2: 345 35% 65%;
-  --chart-3: 45 90% 65%;
-  --chart-4: 210 40% 60%;
-  --chart-5: 175 55% 55%;
+  --chart-1: 10 83% 80%; /* Soft Peach #F7B1A3 */
+  --chart-2: 358 83% 76%; /* Pink #F8C6C4 */
+  --chart-3: 259 66% 72%; /* Lavender #A88BE8 */
+  --chart-4: 200 85% 68%; /* Sky Blue #69C6F2 */
+  --chart-5: 205 76% 15%; /* Midnight Blue #0D2A40 */
 
   --radius: 1.25rem;
-}
-
-.dark {
-  /* Deep Navy Background */
-  --background: 228 50% 6%;
-  --foreground: 210 40% 98%;
-  --border: 228 30% 16%;
-
-  --card: 228 45% 10%;
-  --card-foreground: 210 40% 98%;
-  --card-border: 228 30% 18%;
-
-  --popover: 228 45% 10%;
-  --popover-foreground: 210 40% 98%;
-  --popover-border: 228 30% 18%;
-
-  /* Soft Coral / Peach Accent */
-  --primary: 15 95% 65%;
-  --primary-foreground: 228 50% 10%;
-
-  /* Rose Gold Highlights */
-  --secondary: 351 34% 60%;
-  --secondary-foreground: 228 50% 10%;
-
-  --muted: 228 30% 16%;
-  --muted-foreground: 228 20% 65%;
-
-  --accent: 228 40% 16%;
-  --accent-foreground: 15 95% 75%;
-
-  --destructive: 0 70% 58%;
-  --destructive-foreground: 0 0% 100%;
-
-  --input: 228 30% 16%;
-  --ring: 15 95% 65%;
-
-  --sidebar: 228 50% 6%;
-  --sidebar-foreground: 210 40% 98%;
-  --sidebar-border: 228 30% 16%;
-  --sidebar-primary: 15 95% 65%;
-  --sidebar-primary-foreground: 228 50% 10%;
-  --sidebar-accent: 228 30% 16%;
-  --sidebar-accent-foreground: 210 40% 98%;
-  --sidebar-ring: 15 95% 65%;
-
-  --chart-1: 15 95% 65%;
-  --chart-2: 351 34% 60%;
-  --chart-3: 210 80% 60%;
-  --chart-4: 45 90% 60%;
-  --chart-5: 175 55% 55%;
 }
 
 @layer base {
@@ -178,44 +110,67 @@
   letter-spacing: -0.01em;
 }
 
-/* App background — soft layered gradient, premium fintech feel */
+/* App background */
 .bg-app {
-  background-color: hsl(var(--background));
-  background-image:
-    radial-gradient(50% 40% at 15% 0%, hsla(15, 95%, 65%, 0.05) 0%, transparent 70%),
-    radial-gradient(40% 30% at 90% 100%, hsla(351, 34%, 60%, 0.04) 0%, transparent 65%);
+  background-color: #F7F9FC;
 }
 
-/* Subtle glass surface — primary card style */
+/* Deep Navy */
+.bg-navy {
+  background-color: #071E2F;
+}
+
+/* Gradients */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #F29A87, #F0A9B4, #9878E0);
+}
+.text-gradient-primary {
+  background: linear-gradient(135deg, #E8785E, #E07A9A, #7C5CD6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.bg-gradient-ai {
+  background: linear-gradient(135deg, #69C6F2, #A88BE8);
+}
+.text-gradient-ai {
+  background: linear-gradient(135deg, #2E9FD9, #7C5CD6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glass Card */
 .glass-card {
-  background-color: hsla(228, 45%, 12%, 0.6);
-  border: 1px solid hsla(0, 0%, 100%, 0.05);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.3);
+  background-color: #FFFFFF;
+  border: 1px solid rgba(7, 30, 47, 0.04);
+  box-shadow: 0 4px 20px -8px rgba(7, 30, 47, 0.05);
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card:hover {
+  box-shadow: 0 12px 40px -4px rgba(7, 30, 47, 0.08);
+  transform: translateY(-2px);
 }
 
 /* Elevated glass surface — for hero/important cards */
 .glass-card-strong {
-  background-color: hsla(228, 45%, 14%, 0.75);
-  border: 1px solid hsla(0, 0%, 100%, 0.08);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background-color: #FFFFFF;
+  border: 1px solid rgba(7, 30, 47, 0.08);
   box-shadow:
-    0 1px 0 0 hsla(0, 0%, 100%, 0.04) inset,
-    0 24px 40px -12px rgba(0, 0, 0, 0.4);
+    0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+    0 24px 40px -12px rgba(7, 30, 47, 0.1);
+  border-radius: 24px;
 }
 
 /* Reserved glow — only for primary CTA buttons */
 .cta-glow {
   box-shadow:
-    0 1px 0 0 hsla(0, 0%, 100%, 0.2) inset,
-    0 8px 24px -8px hsla(15, 95%, 65%, 0.4);
+    0 1px 0 0 rgba(255, 255, 255, 0.3) inset,
+    0 8px 24px -8px rgba(168, 139, 232, 0.5);
 }
 
 /* Reserved glow — for unlock / XP / emotional moments */
 .moment-glow {
-  box-shadow: 0 0 60px -10px hsla(351, 34%, 60%, 0.3);
+  box-shadow: 0 0 60px -10px rgba(105, 198, 242, 0.4);
 }
 
 .scrollbar-hide::-webkit-scrollbar { display: none; }

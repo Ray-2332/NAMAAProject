@@ -43,7 +43,7 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <AppProvider>
           <TooltipProvider>
-            <div className="dark">
+            <div className="light">
               <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
                 <Router />
               </WouterRouter>
