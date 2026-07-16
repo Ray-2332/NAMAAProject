@@ -137,6 +137,19 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+/* Gold — XP, level badges, achievements. Extends (not replaces) the
+   existing coral/lavender palette; there was no amber tone before Phase 4. */
+.bg-gradient-gold {
+  background: linear-gradient(135deg, #FFD98A, #F7B155);
+}
+.text-gradient-gold {
+  background: linear-gradient(135deg, #E8A93D, #D97B2E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.bg-gradient-streak {
+  background: linear-gradient(135deg, #FF9A6B, #F0524D);
+}
 
 /* Glass Card */
 .glass-card {

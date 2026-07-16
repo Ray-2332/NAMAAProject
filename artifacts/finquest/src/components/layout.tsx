@@ -1,19 +1,23 @@
 import { ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Home, LayoutDashboard, Target, LineChart, BarChart2 } from 'lucide-react';
+import { LayoutDashboard, Target, TrendingUp, Trophy, User } from 'lucide-react';
 import { useLang } from '@/lib/i18n-context';
 import namaaMark from '@/assets/namaa-mark.png';
 
+// Routes with no chrome — pre-auth flow (splash, onboarding, login, signup).
+const NO_CHROME_ROUTES = new Set(['/', '/quiz', '/login', '/signup']);
+
 export function Layout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
-  const { isRTL, lang, setLang, t } = useLang();
+  const { isRTL, lang, setLang } = useLang();
+  const showChrome = !NO_CHROME_ROUTES.has(location);
 
   const navItems = [
-    { href: '/', icon: Home, label: t('nav.home') },
-    { href: '/dashboard', icon: LayoutDashboard, label: t('nav.training') },
-    { href: '/challenge', icon: Target, label: t('nav.quest') },
-    { href: '/recap', icon: BarChart2, label: t('nav.recap') },
-    { href: '/insights', icon: LineChart, label: t('nav.insights') },
+    { href: '/dashboard', icon: LayoutDashboard, label: lang === 'ar' ? 'الرئيسية' : 'Home' },
+    { href: '/challenge', icon: Target, label: lang === 'ar' ? 'التحديات' : 'Challenges' },
+    { href: '/habits', icon: TrendingUp, label: lang === 'ar' ? 'عاداتي' : 'Habits' },
+    { href: '/achievements', icon: Trophy, label: lang === 'ar' ? 'الإنجازات' : 'Achievements' },
+    { href: '/profile', icon: User, label: lang === 'ar' ? 'حسابي' : 'Profile' },
   ];
 
   return (
@@ -38,45 +42,46 @@ export function Layout({ children }: { children: ReactNode }) {
         <span className={lang === 'ar' ? 'text-[#071E2F] font-bold' : 'text-[#071E2F]/40'}>عربي</span>
       </button>
 
-      {/* Brand mark */}
-      <Link
-        href="/"
-        aria-label={lang === 'ar' ? 'نماء — الرئيسية' : 'NAMAA — Home'}
-        className="fixed top-4 end-4 z-[60] bg-white rounded-full ps-1.5 pe-3.5 py-1 flex items-center gap-2 shadow-sm border border-[#071E2F]/5 hover:bg-white/90 transition-colors"
-        data-testid="nav-brand"
-      >
-        <img src={namaaMark} alt="" className="h-7 w-7 object-contain drop-shadow-sm" />
-        <span className="text-[12px] font-bold text-[#071E2F] leading-none">{lang === 'ar' ? 'نماء' : 'NAMAA'}</span>
-      </Link>
+      {showChrome && (
+        <Link
+          href="/dashboard"
+          aria-label={lang === 'ar' ? 'نماء — الرئيسية' : 'NAMAA — Home'}
+          className="fixed top-4 end-4 z-[60] bg-white rounded-full ps-1.5 pe-3.5 py-1 flex items-center gap-2 shadow-sm border border-[#071E2F]/5 hover:bg-white/90 transition-colors"
+          data-testid="nav-brand"
+        >
+          <img src={namaaMark} alt="" className="h-7 w-7 object-contain drop-shadow-sm" />
+          <span className="text-[12px] font-bold text-[#071E2F] leading-none">{lang === 'ar' ? 'نماء' : 'NAMAA'}</span>
+        </Link>
+      )}
 
-      <main className="flex-1 pb-28 overflow-y-auto">
-        {children}
-      </main>
+      <main className={`flex-1 overflow-y-auto ${showChrome ? 'pb-28' : ''}`}>{children}</main>
 
       {/* Bottom nav — Dark Navy */}
-      <nav className="fixed bottom-0 w-full max-w-md z-50">
-        <div className="mx-4 mb-4 bg-navy rounded-3xl overflow-hidden shadow-2xl border border-white/10">
-          <div className="flex justify-around items-center h-16 px-2">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = location === item.href || (location.startsWith(item.href) && item.href !== '/');
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="flex flex-col items-center justify-center w-full h-full text-white/40 hover:text-white transition-colors"
-                  data-active={isActive}
-                >
-                  <div className={`p-1.5 rounded-2xl transition-all duration-300 ${isActive ? 'text-white bg-white/10' : 'text-white/40'}`}>
-                    <Icon className="w-[20px] h-[20px]" strokeWidth={isActive ? 2.5 : 2} />
-                  </div>
-                  {isActive && <span className="text-[10px] font-medium mt-0.5 tracking-wide text-white">{item.label}</span>}
-                </Link>
-              );
-            })}
+      {showChrome && (
+        <nav className="fixed bottom-0 w-full max-w-md z-50">
+          <div className="mx-4 mb-4 bg-navy rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+            <div className="flex justify-around items-center h-16 px-2">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = location === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="flex flex-col items-center justify-center w-full h-full text-white/40 hover:text-white transition-colors"
+                    data-active={isActive}
+                  >
+                    <div className={`p-1.5 rounded-2xl transition-all duration-300 ${isActive ? 'text-white bg-white/10' : 'text-white/40'}`}>
+                      <Icon className="w-[20px] h-[20px]" strokeWidth={isActive ? 2.5 : 2} />
+                    </div>
+                    {isActive && <span className="text-[10px] font-medium mt-0.5 tracking-wide text-white">{item.label}</span>}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      )}
     </div>
   );
 }

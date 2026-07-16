@@ -1,293 +1,188 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'wouter';
-import { useAppStore } from '@/lib/app-context';
+import { useQueryClient } from '@tanstack/react-query';
+import {
+  useGetNextChallenge,
+  useSubmitDecision,
+  getGetNextChallengeQueryKey,
+  getGetProgressQueryKey,
+  getGetAchievementsQueryKey,
+  getGetActivityCalendarQueryKey,
+} from '@workspace/api-client-react';
+import type { ChoicePreview, DecisionResponse } from '@workspace/api-client-react';
 import { Button } from '@/components/ui/button';
-import { Coins, TrendingUp, ArrowRight, Brain } from 'lucide-react';
+import { ArrowRight, Loader2 } from 'lucide-react';
 import { useLang } from '@/lib/i18n-context';
-import { getNextScenario, getCoachReaction, type Choice, type Scenario, type CoachReaction } from '@/lib/coach';
+import { REACTION_COPY } from '@/lib/reactions';
+import { notifyNewAchievements } from '@/lib/achievement-toast';
 
 export default function Challenge() {
-  const { t, lang } = useLang();
-  const { virtualBalance, setVirtualBalance, score, setScore, setLastDecisionScore, setXpGained, decisionHistory, addDecision, profile } = useAppStore();
+  const { lang } = useLang();
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
 
-  const [nonce, setNonce] = useState(0);
-  const scenario: Scenario = useMemo(
-    () => getNextScenario(decisionHistory, profile),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [nonce],
-  );
+  const { data: challenge, isLoading } = useGetNextChallenge();
+  const decideMutation = useSubmitDecision();
 
-  const [selected, setSelected] = useState<Choice | null>(null);
-  const [reaction, setReaction] = useState<CoachReaction | null>(null);
+  const [result, setResult] = useState<DecisionResponse | null>(null);
+  const [pickedChoice, setPickedChoice] = useState<ChoicePreview | null>(null);
 
-  const nextQuest = () => {
-    setSelected(null);
-    setReaction(null);
-    setNonce(n => n + 1);
+  const handleSelect = async (choice: ChoicePreview) => {
+    if (!challenge || decideMutation.isPending) return;
+    setPickedChoice(choice);
+    try {
+      const res = await decideMutation.mutateAsync({
+        data: { challengeId: challenge.challengeId, choiceId: choice.id },
+      });
+      setResult(res);
+      queryClient.setQueryData(getGetProgressQueryKey(), res.progress);
+      await queryClient.invalidateQueries({ queryKey: getGetActivityCalendarQueryKey() });
+      if (res.newlyUnlockedAchievements.length > 0) {
+        await queryClient.invalidateQueries({ queryKey: getGetAchievementsQueryKey() });
+        notifyNewAchievements(res.newlyUnlockedAchievements, lang);
+      }
+    } catch {
+      setPickedChoice(null);
+    }
   };
 
-  const handleSelect = (choice: Choice) => {
-    setSelected(choice);
-    setVirtualBalance(prev => prev + choice.balanceDiff);
-    setScore(prev => prev + choice.scoreDiff);
-    setLastDecisionScore(choice.scoreDiff);
-    setXpGained(Math.max(0, choice.scoreDiff));
-
-    const reactionData = getCoachReaction(choice, scenario, decisionHistory, profile, lang);
-    setReaction(reactionData);
-
-    addDecision({
-      scenarioId: scenario.id,
-      choiceId: choice.id,
-      tags: choice.tags,
-      balanceDiff: choice.balanceDiff,
-      scoreDiff: choice.scoreDiff,
-      category: scenario.category,
-      ts: Date.now(),
-    });
+  const nextQuest = async () => {
+    setResult(null);
+    setPickedChoice(null);
+    await queryClient.invalidateQueries({ queryKey: getGetNextChallengeQueryKey() });
   };
 
-  const categoryLabel = (cat: Scenario['category']): string => {
-    const map: Record<Scenario['category'], { en: string; ar: string }> = {
-      food:         { en: 'Food Temptation',     ar: 'إغراء الأكل' },
-      social:       { en: 'Social Pressure',     ar: 'ضغط اجتماعي' },
-      impulse:      { en: 'Impulse Trigger',     ar: 'محفّز اندفاع' },
-      emotional:    { en: 'Mood Spending',       ar: 'صرف عاطفي' },
-      investment:   { en: 'Investment Quest',    ar: 'تحدي استثماري' },
-      saving:       { en: 'Saving Opportunity',  ar: 'فرصة ادخار' },
-      subscription: { en: 'Subscription Review', ar: 'مراجعة اشتراك' },
-    };
-    return map[cat][lang];
+  const categoryLabel: Record<string, { en: string; ar: string }> = {
+    food: { en: 'Food Temptation', ar: 'إغراء الأكل' },
+    social: { en: 'Social Pressure', ar: 'ضغط اجتماعي' },
+    impulse: { en: 'Impulse Trigger', ar: 'محفّز اندفاع' },
+    emotional: { en: 'Mood Spending', ar: 'صرف عاطفي' },
+    investment: { en: 'Investment Quest', ar: 'تحدي استثماري' },
+    saving: { en: 'Saving Opportunity', ar: 'فرصة ادخار' },
+    subscription: { en: 'Subscription Review', ar: 'مراجعة اشتراك' },
   };
+
+  if (isLoading || !challenge) {
+    return (
+      <div className="flex items-center justify-center min-h-[100dvh]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#A88BE8]" />
+      </div>
+    );
+  }
+
+  const reaction = result ? REACTION_COPY[result.reaction.reasonCode] : null;
 
   return (
     <div className="flex flex-col min-h-[100dvh] p-6 pt-12 pb-24 relative overflow-hidden text-[#071E2F] bg-[#F7F9FC]">
-      <div className="flex justify-between items-center mb-8">
-        <Badge value={virtualBalance.toLocaleString() + ' SAR'} icon={<Coins className="w-4 h-4 text-[#F8C6C4]" />} />
-        <Badge value={t('challenge.score_label') + ': ' + score} icon={<TrendingUp className="w-4 h-4 text-teal-500" />} />
+      <div className="flex justify-center items-center mb-8">
+        <span className="text-[10px] font-black text-[#F8C6C4] uppercase tracking-[0.2em]">
+          {lang === 'ar' ? 'تحدي اليوم' : "TODAY'S CHALLENGE"}
+        </span>
       </div>
 
-      <motion.div
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        className="mb-10 text-center"
-      >
+      <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-10 text-center">
         <div className="inline-flex items-center gap-2 mb-4">
-          <span className="text-[10px] font-black text-[#F8C6C4] uppercase tracking-[0.2em]">{t('challenge.label')}</span>
-          <span className="text-[#071E2F]/20">·</span>
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#A88BE8] bg-[#A88BE8]/10 px-2.5 py-0.5 rounded-full border border-[#A88BE8]/20">
-            {categoryLabel(scenario.category)}
+            {categoryLabel[challenge.category]?.[lang] ?? challenge.category}
           </span>
         </div>
-        <h1 className="text-[22px] font-bold leading-tight mb-4 text-[#071E2F]">
-          {scenario.scenario[lang]}
-        </h1>
+        <h1 className="text-[22px] font-bold leading-tight mb-4">{challenge.scenario[lang]}</h1>
         <p className="text-xs font-semibold text-red-500 bg-red-500/10 border border-red-500/20 inline-block px-3 py-1 rounded-full">
-          {scenario.risk[lang]}
-        </p>
-        <p className="text-xs text-[#071E2F]/50 font-bold mt-4 flex items-center justify-center gap-1.5">
-          <Brain className="w-3 h-3 text-[#A88BE8]" /> {t('challenge.microcopy')}
+          {challenge.risk[lang]}
         </p>
       </motion.div>
 
       <div className="grid gap-4 flex-1">
         <AnimatePresence>
-          {!selected ? scenario.choices.map((choice, i) => (
-            <motion.div
-              key={choice.id}
-              initial={{ y: 50, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: i * 0.1, type: 'spring' }}
-            >
-              <div
-                role="button"
-                tabIndex={0}
-                aria-label={choice.text[lang]}
-                className="cursor-pointer glass-card hover:bg-[#F7F9FC] rounded-2xl p-4 flex items-center gap-4 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8C6C4]"
-                onClick={() => handleSelect(choice)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleSelect(choice);
-                  }
-                }}
-                data-testid={`challenge-choice-${choice.id}`}
-              >
-                <div className="text-2xl bg-[#071E2F]/5 border border-[#071E2F]/5 w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm">{choice.emoji}</div>
-                <div className="flex-1 font-semibold text-[15px] leading-tight text-[#071E2F]">{choice.text[lang]}</div>
-                <ArrowRight className="w-4 h-4 text-[#071E2F]/30 shrink-0" />
-              </div>
-            </motion.div>
-          )) : null}
+          {!pickedChoice
+            ? challenge.choices.map((choice, i) => (
+                <motion.div key={choice.id} initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.1, type: 'spring' }}>
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    aria-label={choice.text[lang]}
+                    className="cursor-pointer glass-card hover:bg-[#F7F9FC] rounded-2xl p-4 flex items-center gap-4 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8C6C4]"
+                    onClick={() => handleSelect(choice)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleSelect(choice);
+                      }
+                    }}
+                    data-testid={`challenge-choice-${choice.id}`}
+                  >
+                    <div className="text-2xl bg-[#071E2F]/5 border border-[#071E2F]/5 w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
+                      {choice.emoji}
+                    </div>
+                    <div className="flex-1 font-semibold text-[15px] leading-tight">{choice.text[lang]}</div>
+                    <ArrowRight className="w-4 h-4 text-[#071E2F]/30 shrink-0" />
+                  </div>
+                </motion.div>
+              ))
+            : null}
         </AnimatePresence>
       </div>
 
       <AnimatePresence>
-        {selected && reaction && (
+        {pickedChoice && (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
-            animate={
-              selected.scoreDiff < 0
-                ? { opacity: 1, scale: 1, x: [0, -12, 12, -8, 8, -4, 4, 0] }
-                : { opacity: 1, scale: 1 }
-            }
-            transition={selected.scoreDiff < 0 ? { x: { duration: 0.55, delay: 0.1 } } : undefined}
+            animate={{ opacity: 1, scale: 1 }}
             className="fixed inset-0 z-50 bg-white/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center overflow-hidden"
           >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7 }}
-              className={`absolute inset-0 pointer-events-none ${
-                selected.scoreDiff > 0
-                  ? 'bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.1),transparent_65%)]'
-                  : selected.scoreDiff < 0
-                  ? 'bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.1),transparent_65%)]'
-                  : 'bg-[radial-gradient(circle_at_center,rgba(168,139,232,0.1),transparent_65%)]'
-              }`}
-            />
-            {selected.scoreDiff > 0 && (
-              <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                {Array.from({ length: 14 }).map((_, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ y: '110%', x: `${(i * 7) % 95}%`, opacity: 1, rotate: 0 }}
-                    animate={{ y: '-20%', opacity: [1, 1, 0], rotate: 180 }}
-                    transition={{ duration: 1.8, delay: 0.2 + (i % 6) * 0.07, ease: 'easeOut' }}
-                    className="absolute w-1.5 h-1.5 rounded-full"
-                    style={{ backgroundColor: ['#10b981', '#ff7b54', '#ff8b94', '#fbbf24'][i % 4] }}
-                  />
-                ))}
+            {!result ? (
+              <Loader2 className="w-10 h-10 animate-spin text-[#A88BE8]" />
+            ) : (
+              <div className="relative z-10 flex flex-col items-center w-full">
+                <motion.div initial={{ scale: 0, rotate: -180 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', bounce: 0.6, delay: 0.1 }} className="text-8xl mb-6 drop-shadow-lg">
+                  {reaction?.emoji}
+                </motion.div>
+
+                <motion.h2 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="text-2xl font-black mb-2 max-w-md">
+                  {reaction?.headline[lang]}
+                </motion.h2>
+                <motion.p initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4 }} className="text-[#071E2F]/60 font-medium mb-10 max-w-md">
+                  {reaction?.sub[lang]}
+                </motion.p>
+
+                <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="grid grid-cols-3 gap-3 w-full max-w-sm mb-8">
+                  <div className="glass-card rounded-2xl p-3 text-center border border-[#071E2F]/5 bg-white shadow-sm">
+                    <p className="text-[9px] font-semibold text-[#071E2F]/50 uppercase tracking-wider mb-1">{lang === 'ar' ? 'الرصيد' : 'Balance'}</p>
+                    <p className={`font-bold text-base tabular-nums ${result.decision.balanceDiff < 0 ? 'text-red-500' : 'text-teal-500'}`}>
+                      {result.decision.balanceDiff > 0 ? '+' : ''}{result.decision.balanceDiff}
+                    </p>
+                  </div>
+                  <div className="glass-card rounded-2xl p-3 text-center border border-[#071E2F]/5 bg-white shadow-sm">
+                    <p className="text-[9px] font-semibold text-[#071E2F]/50 uppercase tracking-wider mb-1">{lang === 'ar' ? 'النقاط' : 'Score'}</p>
+                    <p className={`font-bold text-base tabular-nums ${result.decision.scoreDiff < 0 ? 'text-red-500' : 'text-teal-500'}`}>
+                      {result.decision.scoreDiff > 0 ? '+' : ''}{result.decision.scoreDiff}
+                    </p>
+                  </div>
+                  <div className="glass-card rounded-2xl p-3 text-center border border-[#071E2F]/5 bg-white shadow-sm">
+                    <p className="text-[9px] font-semibold text-[#071E2F]/50 uppercase tracking-wider mb-1">XP</p>
+                    <p className="font-bold text-base tabular-nums text-gradient-gold">+{result.decision.xpAwarded}</p>
+                  </div>
+                </motion.div>
+
+                <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.7 }} className="w-full max-w-sm flex flex-col gap-3">
+                  <Button
+                    size="lg"
+                    className="w-full h-14 rounded-2xl text-base font-bold bg-gradient-primary hover:opacity-90 text-white shadow-md border-0 transition-all active:scale-[0.98]"
+                    onClick={() => setLocation('/dashboard')}
+                    data-testid="btn-continue-result"
+                  >
+                    {lang === 'ar' ? 'كمّل' : 'Continue'} <ArrowRight className="ms-2 w-4 h-4" />
+                  </Button>
+                  <button onClick={nextQuest} className="text-xs font-bold text-[#071E2F]/50 hover:text-[#071E2F]/80 transition-colors underline underline-offset-4" data-testid="btn-another-quest">
+                    {lang === 'ar' ? 'تحدي ثاني →' : 'Another quest →'}
+                  </button>
+                </motion.div>
               </div>
             )}
-            <div className="relative z-10 flex flex-col items-center w-full">
-            <motion.div
-              initial={{ scale: 0, rotate: -180 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: 'spring', bounce: 0.6, delay: 0.2 }}
-              className="text-8xl mb-6 drop-shadow-lg"
-            >
-              {reaction.emoji}
-            </motion.div>
-
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.35 }}
-              className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-white bg-gradient-ai px-3 py-1.5 rounded-full mb-4 shadow-sm"
-            >
-              <Brain className="w-3 h-3 text-white" /> {lang === 'ar' ? 'تحليل المدرّب' : 'Coach Analysis'}
-            </motion.div>
-
-            <motion.h2
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="text-2xl font-black mb-2 max-w-md text-[#071E2F]"
-            >
-              {reaction.headline}
-            </motion.h2>
-
-            <motion.p
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="text-[#071E2F]/60 font-medium mb-10 max-w-md"
-            >
-              {reaction.sub}
-            </motion.p>
-
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="grid grid-cols-2 gap-4 w-full max-w-sm mb-8"
-            >
-              <div className="glass-card rounded-2xl p-4 text-center border border-[#071E2F]/5 bg-white shadow-sm">
-                <p className="text-[10px] font-semibold text-[#071E2F]/50 uppercase tracking-wider mb-1.5">{t('challenge.balance')}</p>
-                <div className={`font-bold text-xl flex items-center justify-center gap-1 tabular-nums ${selected.balanceDiff < 0 ? 'text-red-500' : selected.balanceDiff > 0 ? 'text-teal-500' : 'text-[#071E2F]'}`}>
-                  <AnimatedCounter value={selected.balanceDiff} />
-                </div>
-              </div>
-              <div className="glass-card rounded-2xl p-4 text-center border border-[#071E2F]/5 bg-white shadow-sm">
-                <p className="text-[10px] font-semibold text-[#071E2F]/50 uppercase tracking-wider mb-1.5">{t('challenge.score_label')}</p>
-                <div className={`font-bold text-xl flex items-center justify-center gap-1 tabular-nums ${selected.scoreDiff < 0 ? 'text-red-500' : 'text-teal-500'}`}>
-                  <AnimatedCounter value={selected.scoreDiff} prefix="+" />
-                </div>
-              </div>
-            </motion.div>
-
-            {selected.scoreDiff > 0 && (
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.8, type: 'spring' }}
-                className="bg-teal-50 text-teal-600 font-bold px-6 py-3 rounded-full border border-teal-100 mb-8 shadow-sm"
-              >
-                +{selected.scoreDiff} XP
-              </motion.div>
-            )}
-
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 1 }}
-              className="w-full max-w-sm flex flex-col gap-3"
-            >
-              <Button
-                size="lg"
-                className="w-full h-14 rounded-2xl text-base font-bold bg-gradient-primary hover:opacity-90 text-white shadow-md border-0 transition-all active:scale-[0.98]"
-                onClick={() => setLocation('/dashboard')}
-                data-testid="btn-continue-result"
-              >
-                {t('challenge.continue')} <ArrowRight className="ms-2 w-4 h-4" />
-              </Button>
-              <button
-                onClick={nextQuest}
-                className="text-xs font-bold text-[#071E2F]/50 hover:text-[#071E2F]/80 transition-colors underline underline-offset-4"
-                data-testid="btn-another-quest"
-              >
-                {lang === 'ar' ? 'تحدي ثاني →' : 'Another quest →'}
-              </button>
-            </motion.div>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
-  );
-}
-
-function Badge({ value, icon }: { value: string, icon: React.ReactNode }) {
-  return (
-    <div className="bg-white border border-[#071E2F]/5 shadow-sm px-3.5 py-1.5 rounded-full font-semibold flex items-center gap-1.5 text-xs text-[#071E2F] tabular-nums">
-      {icon} {value}
-    </div>
-  );
-}
-
-function AnimatedCounter({ value, prefix = '' }: { value: number, prefix?: string }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let start = 0;
-    const end = value;
-    const increment = end / (1000 / 16);
-    const timer = setInterval(() => {
-      start += increment;
-      if ((increment > 0 && start >= end) || (increment < 0 && start <= end)) {
-        setCount(end);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 16);
-    return () => clearInterval(timer);
-  }, [value]);
-
-  return (
-    <span>{value > 0 ? prefix : ''}{count}</span>
   );
 }

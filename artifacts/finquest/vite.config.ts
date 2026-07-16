@@ -57,6 +57,18 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // Vendor libs change far less often than app code — splitting them
+        // out lets browsers cache them across deploys instead of
+        // re-downloading everything on every app-code change.
+        manualChunks: {
+          "vendor-react": ["react", "react-dom", "wouter"],
+          "vendor-motion": ["framer-motion"],
+          "vendor-query": ["@tanstack/react-query"],
+        },
+      },
+    },
   },
   server: {
     port,
@@ -65,6 +77,14 @@ export default defineConfig({
     allowedHosts: true,
     fs: {
       strict: true,
+    },
+    // Proxies API calls to the api-server so the browser sees same-origin
+    // requests (cookies just work, no CORS_ORIGIN juggling in dev).
+    proxy: {
+      "/api": {
+        target: `http://localhost:${process.env.API_PORT ?? "5000"}`,
+        changeOrigin: true,
+      },
     },
   },
   preview: {

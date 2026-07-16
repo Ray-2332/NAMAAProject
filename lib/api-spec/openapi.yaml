@@ -10,6 +10,22 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: challenges
+    description: Financial challenge engine — issues scenarios to decide on
+  - name: decisions
+    description: Recording and reading decisions on issued challenges
+  - name: progress
+    description: XP, level, streak, virtual balance/score, and the activity calendar
+  - name: achievements
+    description: Badge catalog, unlock state, and reward-box claiming
+  - name: habits
+    description: Daily habit checklist
+  - name: behavior-profile
+    description: Computed behavioral profile derived from decision history
+  - name: ai
+    description: AI Financial Assistant — chat, coaching, generated challenges, insights, recommendations
 paths:
   /healthz:
     get:
@@ -24,6 +40,656 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /auth/signup:
+    post:
+      operationId: signup
+      tags: [auth]
+      summary: Create a new account
+      description: Creates a user and starts a session (sets an httpOnly session cookie).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignupRequest"
+      responses:
+        "201":
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Email already registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Log in
+      description: Verifies credentials and starts a session (sets an httpOnly session cookie).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Invalid email or password
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Log out
+      description: Revokes the current session and clears the session cookie.
+      responses:
+        "204":
+          description: Logged out
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get the current authenticated user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /challenges/next:
+    get:
+      operationId: getNextChallenge
+      tags: [challenges]
+      summary: Get (or issue) the current pending challenge
+      description: >-
+        Returns the user's current pending challenge, issuing a new one via
+        adaptive scenario selection if none is pending. Idempotent while a
+        challenge is pending. Choice consequences are intentionally omitted —
+        only revealed after deciding via POST /decisions.
+      responses:
+        "200":
+          description: Current or newly issued challenge
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChallengeResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /decisions:
+    post:
+      operationId: submitDecision
+      tags: [decisions]
+      summary: Resolve a pending challenge with a decision
+      description: >-
+        Server computes consequences from the scenario content — the client
+        only supplies which challenge and which choice. Awards XP and updates
+        streak/level/score/balance atomically. Each challenge can be resolved
+        exactly once.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecisionRequest"
+      responses:
+        "201":
+          description: Decision recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DecisionResponse"
+        "400":
+          description: Invalid input or invalid choice for this challenge
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Challenge not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Challenge already resolved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "410":
+          description: Challenge expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      operationId: getDecisionHistory
+      tags: [decisions]
+      summary: List past decisions
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        "200":
+          description: Paginated decision history, newest first
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DecisionHistoryResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /progress:
+    get:
+      operationId: getProgress
+      tags: [progress]
+      summary: Get current XP, level, streak, and virtual balance/score
+      responses:
+        "200":
+          description: Current progress snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProgressResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /progress/journey:
+    put:
+      operationId: setJourney
+      tags: [progress]
+      summary: Set (or change) the user's classified financial journey
+      description: >-
+        Set once at the end of onboarding. Stage within the journey is
+        derived from level, not settable directly.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetJourneyRequest"
+      responses:
+        "200":
+          description: Updated progress snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProgressResponse"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /progress/calendar:
+    get:
+      operationId: getActivityCalendar
+      tags: [progress]
+      summary: Get the activity calendar for a given month
+      description: >-
+        Derived from real decision and habit-completion rows for the
+        requested month — marks which days had activity and which
+        achievements were unlocked on which day.
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: "^\\d{4}-(0[1-9]|1[0-2])$"
+          description: "Month in YYYY-MM format"
+      responses:
+        "200":
+          description: Activity calendar for the requested month
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalendarResponse"
+        "400":
+          description: Invalid month format
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /achievements:
+    get:
+      operationId: getAchievements
+      tags: [achievements]
+      summary: Get the full achievement catalog with this user's unlock/claim state
+      responses:
+        "200":
+          description: Achievement catalog merged with unlock state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AchievementsResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /achievements/{code}/claim:
+    post:
+      operationId: claimAchievement
+      tags: [achievements]
+      summary: Claim the reward box for an unlocked achievement
+      description: >-
+        Awards the achievement's XP reward exactly once — a second claim of
+        the same achievement is rejected with 409.
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/AchievementCode"
+      responses:
+        "200":
+          description: Reward claimed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AchievementClaimResult"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Achievement not unlocked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Reward already claimed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /habits:
+    get:
+      operationId: getHabits
+      tags: [habits]
+      summary: Get today's habit checklist with this user's completion state
+      responses:
+        "200":
+          description: Today's habits
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HabitsResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /habits/{code}/complete:
+    post:
+      operationId: completeHabit
+      tags: [habits]
+      summary: Mark a habit complete for today
+      description: >-
+        Awards a small XP amount and counts toward today's streak. Exactly
+        once per habit per calendar day — a second completion the same day
+        is rejected with 409.
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/HabitCode"
+      responses:
+        "201":
+          description: Habit marked complete
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HabitCompletionResult"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Unknown habit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Habit already completed today
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /behavior-profile:
+    get:
+      operationId: getBehaviorProfile
+      tags: [behavior-profile]
+      summary: Get the computed behavior profile, detected patterns, and mood
+      description: >-
+        Derived on read from decision history — not stored separately, so it
+        can never drift from the decisions it's computed from.
+      responses:
+        "200":
+          description: Behavior profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BehaviorProfileResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ai/messages:
+    get:
+      operationId: getAiMessages
+      tags: [ai]
+      summary: Get the recent AI conversation history
+      description: >-
+        The last 20 turns of the user's single continuous conversation
+        thread, oldest first — used to hydrate the chat UI. Not an AI call
+        (plain DB read), so it isn't subject to the AI rate limit.
+      responses:
+        "200":
+          description: Recent conversation history
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiMessagesResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ai/chat:
+    post:
+      operationId: aiChat
+      tags: [ai]
+      summary: Send a message to the AI Financial Assistant
+      description: >-
+        Grounded in the user's progress, behavior profile, and decision
+        history, and remembers prior turns of the same conversation. The
+        frontend never talks to the LLM provider directly — only this endpoint.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiChatRequest"
+      responses:
+        "200":
+          description: Assistant reply
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiChatReply"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Too many AI requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ai/coaching:
+    post:
+      operationId: aiCoachingCheckIn
+      tags: [ai]
+      summary: Request a proactive coaching check-in
+      description: >-
+        Not a user question — an AI-initiated coaching turn grounded in recent
+        progress and decisions, appended to the same conversation as /ai/chat.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiCoachingRequest"
+      responses:
+        "200":
+          description: Coaching message
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiCoachingResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Too many AI requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ai/challenges/daily:
+    get:
+      operationId: getAiDailyChallenge
+      tags: [ai]
+      summary: Get (or generate) today's AI-curated challenge
+      description: >-
+        Idempotent per calendar day — generating costs a real API call, so
+        repeat calls within the same day return the same stored challenge.
+      parameters:
+        - name: lang
+          in: query
+          schema:
+            type: string
+            enum: [en, ar]
+            default: en
+      responses:
+        "200":
+          description: Today's AI challenge
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiChallengeResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Too many AI requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ai/challenges/weekly:
+    get:
+      operationId: getAiWeeklyChallenge
+      tags: [ai]
+      summary: Get (or generate) this week's AI-curated challenge
+      description: >-
+        Idempotent per ISO week (Monday-start, UTC) — repeat calls within the
+        same week return the same stored challenge.
+      parameters:
+        - name: lang
+          in: query
+          schema:
+            type: string
+            enum: [en, ar]
+            default: en
+      responses:
+        "200":
+          description: This week's AI challenge
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiChallengeResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Too many AI requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ai/insights:
+    get:
+      operationId: getAiInsights
+      tags: [ai]
+      summary: Generate financial insights from current behavior data
+      parameters:
+        - name: lang
+          in: query
+          schema:
+            type: string
+            enum: [en, ar]
+            default: en
+      responses:
+        "200":
+          description: Generated insights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiInsightsResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Too many AI requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ai/recommendations:
+    get:
+      operationId: getAiRecommendations
+      tags: [ai]
+      summary: Get the recommended next best actions
+      parameters:
+        - name: lang
+          in: query
+          schema:
+            type: string
+            enum: [en, ar]
+            default: en
+      responses:
+        "200":
+          description: Generated recommendations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiRecommendationsResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Too many AI requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +699,661 @@ components:
           type: string
       required:
         - status
+    SignupRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+      required:
+        - email
+        - password
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+        - email
+        - password
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+          format: email
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - email
+        - createdAt
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    BilingualText:
+      type: object
+      properties:
+        en:
+          type: string
+        ar:
+          type: string
+      required:
+        - en
+        - ar
+    ScenarioCategory:
+      type: string
+      enum: [food, social, impulse, emotional, investment, saving, subscription]
+    ChoicePreview:
+      type: object
+      description: Choice content only — consequences are hidden until decided.
+      properties:
+        id:
+          type: integer
+        text:
+          $ref: "#/components/schemas/BilingualText"
+        emoji:
+          type: string
+        color:
+          type: string
+      required:
+        - id
+        - text
+        - emoji
+        - color
+    ChallengeResponse:
+      type: object
+      properties:
+        challengeId:
+          type: string
+        scenarioId:
+          type: string
+        category:
+          $ref: "#/components/schemas/ScenarioCategory"
+        scenario:
+          $ref: "#/components/schemas/BilingualText"
+        risk:
+          $ref: "#/components/schemas/BilingualText"
+        choices:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChoicePreview"
+        expiresAt:
+          type: string
+          format: date-time
+      required:
+        - challengeId
+        - scenarioId
+        - category
+        - scenario
+        - risk
+        - choices
+        - expiresAt
+    DecisionRequest:
+      type: object
+      properties:
+        challengeId:
+          type: string
+        choiceId:
+          type: integer
+      required:
+        - challengeId
+        - choiceId
+    DecisionRecord:
+      type: object
+      properties:
+        id:
+          type: string
+        scenarioId:
+          type: string
+        choiceId:
+          type: integer
+        category:
+          $ref: "#/components/schemas/ScenarioCategory"
+        tags:
+          type: array
+          items:
+            type: string
+        balanceDiff:
+          type: integer
+        scoreDiff:
+          type: integer
+        xpAwarded:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - scenarioId
+        - choiceId
+        - category
+        - tags
+        - balanceDiff
+        - scoreDiff
+        - xpAwarded
+        - createdAt
+    Journey:
+      type: string
+      enum:
+        - savings
+        - spending_control
+        - budget_management
+        - financial_awareness
+        - goal_achievement
+        - beginner_investor
+    JourneyStage:
+      type: string
+      enum: [beginning, growth, commitment, achievement]
+    SetJourneyRequest:
+      type: object
+      properties:
+        journey:
+          $ref: "#/components/schemas/Journey"
+      required:
+        - journey
+    ProgressResponse:
+      type: object
+      properties:
+        xp:
+          type: integer
+        level:
+          type: integer
+        xpToNextLevel:
+          type: integer
+        currentStreak:
+          type: integer
+        longestStreak:
+          type: integer
+        lastActivityDate:
+          type: [string, "null"]
+          format: date
+        virtualBalance:
+          type: integer
+        score:
+          type: integer
+        journey:
+          oneOf:
+            - $ref: "#/components/schemas/Journey"
+            - type: "null"
+        stage:
+          $ref: "#/components/schemas/JourneyStage"
+      required:
+        - xp
+        - level
+        - xpToNextLevel
+        - currentStreak
+        - longestStreak
+        - lastActivityDate
+        - virtualBalance
+        - score
+        - journey
+        - stage
+    ReactionTone:
+      type: string
+      enum: [win, warn, mixed]
+    ReactionCode:
+      type: string
+      enum:
+        - repeated_impulse
+        - restraint_streak
+        - social_pressure_impulse
+        - emotional_impulse
+        - late_night_impulse
+        - goal_protected
+        - smart_compromise
+        - saving_growth
+        - impulse_generic
+        - neutral
+    CoachReaction:
+      type: object
+      description: >-
+        Structured signal, not a message — the frontend (or Phase 3's AI
+        assistant) turns this into the actual copy the user sees.
+      properties:
+        reasonCode:
+          $ref: "#/components/schemas/ReactionCode"
+        tone:
+          $ref: "#/components/schemas/ReactionTone"
+        meta:
+          type: object
+          additionalProperties:
+            type: number
+      required:
+        - reasonCode
+        - tone
+        - meta
+    DecisionResponse:
+      type: object
+      properties:
+        decision:
+          $ref: "#/components/schemas/DecisionRecord"
+        progress:
+          $ref: "#/components/schemas/ProgressResponse"
+        reaction:
+          $ref: "#/components/schemas/CoachReaction"
+        newlyUnlockedAchievements:
+          type: array
+          items:
+            $ref: "#/components/schemas/Achievement"
+      required:
+        - decision
+        - progress
+        - reaction
+        - newlyUnlockedAchievements
+    DecisionHistoryResponse:
+      type: object
+      properties:
+        decisions:
+          type: array
+          items:
+            $ref: "#/components/schemas/DecisionRecord"
+        total:
+          type: integer
+        limit:
+          type: integer
+        offset:
+          type: integer
+      required:
+        - decisions
+        - total
+        - limit
+        - offset
+    AchievementCode:
+      type: string
+      enum:
+        - journey_chosen
+        - first_decision
+        - five_decisions
+        - twenty_decisions
+        - streak_3
+        - streak_7
+        - streak_30
+        - level_5
+        - level_10
+        - level_13
+        - xp_500
+        - habit_starter
+        - habit_streak_7
+    Achievement:
+      type: object
+      properties:
+        code:
+          $ref: "#/components/schemas/AchievementCode"
+        title:
+          $ref: "#/components/schemas/BilingualText"
+        description:
+          $ref: "#/components/schemas/BilingualText"
+        emoji:
+          type: string
+        rewardXp:
+          type: integer
+        unlocked:
+          type: boolean
+        unlockedAt:
+          type: [string, "null"]
+          format: date-time
+        claimed:
+          type: boolean
+        progressCurrent:
+          type: integer
+        progressTarget:
+          type: integer
+      required:
+        - code
+        - title
+        - description
+        - emoji
+        - rewardXp
+        - unlocked
+        - unlockedAt
+        - claimed
+        - progressCurrent
+        - progressTarget
+    AchievementsResponse:
+      type: object
+      properties:
+        achievements:
+          type: array
+          items:
+            $ref: "#/components/schemas/Achievement"
+      required:
+        - achievements
+    AchievementClaimResult:
+      type: object
+      properties:
+        achievement:
+          $ref: "#/components/schemas/Achievement"
+        progress:
+          $ref: "#/components/schemas/ProgressResponse"
+      required:
+        - achievement
+        - progress
+    HabitCode:
+      type: string
+      enum:
+        - track_spending
+        - skip_purchase
+        - review_budget
+        - save_something
+        - reflect_choice
+    Habit:
+      type: object
+      properties:
+        code:
+          $ref: "#/components/schemas/HabitCode"
+        title:
+          $ref: "#/components/schemas/BilingualText"
+        emoji:
+          type: string
+        xpReward:
+          type: integer
+        completedToday:
+          type: boolean
+      required:
+        - code
+        - title
+        - emoji
+        - xpReward
+        - completedToday
+    HabitsResponse:
+      type: object
+      properties:
+        habits:
+          type: array
+          items:
+            $ref: "#/components/schemas/Habit"
+      required:
+        - habits
+    HabitCompletionResult:
+      type: object
+      properties:
+        habit:
+          $ref: "#/components/schemas/Habit"
+        progress:
+          $ref: "#/components/schemas/ProgressResponse"
+        newlyUnlockedAchievements:
+          type: array
+          items:
+            $ref: "#/components/schemas/Achievement"
+      required:
+        - habit
+        - progress
+        - newlyUnlockedAchievements
+    CalendarDay:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        active:
+          type: boolean
+        achievementCodes:
+          type: array
+          items:
+            $ref: "#/components/schemas/AchievementCode"
+      required:
+        - date
+        - active
+        - achievementCodes
+    CalendarResponse:
+      type: object
+      properties:
+        month:
+          type: string
+        days:
+          type: array
+          items:
+            $ref: "#/components/schemas/CalendarDay"
+      required:
+        - month
+        - days
+    EmotionalTrigger:
+      type: string
+      enum: [food, social, shopping, emotional, none]
+    BehaviorProfile:
+      type: object
+      properties:
+        impulseRisk:
+          type: number
+        socialPressure:
+          type: number
+        goalCommitment:
+          type: number
+        savingDiscipline:
+          type: number
+        emotionalTrigger:
+          $ref: "#/components/schemas/EmotionalTrigger"
+        topCategory:
+          oneOf:
+            - $ref: "#/components/schemas/ScenarioCategory"
+            - type: "null"
+      required:
+        - impulseRisk
+        - socialPressure
+        - goalCommitment
+        - savingDiscipline
+        - emotionalTrigger
+        - topCategory
+    PatternSeverity:
+      type: string
+      enum: [good, watch, risk]
+    DetectedPattern:
+      type: object
+      properties:
+        id:
+          type: string
+          enum: [emotional-spending, social-pressure, fomo-spending, sub-leakage, goal-oriented]
+        severity:
+          $ref: "#/components/schemas/PatternSeverity"
+      required:
+        - id
+        - severity
+    MoodTone:
+      type: string
+      enum: [positive, warning, neutral, danger]
+    FinancialMood:
+      type: object
+      properties:
+        code:
+          type: string
+          enum:
+            - warming_up
+            - emotionally_spending
+            - social_pressure_active
+            - yolo_mode
+            - smart_saver_energy
+            - discipline_era
+            - locked_in
+            - balanced_vibe
+        tone:
+          $ref: "#/components/schemas/MoodTone"
+      required:
+        - code
+        - tone
+    BehaviorProfileResponse:
+      type: object
+      properties:
+        profile:
+          $ref: "#/components/schemas/BehaviorProfile"
+        patterns:
+          type: array
+          items:
+            $ref: "#/components/schemas/DetectedPattern"
+        mood:
+          $ref: "#/components/schemas/FinancialMood"
+      required:
+        - profile
+        - patterns
+        - mood
+    AiLang:
+      type: string
+      enum: [en, ar]
+      default: en
+    AiMessageRole:
+      type: string
+      enum: [user, assistant]
+    AiMessageRecord:
+      type: object
+      properties:
+        id:
+          type: string
+        role:
+          $ref: "#/components/schemas/AiMessageRole"
+        content:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - role
+        - content
+        - createdAt
+    AiMessagesResponse:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiMessageRecord"
+      required:
+        - messages
+    AiChatRequest:
+      type: object
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        lang:
+          $ref: "#/components/schemas/AiLang"
+      required:
+        - message
+    AiChatReply:
+      type: object
+      properties:
+        reply:
+          type: string
+      required:
+        - reply
+    AiCoachingRequest:
+      type: object
+      properties:
+        lang:
+          $ref: "#/components/schemas/AiLang"
+    AiCoachingResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+    AiChallengeKind:
+      type: string
+      enum: [daily, weekly]
+    AiChallengeDifficulty:
+      type: string
+      enum: [easy, medium, hard]
+    AiChallengeStatus:
+      type: string
+      enum: [active, completed, missed]
+    AiChallengeResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        kind:
+          $ref: "#/components/schemas/AiChallengeKind"
+        title:
+          type: string
+        description:
+          type: string
+        targetMetric:
+          type: string
+        difficulty:
+          $ref: "#/components/schemas/AiChallengeDifficulty"
+        periodStart:
+          type: string
+          format: date
+        periodEnd:
+          type: string
+          format: date
+        status:
+          $ref: "#/components/schemas/AiChallengeStatus"
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - kind
+        - title
+        - description
+        - targetMetric
+        - difficulty
+        - periodStart
+        - periodEnd
+        - status
+        - createdAt
+    AiInsight:
+      type: object
+      properties:
+        title:
+          type: string
+        message:
+          type: string
+        severity:
+          type: string
+          enum: [good, watch, risk]
+      required:
+        - title
+        - message
+        - severity
+    AiInsightsResponse:
+      type: object
+      properties:
+        insights:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiInsight"
+      required:
+        - insights
+    AiRecommendation:
+      type: object
+      properties:
+        title:
+          type: string
+        action:
+          type: string
+        reason:
+          type: string
+      required:
+        - title
+        - action
+        - reason
+    AiRecommendationsResponse:
+      type: object
+      properties:
+        recommendations:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiRecommendation"
+      required:
+        - recommendations
 

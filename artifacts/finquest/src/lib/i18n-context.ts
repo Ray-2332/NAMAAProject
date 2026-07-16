@@ -5,7 +5,6 @@ export type Lang = 'en' | 'ar';
 export interface LangContextType {
   lang: Lang;
   setLang: (l: Lang) => void;
-  t: (key: string) => string;
   isRTL: boolean;
 }
 
